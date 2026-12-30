@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 using ToriStudio.SceneTransitions;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.MapScene.Tutorial
 {

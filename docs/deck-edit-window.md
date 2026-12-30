@@ -93,7 +93,7 @@ Plus is disabled by `CanAddToDeck`, minus by `CanRemoveFromDeck`. The sub view i
 
 ## Scrolling reuses its rows
 
-`Common/Foundation/Mvp/Views/UI/CommonScrollList.cs` is the shared virtualized list — a `ScrollRect` whose content only ever contains the rows currently on screen plus one spare row. `SetItemCount` resizes the content and re-binds; `Refresh` recomputes the visible index range from the content's scroll offset and hands unused rows back to a pool. `ScrollToStart` is what the window calls on every open, so a reopened window starts at the top.
+`Foundation/Mvp/Views/UI/CommonScrollList.cs` is the shared virtualized list — a `ScrollRect` whose content only ever contains the rows currently on screen plus one spare row. `SetItemCount` resizes the content and re-binds; `Refresh` recomputes the visible index range from the content's scroll offset and hands unused rows back to a pool. `ScrollToStart` is what the window calls on every open, so a reopened window starts at the top.
 
 **Scrollbars.** Both lists (and the command collection's) have a thin cyan vertical scrollbar, the same as the battle log's (`ScrollRect.verticalScrollbar`, `AutoHide`, so it disappears when everything fits), to make it obvious that the list scrolls. It sits on the list's right edge in the panel margin rather than inside the viewport: the owned list fits three columns with 4 px to spare, so narrowing the viewport would drop it to two.
 

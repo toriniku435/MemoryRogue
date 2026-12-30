@@ -1,6 +1,6 @@
 using UnityEngine;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.Menu.Presenters;
 using ToriStudio.MemoryRogue.Window.Menu.Views;
 

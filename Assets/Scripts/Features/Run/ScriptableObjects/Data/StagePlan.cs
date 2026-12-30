@@ -1,6 +1,6 @@
-using ToriStudio.MemoryRogue.Common.Conversation;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 
 namespace ToriStudio.MemoryRogue.Features.Run
 {

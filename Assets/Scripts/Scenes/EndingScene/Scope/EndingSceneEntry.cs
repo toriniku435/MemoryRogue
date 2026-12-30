@@ -1,8 +1,8 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Logging;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.Foundation.Logging;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.EndingScene.Presenters;
 
 namespace ToriStudio.MemoryRogue.EndingScene.Scope

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using ToriStudio.DebugMenu;
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.BattleScene.Match;
 using ToriStudio.MemoryRogue.BattleScene.Units;
 

@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Windows
 {

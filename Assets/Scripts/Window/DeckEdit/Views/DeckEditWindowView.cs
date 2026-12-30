@@ -2,10 +2,10 @@ using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using ToriStudio.MemoryRogue.Common.Views;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Palette;
+using ToriStudio.MemoryRogue.Foundation.Views;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Window.DeckEdit.Views
 {

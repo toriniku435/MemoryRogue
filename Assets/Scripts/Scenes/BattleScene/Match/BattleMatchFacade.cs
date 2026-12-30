@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Match
 {

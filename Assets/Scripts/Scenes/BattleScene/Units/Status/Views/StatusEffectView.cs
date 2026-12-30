@@ -2,7 +2,7 @@ using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Units
 {

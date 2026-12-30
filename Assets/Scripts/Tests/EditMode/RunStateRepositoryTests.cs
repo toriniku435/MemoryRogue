@@ -4,11 +4,11 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

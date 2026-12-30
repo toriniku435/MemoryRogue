@@ -1,8 +1,8 @@
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 using ToriStudio.MemoryRogue.BattleScene.Shared;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Units

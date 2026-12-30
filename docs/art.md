@@ -116,7 +116,7 @@ Characters are drawn **dot by dot** on a 64×64 canvas with `pixelkit.Sprite` (r
 
 ## Effects
 
-**HP changes (`BattleScene/Units/Status/Views/BattleUnitEffectView.cs`).** `UnitPresenter` passes each HP delta to the unit's view, which plays four effects: a shake, a flash, a floating number (`FloatingNumberView.prefab`) and a particle burst. All of them live in `UnitView.prefab`; the shake and flash are `UnitHitMotion`, where the numbers appear and in which colour `UnitFloatingTextMotion`, and one number's rise and fade `FloatingNumberMotion` (all in `Common/Foundation/VisualMotion/Motions/BattleUnit/`). The damage flash is an **alpha blink, not a colour tint**, because `Image.color` is multiplied into the sprite and a tint muddies whatever colour the art is.
+**HP changes (`BattleScene/Units/Status/Views/BattleUnitEffectView.cs`).** `UnitPresenter` passes each HP delta to the unit's view, which plays four effects: a shake, a flash, a floating number (`FloatingNumberView.prefab`) and a particle burst. All of them live in `UnitView.prefab`; the shake and flash are `UnitHitMotion`, where the numbers appear and in which colour `UnitFloatingTextMotion`, and one number's rise and fade `FloatingNumberMotion` (all in `Foundation/VisualMotion/Motions/BattleUnit/`). The damage flash is an **alpha blink, not a colour tint**, because `Image.color` is multiplied into the sprite and a tint muddies whatever colour the art is.
 
 **Writing an instruction (`BattleScene/Piles/ExecutionQueue/Views/QueuedCardWriteEffectView.cs`, on `QueuedCardView.prefab`; the motion itself is `CardWriteMotion`).**
 
@@ -125,7 +125,7 @@ Characters are drawn **dot by dot** on a 64×64 canvas with `pixelkit.Sprite` (r
 
 The effect touches scale, a `CanvasGroup` and its own children, **never `anchoredPosition`**, because the presenter owns the card's position.
 
-**Card motion (`BattleScene/Piles/CardMotion/Views/BattleCardMotionView.cs`, on both `CardView.prefab` and `QueuedCardView.prefab`).** The presenters give a card targets; this component makes it travel there (the motion, its phases and its tuning are its `CardFlightMotion`, `Common/Foundation/VisualMotion/Motions/BattleCard/`). Everything is "digital": positions snap to an `_step`-pixel grid while moving, and enters and exits pass through a CRT-style horizontal line with flicker and sideways jitter.
+**Card motion (`BattleScene/Piles/CardMotion/Views/BattleCardMotionView.cs`, on both `CardView.prefab` and `QueuedCardView.prefab`).** The presenters give a card targets; this component makes it travel there (the motion, its phases and its tuning are its `CardFlightMotion`, `Foundation/VisualMotion/Motions/BattleCard/`). Everything is "digital": positions snap to an `_step`-pixel grid while moving, and enters and exits pass through a CRT-style horizontal line with flicker and sideways jitter.
 
 | Motion | What it looks like |
 | --- | --- |
@@ -139,9 +139,9 @@ The effect touches scale, a `CanvasGroup` and its own children, **never `anchore
 
 Cards in flight are not clickable (`CanvasGroup.blocksRaycasts`), and a view that has finished exiting is handed back to the presenter's pool by the callback.
 
-**Windows (`Common/Foundation/Mvp/Views/UI/WindowTransition.cs`).** The one open/close motion every window uses (rules in @docs/tone-and-manner.md). It needs the window's `RectTransform` and `CanvasGroup`; the scrim, the noise bars (plain `Image` strips under the window; only used when `_glitchDuration` is above 0, which it no longer is by default), the `CollapseFlash` (a light-cyan full-window `Image` drawn last, which is what makes the collapsed frame read as a glowing line) are optional. The electron burst is shared by every window: `Common/Foundation/Mvp/Views/UI/WindowDissolveBurst` (`Prefabs/Boot/WindowDissolveBurst.prefab`, a part of `GameBoot`), a copy of the map's player burst with a `SingleSidedEdge` shape, a system sheet above every window, which `WindowTransition` asks to emit along the collapsed line at the window's width.
+**Windows (`Foundation/Mvp/Views/UI/WindowTransition.cs`).** The one open/close motion every window uses (rules in @docs/tone-and-manner.md). It needs the window's `RectTransform` and `CanvasGroup`; the scrim, the noise bars (plain `Image` strips under the window; only used when `_glitchDuration` is above 0, which it no longer is by default), the `CollapseFlash` (a light-cyan full-window `Image` drawn last, which is what makes the collapsed frame read as a glowing line) are optional. The electron burst is shared by every window: `Foundation/Mvp/Views/UI/WindowDissolveBurst` (`Prefabs/Boot/WindowDissolveBurst.prefab`, a part of `GameBoot`), a copy of the map's player burst with a `SingleSidedEdge` shape, a system sheet above every window, which `WindowTransition` asks to emit along the collapsed line at the window's width.
 
-**Buttons (`Common/Foundation/Mvp/Views/UI/ButtonRippleEffect.cs`).** The Execute button is a translucent cyan parallelogram (`ui_button_primary`). Add the component to any `CommonButton` for the same feedback. The component only passes the pointer on; the motion and its parts and tuning are its `ButtonRippleMotion` (`Common/Foundation/VisualMotion/Motions/Button/`):
+**Buttons (`Foundation/Mvp/Views/UI/ButtonRippleEffect.cs`).** The Execute button is a translucent cyan parallelogram (`ui_button_primary`). Add the component to any `CommonButton` for the same feedback. The component only passes the pointer on; the motion and its parts and tuning are its `ButtonRippleMotion` (`Foundation/VisualMotion/Motions/Button/`):
 
 - **Hover:** outline copies of the button shape (`ui_button_outline`) repeatedly scale outward and fade.
 - **Press:** a ring (`ui_ripple_ring`) spreads from the pressed point, clipped to the button's shape by a `Mask` with `ui_button_mask`; the face flashes; and a stronger outline pulse goes out.

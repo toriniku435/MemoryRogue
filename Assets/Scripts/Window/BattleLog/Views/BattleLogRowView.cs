@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Foundation.Views;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.Window.BattleLog.Views
 {

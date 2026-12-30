@@ -1,6 +1,6 @@
 using UnityEngine;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.CardShop.Presenters;
 using ToriStudio.MemoryRogue.Window.CardShop.Views;
 

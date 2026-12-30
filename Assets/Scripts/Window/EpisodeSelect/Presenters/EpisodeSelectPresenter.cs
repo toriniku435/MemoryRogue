@@ -2,10 +2,10 @@ using System;
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.Message;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Message;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.EpisodeSelect.Views;
 
 namespace ToriStudio.MemoryRogue.Window.EpisodeSelect.Presenters

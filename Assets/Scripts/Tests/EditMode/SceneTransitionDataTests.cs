@@ -1,11 +1,11 @@
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Foundation.Sound;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.Tutorials;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
@@ -24,9 +24,8 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             Assert.AreEqual(SceneName.Battle, new BattleSceneTransitionData(null, null, null).Destination);
             Assert.AreEqual(SceneName.Ending, new EndingSceneTransitionData(result).Destination);
             Assert.AreEqual(SceneName.Result, new ResultSceneTransitionData(result).Destination);
-            Assert.AreEqual(
-                SceneName.Result,
-                new ChallengeResultTransitionData(ChallengeType.Normal, 30, true, 0).Destination);
+            var challenge = new ChallengeResult(ChallengeType.Normal, 30, true, 30, true);
+            Assert.AreEqual(SceneName.Result, new ChallengeResultTransitionData(challenge).Destination);
         }
 
         [Test]
@@ -63,7 +62,8 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             Assert.AreEqual(BgmId.Map, new MapSceneTransitionData().Bgm);
             Assert.AreEqual(BgmId.Title, new EndingSceneTransitionData(result).Bgm);
             Assert.AreEqual(BgmId.Title, new ResultSceneTransitionData(result).Bgm);
-            Assert.AreEqual(BgmId.Title, new ChallengeResultTransitionData(ChallengeType.Normal, 30, true, 0).Bgm);
+            var challenge = new ChallengeResult(ChallengeType.Normal, 30, true, 30, true);
+            Assert.AreEqual(BgmId.Title, new ChallengeResultTransitionData(challenge).Bgm);
         }
 
         // 手順そのものは運ばない（前のシーンと一緒に解放されうる）。ID で運び、戦闘が TutorialCatalog から引き直す

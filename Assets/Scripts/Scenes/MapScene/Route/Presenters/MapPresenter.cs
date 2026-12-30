@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.MapScene.Route
 {

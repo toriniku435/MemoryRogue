@@ -3,12 +3,12 @@ using System.IO;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
     /// <summary>
-    /// Common/Foundation/VisualMotion の Helper の値と、演出の乱数が MotionRandom を通っていること。
+    /// Foundation/VisualMotion の Helper の値と、演出の乱数が MotionRandom を通っていること。
     /// UnityEngine.Random を直接使ってもコンパイルは通るので、ソースを見張る
     /// </summary>
     public class VisualMotionHelperTests

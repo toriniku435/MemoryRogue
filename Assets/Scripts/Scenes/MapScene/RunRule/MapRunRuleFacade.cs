@@ -1,12 +1,12 @@
 using System;
 using ToriStudio.SceneTransitions;
-using ToriStudio.MemoryRogue.Common.Conversation;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.MapScene.RunRule
 {

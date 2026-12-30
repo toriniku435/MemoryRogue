@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Run.Records;
 using ToriStudio.MemoryRogue.Features.Units;
 
 namespace ToriStudio.MemoryRogue.TitleScene.Helpers
@@ -14,29 +14,16 @@ namespace ToriStudio.MemoryRogue.TitleScene.Helpers
     public static class EnemyDiscoveryHelper
     {
         public static HashSet<string> Resolve(
-            CampaignClearData clearData,
+            ClearRecords records,
             RunState campaign,
             RunState endless,
             RunBalance balance,
             EndlessBalance endlessBalance)
         {
-            var ids = new HashSet<string>();
-            if (clearData != null)
+            var ids = new HashSet<string>(records.DiscoveredEnemyIds);
+            foreach (var clear in records.Clears)
             {
-                foreach (var id in clearData.discoveredEnemies ?? new List<string>())
-                {
-                    if (!string.IsNullOrEmpty(id))
-                    {
-                        ids.Add(id);
-                    }
-                }
-                foreach (var record in clearData.clears ?? new List<CampaignClearRecord>())
-                {
-                    if (record != null)
-                    {
-                        AddEpisode(ids, balance, record.episodeIndex, int.MaxValue);
-                    }
-                }
+                AddEpisode(ids, balance, clear.EpisodeIndex, int.MaxValue);
             }
 
             if (campaign != null)

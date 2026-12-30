@@ -7,7 +7,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

@@ -2,9 +2,9 @@ using System;
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Conversation;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.Conversation.Models;
 using ToriStudio.MemoryRogue.Window.Conversation.Views;
 

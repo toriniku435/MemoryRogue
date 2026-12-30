@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.Views;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.Sound;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.Window.DeckEdit.Views
 {

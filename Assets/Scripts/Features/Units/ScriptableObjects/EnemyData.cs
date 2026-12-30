@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using ToriStudio.MemoryRogue.Common.AssetLoading;
-using ToriStudio.MemoryRogue.Common.GameData;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.Specs;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Foundation.AssetLoading;
+using ToriStudio.MemoryRogue.Foundation.GameData;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 
 namespace ToriStudio.MemoryRogue.Features.Units
 {

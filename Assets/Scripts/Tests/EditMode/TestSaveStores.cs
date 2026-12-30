@@ -1,9 +1,9 @@
 using ToriStudio.LocalData;
 using ToriStudio.LocalData.SaveFiles;
 using ToriStudio.SaveFiles;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SaveFiles;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SaveFiles;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

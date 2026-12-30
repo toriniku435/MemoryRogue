@@ -1,7 +1,7 @@
 using System.IO;
 using UnityEditor;
 using ToriStudio.Framework2D.VContainer.Editor;
-using ToriStudio.MemoryRogue.Common.Boot;
+using ToriStudio.MemoryRogue.Boot;
 
 namespace ToriStudio.MemoryRogue.Editor
 {

@@ -6,7 +6,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

@@ -1,8 +1,8 @@
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.Reward.Views;
 
 namespace ToriStudio.MemoryRogue.Window.Reward.Presenters

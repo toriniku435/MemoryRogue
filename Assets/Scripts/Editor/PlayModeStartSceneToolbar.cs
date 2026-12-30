@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.Toolbars;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer.Editor;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.Editor
 {

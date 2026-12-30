@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Run.Records;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.TitleScene.Helpers;
 
 namespace ToriStudio.MemoryRogue.TitleScene.Models
@@ -19,7 +20,7 @@ namespace ToriStudio.MemoryRogue.TitleScene.Models
         private readonly EndlessBalance _endlessBalance;
 
         private RunStateRepository Runs => _localData.Runs();
-        private CampaignClearData ClearData => _localData.ClearRecords().Data;
+        private ClearRecords Records => _localData.ClearRecords().Data;
 
         public TitleRecordModel(LocalDataFacade localData, RunBalance balance, EndlessBalance endlessBalance)
         {
@@ -30,7 +31,7 @@ namespace ToriStudio.MemoryRogue.TitleScene.Models
 
         public bool IsEpisodeUnlocked(int index)
         {
-            return EpisodeUnlockRule.IsUnlocked(index, ClearData.HasCleared);
+            return EpisodeUnlockRule.IsUnlocked(index, Records.HasCleared);
         }
 
         public int GetRequiredEpisode(int index)
@@ -40,24 +41,22 @@ namespace ToriStudio.MemoryRogue.TitleScene.Models
 
         public CampaignRank? GetBestRank(int index)
         {
-            return ClearData.BestRank(index);
+            return Records.BestRank(index);
         }
 
         public bool IsChallengeCleared(ChallengeType challenge)
         {
-            var record = ClearData.FindChallenge(challenge.ToString());
-            return record != null && record.cleared;
+            return Records.IsChallengeCleared(challenge);
         }
 
         public int GetChallengeBestLayer(ChallengeType challenge)
         {
-            var record = ClearData.FindChallenge(challenge.ToString());
-            return record != null ? record.bestLayer : 0;
+            return Records.BestLayerOf(challenge);
         }
 
         public ISet<string> LoadDiscoveredCardIds()
         {
-            var ids = new HashSet<string>(ClearData.discoveredCards);
+            var ids = new HashSet<string>(Records.DiscoveredCardIds);
             foreach (var mode in Runs.Keys)
             {
                 if (!Runs.TryGet(mode, out var run)) continue;
@@ -76,7 +75,7 @@ namespace ToriStudio.MemoryRogue.TitleScene.Models
         {
             var campaign = Runs.TryGet(RunMode.Campaign, out var c) ? c : null;
             var challenge = Runs.TryGet(RunMode.Challenge, out var e) ? e : null;
-            return EnemyDiscoveryHelper.Resolve(ClearData, campaign, challenge, _balance, _endlessBalance);
+            return EnemyDiscoveryHelper.Resolve(Records, campaign, challenge, _balance, _endlessBalance);
         }
     }
 }

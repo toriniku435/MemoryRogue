@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
-using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.Tests.PlayMode
 {

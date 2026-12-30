@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Foundation.GameData;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 
 namespace ToriStudio.MemoryRogue.Features.Cards
 {

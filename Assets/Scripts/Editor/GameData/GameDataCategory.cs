@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
+using ToriStudio.MemoryRogue.Foundation.GameData;
 
 namespace ToriStudio.MemoryRogue.Editor.GameData
 {

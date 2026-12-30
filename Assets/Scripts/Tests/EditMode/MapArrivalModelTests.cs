@@ -2,12 +2,12 @@ using System;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.Conversation;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.MapScene.RunRule;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode

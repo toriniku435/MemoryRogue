@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using ToriStudio.MemoryRogue.Common.AssetLoading;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Foundation.AssetLoading;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.Features.Units
 {

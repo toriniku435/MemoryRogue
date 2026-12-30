@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Windows
 {

@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

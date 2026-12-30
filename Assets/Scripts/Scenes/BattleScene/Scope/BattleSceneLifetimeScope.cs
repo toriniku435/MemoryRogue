@@ -1,5 +1,5 @@
 using VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Scope
 {

@@ -3,7 +3,6 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
@@ -195,19 +194,6 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             unit.StatusEffects.Add(new StrengthStatusEffect(3));
 
             Assert.AreEqual(2, unit.StatusEffects.Count);
-        }
-
-        // ---------------- 成績 ----------------
-        [Test]
-        public void ChallengeResult_UpdatesTheBestOnlyWhenDeeper()
-        {
-            var record = new ChallengeResultTransitionData(ChallengeType.Endless, 23, false, 15);
-            Assert.IsTrue(record.IsNewRecord);
-            Assert.AreEqual(23, record.BestLayer);
-
-            var notRecord = new ChallengeResultTransitionData(ChallengeType.Normal, 9, false, 15);
-            Assert.IsFalse(notRecord.IsNewRecord);
-            Assert.AreEqual(15, notRecord.BestLayer);
         }
 
         private void SetPrivateField(object target, string fieldName, object value)

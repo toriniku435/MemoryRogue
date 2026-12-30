@@ -5,11 +5,11 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using ToriStudio.ScreenSheets;
-using ToriStudio.MemoryRogue.Common.Boot;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.Boot;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

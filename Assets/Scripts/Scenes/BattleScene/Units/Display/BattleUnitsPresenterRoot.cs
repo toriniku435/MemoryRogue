@@ -3,9 +3,9 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Interaction;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
 using ToriStudio.MemoryRogue.BattleScene.Shared;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Units

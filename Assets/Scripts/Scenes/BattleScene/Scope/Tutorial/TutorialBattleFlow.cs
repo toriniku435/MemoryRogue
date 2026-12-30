@@ -1,8 +1,8 @@
 using System;
 using ToriStudio.Tutorials;
-using ToriStudio.MemoryRogue.Common.Logging;
-using ToriStudio.MemoryRogue.Common.MasterData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
+using ToriStudio.MemoryRogue.Foundation.Logging;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
+using ToriStudio.MemoryRogue.PackageImpl.Tutorials;
 using ToriStudio.MemoryRogue.BattleScene.Match;
 using ToriStudio.MemoryRogue.BattleScene.Piles;
 using ToriStudio.MemoryRogue.BattleScene.Windows;

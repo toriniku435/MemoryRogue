@@ -1,5 +1,5 @@
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.MasterData;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
 
 namespace ToriStudio.MemoryRogue.Features.Units
 {

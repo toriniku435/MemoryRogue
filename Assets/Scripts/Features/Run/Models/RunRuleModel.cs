@@ -1,4 +1,4 @@
-using ToriStudio.MemoryRogue.Common.Conversation;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
 
 namespace ToriStudio.MemoryRogue.Features.Run
 {

@@ -142,14 +142,14 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
         {
             var finder = new DocReferenceFinder(new[]
             {
-                "The `OldPresenter` of `ToriStudio.Old.Views` calls `Window.Open()` in `Common/Foundation/Boot/`, see @docs/map-scene.md and [the page](a/b.md#c).",
+                "The `OldPresenter` of `ToriStudio.Old.Views` calls `Window.Open()` in `Features/Run/`, see @docs/map-scene.md and [the page](a/b.md#c).",
                 "`<Scene>ViewHolder` and `…Facade` are patterns, `Card` is a plain word, `_field` is a name.",
             });
 
             CollectionAssert.AreEqual(new[] { (1, "OldPresenter"), (1, "ToriStudio"), (2, "_field") }, finder.Names());
             CollectionAssert.AreEqual(new[] { (1, "ToriStudio.Old.Views") }, finder.Namespaces());
             CollectionAssert.IsSubsetOf(new[] { (1, "Window", "Open") }, finder.TypeMembers());
-            CollectionAssert.AreEqual(new[] { (1, "Common/Foundation/Boot/") }, finder.Paths());
+            CollectionAssert.AreEqual(new[] { (1, "Features/Run/") }, finder.Paths());
             CollectionAssert.AreEqual(new[] { (1, "a/b.md") }, finder.Links());
             CollectionAssert.AreEqual(new[] { (1, "docs/map-scene.md") }, finder.Imports());
         }
@@ -273,7 +273,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             yield return name;
         }
 
-        // 資料は途中のフォルダから書き、拡張子を省くこともある（Common/Foundation/Boot/GameBoot）
+        // 資料は途中のフォルダから書き、拡張子を省くこともある（Features/Run/Models/RunState）
         private IEnumerable<string> Suffixes(string path)
         {
             string withoutExtension = Path.ChangeExtension(path, null);

@@ -5,7 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using ToriStudio.SoundPlayback.UnityAudio;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

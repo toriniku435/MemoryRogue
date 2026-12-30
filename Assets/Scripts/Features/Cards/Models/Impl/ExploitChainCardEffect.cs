@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using ToriStudio.MemoryRogue.Common.Specs;
 using ToriStudio.MemoryRogue.Features.Statuses;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 
 namespace ToriStudio.MemoryRogue.Features.Cards
 {

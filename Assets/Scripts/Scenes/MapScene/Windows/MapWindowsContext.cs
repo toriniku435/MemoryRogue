@@ -1,8 +1,8 @@
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.AssetLoading;
-using ToriStudio.MemoryRogue.Common.Views;
 using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Foundation.AssetLoading;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.MapScene.Windows
 {

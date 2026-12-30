@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using R3;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.BattleScene.Shared;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Monitor

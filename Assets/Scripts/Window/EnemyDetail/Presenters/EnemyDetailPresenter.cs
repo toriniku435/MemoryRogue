@@ -5,10 +5,10 @@ using Cysharp.Threading.Tasks;
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.AssetLoading;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.AssetLoading;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.Window.EnemyDetail.Presenters
 {

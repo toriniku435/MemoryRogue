@@ -1,6 +1,6 @@
 using R3;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.EndingScene.Views;
 
 namespace ToriStudio.MemoryRogue.EndingScene.Presenters

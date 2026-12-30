@@ -9,13 +9,14 @@ using UnityEngine;
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
     /// <summary>
-    /// ファイル先頭の using が、System・外部ライブラリ・自作パッケージ・ゲームの Common と Features・それ以外のゲームの順に、
+    /// ファイル先頭の using が、System・外部ライブラリ・自作パッケージ・ゲームの層（Boot・Features・Foundation・PackageImpl）・それ以外のゲームの順に、
     /// 空行を挟まず、まとまりごとにアルファベット順（序数順）で並んでいるかを確かめる。別名はその後、#if で囲んだものは最後。
     /// 未使用かどうかはソースの文字だけでは分からない（拡張メソッドの using がある）ので見ない。
     /// </summary>
     public sealed class UsingOrderTests
     {
         private static readonly Regex Directive = new Regex(@"^using\s+(?!var\b)(?!\()(?:static\s+)?[\w.]+(\s*=\s*[\w.<>, ]+)?\s*;\s*$");
+        private static readonly Regex SharedLayer = new Regex(@"^ToriStudio\.MemoryRogue\.(Boot|Features|Foundation|PackageImpl)(\.|$)");
         private static readonly Regex Preprocessor = new Regex(@"^#(if|else|elif|endif)\b");
 
         [Test]
@@ -72,7 +73,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
         {
             string name = Key(line);
             if (name == "System" || name.StartsWith("System.")) return 0;
-            if (name.StartsWith("ToriStudio.MemoryRogue.Common.") || name.StartsWith("ToriStudio.MemoryRogue.Features.")) return 3;
+            if (SharedLayer.IsMatch(name)) return 3;
             if (name.StartsWith("ToriStudio.MemoryRogue")) return 4;
             if (name.StartsWith("ToriStudio.")) return 2;
             return 1;

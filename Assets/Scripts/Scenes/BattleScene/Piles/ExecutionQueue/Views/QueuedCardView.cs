@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using ToriStudio.MemoryRogue.Common.Views;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Piles
 {

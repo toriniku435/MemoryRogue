@@ -1,8 +1,8 @@
 using UnityEngine;
 using VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.MapScene.Tutorial;
 
 namespace ToriStudio.MemoryRogue.MapScene.Scope

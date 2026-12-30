@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.Specs;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

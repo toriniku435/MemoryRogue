@@ -1,4 +1,4 @@
-using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.Features.Statuses
 {

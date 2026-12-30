@@ -1,7 +1,7 @@
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.ResultScene.Views;
 
 namespace ToriStudio.MemoryRogue.ResultScene.Presenters

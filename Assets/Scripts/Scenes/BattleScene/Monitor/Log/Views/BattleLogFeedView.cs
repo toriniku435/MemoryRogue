@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.BattleLog.Views;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Monitor

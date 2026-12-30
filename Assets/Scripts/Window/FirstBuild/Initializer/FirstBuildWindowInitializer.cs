@@ -1,7 +1,7 @@
 using UnityEngine;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.CardPacks;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.FirstBuild.Presenters;
 
 namespace ToriStudio.MemoryRogue.Window.FirstBuild.Initializer

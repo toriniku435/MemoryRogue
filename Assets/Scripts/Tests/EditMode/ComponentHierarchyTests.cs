@@ -19,7 +19,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
 
         // 基底のある土台（Framework2D.VContainer）と、それを継ぐゲームの両方を調べる
         private static System.Type[] GameTypes => typeof(ComponentBase).Assembly.GetTypes()
-            .Concat(typeof(ToriStudio.MemoryRogue.Common.Boot.GameBoot).Assembly.GetTypes())
+            .Concat(typeof(ToriStudio.MemoryRogue.Boot.GameBoot).Assembly.GetTypes())
             .ToArray();
 
         [Test]

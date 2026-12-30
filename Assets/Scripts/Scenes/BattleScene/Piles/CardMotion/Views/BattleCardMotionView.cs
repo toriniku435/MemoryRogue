@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Piles
 {

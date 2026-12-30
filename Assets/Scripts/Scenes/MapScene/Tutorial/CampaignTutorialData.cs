@@ -1,9 +1,9 @@
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Statuses;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.GameData;
+using ToriStudio.MemoryRogue.PackageImpl.Tutorials;
 
 namespace ToriStudio.MemoryRogue.MapScene.Tutorial
 {

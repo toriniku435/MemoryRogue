@@ -6,7 +6,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Localization;
 using ToriStudio.Tutorials;
-using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
+using ToriStudio.MemoryRogue.PackageImpl.Tutorials;
 using ToriStudio.MemoryRogue.MapScene.Tutorial;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode

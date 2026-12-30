@@ -1,8 +1,8 @@
 using R3;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.ResultScene.Views;
 
 namespace ToriStudio.MemoryRogue.ResultScene.Presenters
@@ -14,13 +14,13 @@ namespace ToriStudio.MemoryRogue.ResultScene.Presenters
     public sealed class ChallengeResultPresenter : PresenterBase
     {
         private readonly ResultSceneViewHolder _viewHolder;
-        private readonly ChallengeResultTransitionData _result;
+        private readonly ChallengeResult _result;
         private readonly ISceneNavigator _sceneNavigator;
         private bool _isLeaving;
 
         public ChallengeResultPresenter(
             ResultSceneViewHolder viewHolder,
-            ChallengeResultTransitionData result,
+            ChallengeResult result,
             ISceneNavigator sceneNavigator)
         {
             _viewHolder = viewHolder;

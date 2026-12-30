@@ -12,7 +12,7 @@ namespace ToriStudio.MemoryRogue.BattleScene.Units
     public sealed class BattleEnemyIntentView : ManagedComponentBase
     {
         [SerializeField] private BattleEnemyIntentSlotView[] _slots;
-        [SerializeField] private ToriStudio.MemoryRogue.Common.Views.CommonText _header;
+        [SerializeField] private ToriStudio.MemoryRogue.Foundation.Views.CommonText _header;
 
         public int SlotCount => _slots.Length;
 

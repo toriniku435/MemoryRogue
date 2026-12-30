@@ -3,12 +3,12 @@ using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
 using ToriStudio.SceneTransitions;
 using ToriStudio.Tutorials;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.Logging;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Logging;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 
 namespace ToriStudio.MemoryRogue.MapScene.Tutorial
 {

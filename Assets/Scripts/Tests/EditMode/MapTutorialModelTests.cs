@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.MapScene.Tutorial;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode

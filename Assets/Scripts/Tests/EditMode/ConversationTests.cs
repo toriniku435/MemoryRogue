@@ -4,8 +4,8 @@ using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine.TextCore.LowLevel;
-using ToriStudio.MemoryRogue.Common.Conversation;
 using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
 using ToriStudio.MemoryRogue.Window.Conversation.Models;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode

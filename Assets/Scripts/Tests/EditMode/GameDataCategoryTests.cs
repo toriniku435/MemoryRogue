@@ -3,10 +3,10 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
-using ToriStudio.MemoryRogue.Common.MasterData;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.GameData;
+using ToriStudio.MemoryRogue.Foundation.MasterData;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

@@ -1,7 +1,7 @@
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.ConfirmDialog.Views;
 
 namespace ToriStudio.MemoryRogue.Window.ConfirmDialog.Presenters

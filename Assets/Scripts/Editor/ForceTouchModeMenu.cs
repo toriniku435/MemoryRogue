@@ -1,5 +1,5 @@
 using UnityEditor;
-using ToriStudio.MemoryRogue.Common.Interaction;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
 
 namespace ToriStudio.MemoryRogue.Editor
 {

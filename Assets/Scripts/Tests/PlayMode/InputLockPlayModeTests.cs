@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
-using ToriStudio.MemoryRogue.Common.Interaction;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
 
 namespace ToriStudio.MemoryRogue.Tests.PlayMode
 {

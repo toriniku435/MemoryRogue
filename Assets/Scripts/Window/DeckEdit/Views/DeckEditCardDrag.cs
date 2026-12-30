@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Window.DeckEdit.Views
 {

@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

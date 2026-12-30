@@ -1,6 +1,6 @@
 using System;
 using NUnit.Framework;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SaveFiles;
+using ToriStudio.MemoryRogue.PackageImpl.SaveFiles;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

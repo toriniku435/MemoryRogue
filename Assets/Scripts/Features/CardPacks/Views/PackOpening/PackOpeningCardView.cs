@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Features.CardPacks
 {

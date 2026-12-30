@@ -1,7 +1,7 @@
 using System;
 using NUnit.Framework;
 using UnityEditor.Localization;
-using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

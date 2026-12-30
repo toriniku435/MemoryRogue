@@ -1,9 +1,9 @@
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ToriStudio.MemoryRogue.Common.AssetLoading;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.AssetLoading;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Units
 {

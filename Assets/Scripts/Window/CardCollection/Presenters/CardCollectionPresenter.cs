@@ -4,9 +4,9 @@ using R3;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.CardPacks;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 using ToriStudio.MemoryRogue.Window.CardCollection.Models;
 using ToriStudio.MemoryRogue.Window.CardCollection.Views;
 

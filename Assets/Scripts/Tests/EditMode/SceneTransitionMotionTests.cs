@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

@@ -5,14 +5,14 @@ using UnityEngine;
 using ToriStudio.DebugMenu;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.Message;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.CardPacks;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Message;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.MapScene.RunRule;
 using ToriStudio.MemoryRogue.MapScene.Tutorial;
 

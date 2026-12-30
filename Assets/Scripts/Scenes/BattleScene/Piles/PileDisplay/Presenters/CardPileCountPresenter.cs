@@ -1,7 +1,7 @@
 using System;
 using R3;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Piles
 {

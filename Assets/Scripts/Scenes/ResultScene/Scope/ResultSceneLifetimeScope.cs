@@ -1,7 +1,7 @@
 using System;
 using VContainer;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.ResultScene.Presenters;
 using ToriStudio.MemoryRogue.ResultScene.Views;
 
@@ -26,7 +26,7 @@ namespace ToriStudio.MemoryRogue.ResultScene.Scope
                 case ResultSceneTransitionData story:
                     return new ResultPresenter(ViewHolder, story.Result, sceneNavigator);
                 case ChallengeResultTransitionData challenge:
-                    return new ChallengeResultPresenter(ViewHolder, challenge, sceneNavigator);
+                    return new ChallengeResultPresenter(ViewHolder, challenge.Result, sceneNavigator);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resolver), "リザルトの種類が増えたら、ここに足す");
             }

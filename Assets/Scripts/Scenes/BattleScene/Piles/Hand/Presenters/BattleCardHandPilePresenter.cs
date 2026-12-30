@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using R3;
 using UnityEngine;
 using ToriStudio.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.Interaction;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.Message;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Message;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 using ToriStudio.MemoryRogue.BattleScene.Shared;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Piles

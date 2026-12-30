@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEditor.ShortcutManagement;
 using UnityEngine;
 using ToriStudio.SoundPlayback.UnityAudio;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 
 namespace ToriStudio.MemoryRogue.Editor
 {

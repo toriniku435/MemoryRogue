@@ -1,7 +1,7 @@
 using System;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Localization;
 using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Foundation.Localization;
 using ToriStudio.MemoryRogue.TitleScene.Services;
 using ToriStudio.MemoryRogue.TitleScene.UseCase;
 using ToriStudio.MemoryRogue.TitleScene.Views;

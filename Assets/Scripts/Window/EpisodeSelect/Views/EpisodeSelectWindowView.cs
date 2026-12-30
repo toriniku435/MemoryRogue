@@ -1,8 +1,8 @@
 using R3;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.Views;
 using ToriStudio.MemoryRogue.Features.Palette;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Views;
 
 namespace ToriStudio.MemoryRogue.Window.EpisodeSelect.Views
 {

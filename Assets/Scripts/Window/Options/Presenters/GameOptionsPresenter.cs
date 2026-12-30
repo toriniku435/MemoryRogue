@@ -5,12 +5,12 @@ using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.Message;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Settings;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Message;
+using ToriStudio.MemoryRogue.Foundation.Settings;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.Options.Models;
 using ToriStudio.MemoryRogue.Window.Options.Views;
 

@@ -1,7 +1,7 @@
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
 using ToriStudio.Tutorials;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.MapScene.Tutorial
 {

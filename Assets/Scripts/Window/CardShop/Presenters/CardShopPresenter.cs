@@ -3,11 +3,11 @@ using R3;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
-using ToriStudio.MemoryRogue.Common.Views;
 using ToriStudio.MemoryRogue.Features.CardPacks;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Views;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.CardShop.Models;
 using ToriStudio.MemoryRogue.Window.CardShop.Views;
 

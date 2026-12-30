@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using ToriStudio.MemoryRogue.Common.Conversation;
 using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Foundation.Conversation;
 
 namespace ToriStudio.MemoryRogue.Features.Run.Challenge
 {

@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using VContainer;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.MapScene.Route;
 using ToriStudio.MemoryRogue.MapScene.RunRule;
 using ToriStudio.MemoryRogue.MapScene.Tutorial;

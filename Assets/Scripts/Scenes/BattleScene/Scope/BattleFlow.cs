@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ToriStudio.MemoryRogue.Common.Interaction;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.BattleScene.Match;
 using ToriStudio.MemoryRogue.BattleScene.Monitor;
 using ToriStudio.MemoryRogue.BattleScene.Piles;

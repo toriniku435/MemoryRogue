@@ -1,5 +1,5 @@
 using VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.EndingScene.Presenters;
 using ToriStudio.MemoryRogue.EndingScene.Views;
 

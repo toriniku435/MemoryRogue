@@ -3,10 +3,10 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.TitleScene.Models;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode

@@ -1,7 +1,7 @@
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
 using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.GameData;
 
 namespace ToriStudio.MemoryRogue.Features.Palette
 {

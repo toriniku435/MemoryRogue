@@ -2,14 +2,14 @@ using System;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.LocalData;
 using ToriStudio.SceneTransitions;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.Logging;
-using ToriStudio.MemoryRogue.Common.Message;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
 using ToriStudio.MemoryRogue.Features.Battle;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Logging;
+using ToriStudio.MemoryRogue.Foundation.Message;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.MapScene.RunRule
 {
@@ -113,16 +113,14 @@ namespace ToriStudio.MemoryRogue.MapScene.RunRule
         private static ChallengeResultTransitionData FinishChallenge(LocalDataFacade localData, bool cleared)
         {
             var run = localData.Run();
-            var challenge = run.RunMode.Challenge;
-            int reachedLayer = run.ReachedLayer(cleared);
-            int previousBest = localData.ClearRecords().RecordChallenge(
-                challenge,
-                reachedLayer,
+            var result = localData.ClearRecords().RecordChallenge(
+                run.RunMode.Challenge,
+                run.ReachedLayer(cleared),
                 cleared,
                 run.Deck.OwnedCards);
             localData.Runs().Delete(RunMode.Challenge);
-            GameLog.Info($"--- チャレンジ {challenge} 終了: {reachedLayer}階層{(cleared ? "（踏破）" : "")}（これまでの最高 {previousBest}階層）---");
-            return new ChallengeResultTransitionData(challenge, reachedLayer, cleared, previousBest);
+            GameLog.Info($"--- チャレンジ {result.Challenge} 終了: {result.ReachedLayer}階層{(result.IsCleared ? "（踏破）" : "")}（最高 {result.BestLayer}階層{(result.IsNewRecord ? "、新記録" : "")}）---");
+            return new ChallengeResultTransitionData(result);
         }
     }
 }

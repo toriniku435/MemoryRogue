@@ -1,7 +1,7 @@
 using UnityEngine;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.EnemyDetail.Presenters;
 
 namespace ToriStudio.MemoryRogue.Window.EnemyDetail.Initializer

@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.Views;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.Views;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Units
 {

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
 using ToriStudio.MemoryRogue.Features.CardPacks;
 using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Foundation.GameData;
 
 namespace ToriStudio.MemoryRogue.TitleScene.ScriptableObjects
 {

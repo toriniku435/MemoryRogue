@@ -1,6 +1,6 @@
 using ToriStudio.LocalData;
-using ToriStudio.MemoryRogue.Common.Interaction;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Foundation.Interaction;
 using ToriStudio.MemoryRogue.BattleScene.Match;
 using ToriStudio.MemoryRogue.BattleScene.Monitor;
 using ToriStudio.MemoryRogue.BattleScene.Piles;

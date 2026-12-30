@@ -1,5 +1,5 @@
 using System;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.BattleScene.Match;
 using ToriStudio.MemoryRogue.BattleScene.Monitor;
 using ToriStudio.MemoryRogue.BattleScene.Piles;

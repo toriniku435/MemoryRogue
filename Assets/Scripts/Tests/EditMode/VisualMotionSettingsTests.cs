@@ -1,11 +1,11 @@
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
     /// <summary>
-    /// Common/Foundation/VisualMotion の Settings が、持っている調整値どおりの範囲を返すこと。
+    /// Foundation/VisualMotion の Settings が、持っている調整値どおりの範囲を返すこと。
     /// </summary>
     public class VisualMotionSettingsTests
     {

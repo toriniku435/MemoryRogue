@@ -1,6 +1,6 @@
 using System;
 using R3;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.PackageImpl.SceneTransition;
 
 namespace ToriStudio.MemoryRogue.MapScene.Tutorial
 {

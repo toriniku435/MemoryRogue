@@ -2,8 +2,8 @@ using UnityEngine;
 using VContainer;
 using ToriStudio.LocalData;
 using ToriStudio.WindowHosting;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.PackageImpl.WindowHosting;
 using ToriStudio.MemoryRogue.Window.Options.Presenters;
 using ToriStudio.MemoryRogue.Window.Options.Views;
 

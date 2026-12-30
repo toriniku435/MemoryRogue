@@ -1,13 +1,14 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.Features.Cards;
 using ToriStudio.MemoryRogue.Features.Run;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
 using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Run.Records;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 using ToriStudio.MemoryRogue.TitleScene.Helpers;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
@@ -48,16 +49,17 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
 
             var reloaded = new ClearRecordRepository(TestSaveStores.Cipher(_directory));
             reloaded.Load();
-            CollectionAssert.AreEqual(new[] { "Trojan", "Botnet" }, reloaded.Data.discoveredEnemies);
+            CollectionAssert.AreEqual(new[] { "Trojan", "Botnet" }, reloaded.Data.DiscoveredEnemyIds);
         }
 
         // 記録だけ
         [Test]
         public void Resolve_UsesTheRecord()
         {
-            var clear = new CampaignClearData { discoveredEnemies = new List<string> { "X" } };
+            var records = new ClearRecords();
+            records.DiscoverEnemies(new[] { NewEnemy("X") });
 
-            var ids = EnemyDiscoveryHelper.Resolve(clear, null, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(records, null, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "X" }, ids);
         }
@@ -66,10 +68,14 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
         [Test]
         public void Resolve_AClearedEpisodeCountsEveryStage()
         {
-            var clear = new CampaignClearData();
-            clear.clears.Add(new CampaignClearRecord { episodeIndex = 0 });
+            var records = new ClearRecords();
+            records.RecordClear(
+                new CampaignResult(0, 0, 0, 0, 0, CampaignRank.E, EndingRoute.Bad),
+                0,
+                new CardData[0],
+                default);
 
-            var ids = EnemyDiscoveryHelper.Resolve(clear, null, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(records, null, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "A", "B", "C" }, ids);
         }
@@ -81,7 +87,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             var campaign = new RunState();
             campaign.Progress.Restore(2, 0, 0);
 
-            var ids = EnemyDiscoveryHelper.Resolve(null, campaign, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(new ClearRecords(), campaign, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "A", "B" }, ids);
         }
@@ -99,13 +105,18 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             SetPrivateField(endlessBalance, "_enemies", new[] { entry });
 
             Assert.IsEmpty(EnemyDiscoveryHelper.Resolve(
-                null,
+                new ClearRecords(),
                 null,
                 NewChallengeRun(0, 0),
                 NewBalance(),
                 endlessBalance));
             CollectionAssert.AreEquivalent(new[] { "A" },
-                EnemyDiscoveryHelper.Resolve(null, null, NewChallengeRun(3, 5), NewBalance(), endlessBalance));
+                EnemyDiscoveryHelper.Resolve(
+                    new ClearRecords(),
+                    null,
+                    NewChallengeRun(3, 5),
+                    NewBalance(),
+                    endlessBalance));
         }
 
         private void SetPrivateField(object target, string fieldName, object value)

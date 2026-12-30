@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 using Object = UnityEngine.Object;
 
 namespace ToriStudio.MemoryRogue.Editor

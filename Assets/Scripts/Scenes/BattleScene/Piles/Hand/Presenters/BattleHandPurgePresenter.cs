@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using R3;
 using ToriStudio.Framework2D.VContainer;
 using ToriStudio.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.Localization;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
 using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Foundation.Localization;
+using ToriStudio.MemoryRogue.Foundation.Sound;
 
 namespace ToriStudio.MemoryRogue.BattleScene.Piles
 {

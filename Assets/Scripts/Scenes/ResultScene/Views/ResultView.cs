@@ -2,11 +2,11 @@ using System.Text;
 using R3;
 using UnityEngine;
 using ToriStudio.Framework2D.VContainer;
-using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
-using ToriStudio.MemoryRogue.Common.Views;
-using ToriStudio.MemoryRogue.Common.VisualMotion;
 using ToriStudio.MemoryRogue.Features.Palette;
 using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Foundation.Sound;
+using ToriStudio.MemoryRogue.Foundation.Views;
+using ToriStudio.MemoryRogue.Foundation.VisualMotion;
 
 namespace ToriStudio.MemoryRogue.ResultScene.Views
 {

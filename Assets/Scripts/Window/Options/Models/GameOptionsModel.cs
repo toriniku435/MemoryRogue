@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using R3;
-using ToriStudio.MemoryRogue.Common.Settings;
+using ToriStudio.MemoryRogue.Foundation.Settings;
 
 namespace ToriStudio.MemoryRogue.Window.Options.Models
 {

@@ -20,15 +20,21 @@ BootScene ──▶ TitleScene ──▶ MapScene ⇄ BattleScene
 
 ## 🧱 レイヤー（MVP + UseCase）
 
-```
-Model ──R3──▶ Presenter ──▶ View
-  ▲                               │
-  └──── UseCase ◀──── 入力 ───────┘
+```mermaid
+flowchart LR
+    View -- 入力 --> Presenter
+    Presenter -- 表示 --> View
+    Presenter -- 手順のある操作 --> UseCase
+    UseCase --> Model
+    Presenter -- 1つの Model で済む操作 --> Model
+    Model -- 変化の通知（R3） --> Presenter
 ```
 
+View の入力は、必ず Presenter が受ける。UseCase を挟むのは、複数の Model にまたがる操作や、保存・シーン遷移を伴う操作だけ。1 つの Model で済む操作（マーケットの個数の増減など）は、Presenter が Model を直接呼ぶ。
+
 - 📦 **Model** — 状態を持ち、R3 で公開する（値は `ReadOnlyReactiveProperty`、出来事は `Observable`）。**Unity の API を呼ばない**。
-- ⚙️ **UseCase** — プレイヤー操作に応じて Model を変更する手順。
-- 🔌 **Presenter** — Model の変化を View に流し、View の入力を UseCase に渡す。すべて `PresenterBase` を継承し、
+- ⚙️ **UseCase** — 複数の Model や保存・遷移にまたがる手順。
+- 🔌 **Presenter** — Model の変化を View に流し、View の入力を UseCase か Model に渡す。すべて `PresenterBase` を継承し、
   コンストラクタは保持のみ → `Initialize()` で購読 → `Dispose()` で解除。言語切替は `OnLocaleChanged()`。
 - 🖼️ **View** — `MonoBehaviour`。表示と、入力を R3 の `Observable` で知らせるだけ。ルールは持たない。
 - 🧩 **ViewHolder** — シーンの View 参照を束ねる純クラス。スコープのフィールドとして Inspector で紐付ける。
@@ -38,12 +44,12 @@ Model ──R3──▶ Presenter ──▶ View
 
 ```
 Assets/Scripts/
-├── Common/               ゲームの土台（ゲームのルールは置かない）
-│   ├── Foundation/       起動・ローカライズ・マスターデータ・演出の部品など
-│   └── _PackageImpl/     下のパッケージに渡す、このゲームの分（シーン名、遷移データ、保存する中身 …）
-├── Features/<Name>/      ゲームそのもの（Battle / Run / Cards / CardPacks / Statuses / Units / Palette）
 ├── Scenes/<Scene>/       画面ごとの状態・流れ・表示
 ├── Window/<Name>/        ウインドウ 1 つにつき 1 フォルダ
+├── Boot/                 起動。常駐する部品とサービスをまとめて用意する
+├── PackageImpl/<Name>/   下のパッケージに渡す、このゲームの分（シーン名、遷移データ、保存する形 …）
+├── Features/<Name>/      ゲームそのもの（Battle / Run / Cards / CardPacks / Statuses / Units / Palette）
+├── Foundation/<Name>/    ゲームのルールを知らない土台（ローカライズ・マスターデータ・音の ID・演出の部品など）
 ├── Editor/               エディタ拡張（データ編集、シミュレータ）
 └── Tests/                EditMode / PlayMode
 
@@ -56,21 +62,28 @@ Samples/Framework2DSample/    パッケージだけで動く最小のプロジ�
 
 ### 依存の向き
 
-```
-Scenes ──┐
-         ├──▶ Features ⇄ Common ──▶ Packages
-Window ──┘
-```
+**上の層は、下の層をどれでも使える。下の層は、上の層を使えない。**
 
-- 🙈 シーンは、`Common/_PackageImpl/WindowHosting/` の InitData とハンドラ越しにウインドウを使うので、中の型を知らずに済む（例外は戦闘中のログ表示 `BattleLogFeedView` で、ログウインドウの行の View を使い回す）。ウインドウからシーンは参照しない。
-- `Common` のうち `Features` の型を使うのは `_PackageImpl`（保存する中身や遷移データ）だけ。`Features` は効果音の ID などを `Common` から使う。
+| 層（上から順） | 役割 |
+| --- | --- |
+| `Scenes` / `Window` と、`Boot` | 画面と、起動。この 2 つは互いに使わない |
+| `PackageImpl` | セーブ・遷移データなど、ルールとパッケージをつなぐ |
+| `Features` | ゲームのルール |
+| `Foundation` | ゲームのルールを知らない土台 |
+
+- 🎲 `Features`（ルール）は、どう保存されるかも、どの画面で使われるかも知らない。
+- 💾 セーブは、ルールの状態（`RunState`、`ClearRecords`）と保存する形（`RunSaveData`、`ClearSaveData`）を、`PackageImpl` の Mapper が変換する。
+- 🚀 `Boot` は全部をまとめて用意する役なので、下の層をどれも使う。反対に、`Boot` を使う層は無い。
+- 🙈 シーンは、`PackageImpl/WindowHosting/` の InitData とハンドラ越しにウインドウを使うので、中の型を知らずに済む（例外は戦闘中のログ表示 `BattleLogFeedView` で、ログウインドウの行の View を使い回す）。ウインドウからシーンは参照しない。
 
 次の参照は禁止で、`SceneDependencyTests` が検出する。
 
 - シーン → 別のシーン
 - ウインドウ → シーン、別のウインドウ
-- `Common` / `Features` → シーン、ウインドウ
-- `Common/Foundation` → `Features`
+- `Boot` / `PackageImpl` / `Features` / `Foundation` → シーン、ウインドウ
+- `Foundation` → `Features`、`PackageImpl`、`Boot`
+- `Features` → `PackageImpl`、`Boot`
+- `PackageImpl`、シーン、ウインドウ → `Boot`
 - `Features` のルールとデータ → View、Presenter
 - シーンの中のモジュール → 別のモジュール（次の節）
 
@@ -130,11 +143,11 @@ Window ──┘
 ## 🔀 シーン遷移
 
 - `ISceneNavigator.LoadScene(data)`（`SceneTransitionFacade.LoadScene` の包み）だけを使う（`SceneManager` を直接呼ばない）。
-- 遷移データ（`SceneTransitionData`）が**行き先を自分で持つ**。1 型 = 1 行き先。型は `Common/_PackageImpl/SceneTransition/TransitionData/` に置き、どのシーンにも属さない。
+- 遷移データ（`SceneTransitionData`）が**行き先を自分で持つ**。1 型 = 1 行き先。型は `PackageImpl/SceneTransition/TransitionData/` に置き、どのシーンにも属さない。
 - 受け取り側はシーンのスコープ。`LifetimeScopeSceneEnterHook` が遷移データを VContainer に積み、スコープが `TData` として登録するので、Entry や UseCase はコンストラクタで受け取る（単体再生時はシーンごとの StandaloneData アセットから作った仮データ）。
 - 戻り値は「どう包んで返すか」を呼び出し側が関数で渡す（`CreateReturnData`）。呼ばれた側は戻り先を知らない。
 - 🧊 シーンをまたぐ ScriptableObject は **ID で渡し**、`MasterDataManager` で引き直す(一覧は常駐する `GameBoot.prefab` が持つので、アンロードされない)。
-- 💾 シーンをまたいで残る状態は、`LocalDataFacade`（`Packages/com.toristudio.localdata/`）に登録したリポジトリ（このゲームの分は `Common/_PackageImpl/LocalData/`）に置く。起動時にすべて読み込む。
+- 💾 シーンをまたいで残る状態は、`LocalDataFacade`（`Packages/com.toristudio.localdata/`）に登録したリポジトリ（このゲームの分は `PackageImpl/LocalData/`）に置く。起動時にすべて読み込む。
 - ✨ 切り替え中は `GlitchSceneTransitionEffect` のグリッチが画面を覆い、フリーズを見せない。
 
 ## 🪟 ウインドウ

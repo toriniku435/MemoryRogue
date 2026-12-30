@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ToriStudio.MemoryRogue.Common.GameData;
 using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Foundation.GameData;
 
 namespace ToriStudio.MemoryRogue.TitleScene.ScriptableObjects
 {

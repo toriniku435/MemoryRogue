@@ -1,7 +1,7 @@
 using System.IO;
 using NUnit.Framework;
-using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
-using ToriStudio.MemoryRogue.Common.Settings;
+using ToriStudio.MemoryRogue.Foundation.Settings;
+using ToriStudio.MemoryRogue.PackageImpl.LocalData;
 
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {

@@ -8,14 +8,15 @@ using UnityEngine;
 namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
     /// <summary>
-    /// 依存の向き: シーン同士は互いを参照しない。Window はシーンもほかの Window も参照しない（シーンが Window を使う）。Common と Features はどちらも参照しない。
-    /// Features の中では、決まりとデータが View / Presenter を参照しない。
-    /// シーンをまたいで渡すもの（パラメータ・結果）は Common/_PackageImpl/SceneTransition/TransitionData に置く。
+    /// 依存の向き: シーン同士は互いを参照しない。Window はシーンもほかの Window も参照しない（シーンが Window を使う）。下の4つの層はどちらも参照しない。
+    /// 層の間は Boot → PackageImpl → Features → Foundation の一方通行。Features の中では、決まりとデータが View / Presenter を参照しない。
+    /// シーンをまたいで渡すもの（パラメータ・結果）は PackageImpl/SceneTransition/TransitionData に置く。
     /// using を1行足すだけで破れ、コンパイルは通ってしまうので、ソースの名前空間の参照をここで見張る
     /// </summary>
     public sealed class SceneDependencyTests
     {
         private const string WindowFolder = "Window";
+        private static readonly string[] LayerFolders = { "Boot", "PackageImpl", "Features", "Foundation" };
 
         private static string ScriptsRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "Scripts"));
         private static string ScenesRoot => Path.Combine(ScriptsRoot, "Scenes");
@@ -33,7 +34,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
             }
             Assert.IsEmpty(
                 violations,
-                "シーンが別のシーンを参照しています（渡すものは Common/_PackageImpl/SceneTransition/TransitionData へ）:\n" + string.Join(
+                "シーンが別のシーンを参照しています（渡すものは PackageImpl/SceneTransition/TransitionData へ）:\n" + string.Join(
                     "\n",
                     violations));
         }
@@ -61,21 +62,39 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
         }
 
         [Test]
-        public void CommonAndFeatures_DoNotReferenceSceneOrWindow()
+        public void Layers_DoNotReferenceSceneOrWindow()
         {
             var targets = SceneNames().Append(WindowFolder).ToList();
-            var violations = FindReferences(Path.Combine(ScriptsRoot, "Common"), targets)
-                .Concat(FindReferences(Path.Combine(ScriptsRoot, "Features"), targets));
-            Assert.IsEmpty(violations, "Common か Features がシーンか Window を参照しています:\n" + string.Join("\n", violations));
+            var violations = LayerFolders.SelectMany(layer => FindReferences(Path.Combine(ScriptsRoot, layer), targets));
+            Assert.IsEmpty(violations, "シーンか Window より下の層が、シーンか Window を参照しています:\n" + string.Join("\n", violations));
         }
 
-        // 土台はゲームの中身を知らない。起動（Boot）だけは、全部をまとめて用意する役なので例外
-        [Test]
-        public void Foundation_DoesNotReferenceFeatures()
+        // 層の向きは一方通行: Boot（起動）→ PackageImpl（セーブや遷移データ）→ Features（決まり）→ Foundation（土台）。
+        // 例外は無い。上の層を使いたくなったら、その型がどの層のものかを見直す。
+        // 名前空間の親を共有していて、using なしでも PackageImpl.… と書けるので、省略した名前でも見る
+        [TestCase("Foundation", "Features", "PackageImpl", "Boot")]
+        [TestCase("Features", "PackageImpl", "Boot")]
+        [TestCase("PackageImpl", "Boot")]
+        [TestCase("Scenes", "Boot")]
+        [TestCase("Window", "Boot")]
+        public void Layers_DependInOneDirection(string folder, params string[] upperLayers)
         {
-            var violations = FindReferences(Path.Combine(ScriptsRoot, "Common", "Foundation"), new[] { "Features" })
-                .Where(violation => !violation.StartsWith("Common/Foundation/Boot/")).ToList();
-            Assert.IsEmpty(violations, "Foundation が Features を参照しています:\n" + string.Join("\n", violations));
+            var pattern = new Regex(
+                @"(?<![\.\w])(?:ToriStudio\.MemoryRogue\.)?(" + string.Join("|", upperLayers) + @")\.\w+");
+            var violations = new List<string>();
+            string root = Path.Combine(ScriptsRoot, folder);
+            foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+            {
+                // このファイル自身の namespace の宣言は数えない
+                string code = Regex.Replace(Strip(File.ReadAllText(file)), @"^\s*namespace [^\n]*", "", RegexOptions.Multiline);
+                foreach (Match match in pattern.Matches(code))
+                {
+                    violations.Add(file.Substring(ScriptsRoot.Length + 1).Replace('\\', '/') + " -> " + match.Value);
+                }
+            }
+            Assert.IsEmpty(
+                violations.Distinct(),
+                $"{folder} が上の層を参照しています:\n" + string.Join("\n", violations.Distinct()));
         }
 
         // 機能の決まりとデータは画面を知らない（画面なしで戦闘やランを進められるように）。
@@ -91,7 +110,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
 
             var pattern = new Regex(
                 @"(?<![\.\w])(" + string.Join("|", displayTypes.Select(Regex.Escape)) + @")\b"
-                + @"|\bToriStudio\.MemoryRogue\.Common\.(Views|Presenters)\b");
+                + @"|\bToriStudio\.MemoryRogue\.Foundation\.(Views|Presenters)\b");
             var violations = new List<string>();
             foreach (string file in files[false].Where(file => !IsUnder(file, "UnitVisuals")))
             {
@@ -113,7 +132,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
         public void SubFeature_IsReachedOnlyThroughItsTop()
         {
             var violations = new List<string>();
-            var gameFiles = new[] { ScenesRoot, WindowRoot, Path.Combine(ScriptsRoot, "Common"), Path.Combine(ScriptsRoot, "Features") }
+            var gameFiles = LayerFolders.Select(layer => Path.Combine(ScriptsRoot, layer)).Append(ScenesRoot).Append(WindowRoot)
                 .SelectMany(root => Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories)).ToList();
             var features = Directory.GetDirectories(ScenesRoot, "*", SearchOption.AllDirectories)
                 .Where(dir => Directory.GetFiles(dir, "*Facade.cs").Length > 0);
@@ -141,7 +160,7 @@ namespace ToriStudio.MemoryRogue.Tests.EditMode
                 "サブ機能の中身を外から参照しています（窓口を通す）:\n" + string.Join("\n", violations.Distinct()));
         }
 
-        // シーンのサブ機能（Scope・Shared 以外の直下のフォルダ）は互いを知らない: 名指ししてよいのは Common・Features・Shared・自分のフォルダの型だけ。
+        // シーンのサブ機能（Scope・Shared 以外の直下のフォルダ）は互いを知らない: 名指ししてよいのは 下の層・Shared・自分のフォルダの型だけ。
         // サブ機能どうしのやり取りは、Scope が窓口の Context と event でつなぐ
         [Test]
         public void SubFeatures_DoNotReferenceEachOther()

@@ -1,4 +1,4 @@
-using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Foundation.Specs;
 
 namespace ToriStudio.MemoryRogue.Features.Statuses
 {
