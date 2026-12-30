@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Settings.LocalizationSettings
   m_StartupSelectors:
   - rid: 2090394170127024315
-  - rid: 2743344207589539916
   - rid: 2090394170127024316
   - rid: 2090394170127024317
   m_AvailableLocales:
@@ -206,6 +205,3 @@ MonoBehaviour:
         - default
         - d
         - 
-    - rid: 2743344207589539916
-      type: {class: GameSettingsLocaleSelector, ns: Live2DCardRogue.Common.Settings, asm: Live2DCardRogue.Runtime}
-      data: 

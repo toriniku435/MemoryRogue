@@ -63,9 +63,11 @@ dotnet_style_qualification_for_property = false:suggestion
 dotnet_style_qualification_for_method = false:suggestion
 dotnet_style_qualification_for_event = false:suggestion
 
-# using directives: System first, then everything else; not strictly alphabetized in the codebase, so left as a suggestion only.
+# using directives: grouped (System, outside libraries, ToriStudio packages, game Common, rest of the game), ordinal inside each
+# group, no blank lines (CLAUDE.md, UsingOrderTests). The IDE only knows System-first; unused ones show as IDE0005.
 dotnet_sort_system_directives_first = true:suggestion
 dotnet_separate_import_directive_groups = false
+dotnet_diagnostic.IDE0005.severity = suggestion
 
 #### Naming conventions ####
 

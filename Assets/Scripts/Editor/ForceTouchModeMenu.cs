@@ -1,10 +1,12 @@
 using UnityEditor;
-using Live2DCardRogue.Common.Interaction;
+using ToriStudio.MemoryRogue.Common.Interaction;
 
-namespace Live2DCardRogue.Editor
+namespace ToriStudio.MemoryRogue.Editor
 {
-    // エディタのゲームビューで、マウスのままタッチ版の操作（タップで説明、手札は2回タップで使う）を試すための切り替え。
-    // マウスのクリックがそのままタップの代わりになる。設定はこのPCのエディタにだけ残る（EditorPrefs）
+    /// <summary>
+    /// エディタのゲームビューで、マウスのままタッチ版の操作（タップで説明、手札は2回タップで使う）を試すための切り替え。
+    /// マウスのクリックがそのままタップの代わりになる。設定はこのPCのエディタにだけ残る（EditorPrefs）
+    /// </summary>
     public static class ForceTouchModeMenu
     {
         private const string MenuPath = "Tools/Interaction/Force Touch Mode";

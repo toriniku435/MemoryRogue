@@ -1,29 +1,16 @@
-using Live2DCardRogue.BattleScene.Data;
-using Live2DCardRogue.BattleScene.Models;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// EnemyPartyModel のテスト。
+    /// </summary>
     public sealed class EnemyPartyModelTests
     {
-        private static BattleEnemy NewEnemy(int maxHp = 30)
-        {
-            // EnemyData も Inspector 専用なので、テストからは空のインスタンスで足りる
-            // (このモデルが見るのは BattleEnemy.Status だけ)
-            return new BattleEnemy(
-                ScriptableObject.CreateInstance<EnemyData>(),
-                new UnitStatusModel(maxHp: maxHp, maxStamina: 0));
-        }
-
-        private static void Defeat(BattleEnemy enemy)
-        {
-            enemy.Status.ChangeHp(HpChangeType.TakeAttackDamage, -enemy.Status.CurrentHp);
-        }
-
         [Test]
         public void FindNextLivingTarget_ReturnsTheNextEnemyInOrder()
         {
@@ -105,6 +92,20 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Defeat(second);
             Assert.IsTrue(party.AreAllDefeated);
+        }
+
+        private BattleEnemy NewEnemy(int maxHp = 30)
+        {
+            // EnemyData も Inspector 専用なので、テストからは空のインスタンスで足りる
+            // (このモデルが見るのは BattleEnemy.Status だけ)
+            return new BattleEnemy(
+                ScriptableObject.CreateInstance<EnemyData>(),
+                new UnitStatusModel(maxHp: maxHp, maxStamina: 0));
+        }
+
+        private void Defeat(BattleEnemy enemy)
+        {
+            enemy.Status.ChangeHp(HpChangeType.TakeAttackDamage, -enemy.Status.CurrentHp);
         }
     }
 }

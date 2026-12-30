@@ -1,36 +1,37 @@
-using System;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.ResultScene.Views;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.ResultScene.Views;
 
-namespace Live2DCardRogue.ResultScene.Presenters
+namespace ToriStudio.MemoryRogue.ResultScene.Presenters
 {
-    // リザルト画面を受け持つPresenter。ラベルを流し込み、成績を View に渡して演出を始め、
-    // 「タイトルへ」が押されたことを報告する
+    /// <summary>
+    /// ストーリーのリザルトを受け持つ Presenter。ラベルと成績を View に渡して演出を始め、「タイトルへ」で戻る。
+    /// キャンペーンの状態は、次にタイトルでモードを選んだときに初期化される。
+    /// </summary>
     public sealed class ResultPresenter : PresenterBase
     {
-        private readonly ResultSceneViewContainer _viewContainer;
+        private readonly ResultSceneViewHolder _viewHolder;
         private readonly CampaignResult _result;
-        private readonly Action _onBackToTitle;
+        private readonly ISceneNavigator _sceneNavigator;
 
-        public ResultPresenter(ResultSceneViewContainer viewContainer, CampaignResult result, Action onBackToTitle)
+        public ResultPresenter(ResultSceneViewHolder viewHolder, CampaignResult result, ISceneNavigator sceneNavigator)
         {
-            _viewContainer = viewContainer;
+            _viewHolder = viewHolder;
             _result = result;
-            _onBackToTitle = onBackToTitle;
+            _sceneNavigator = sceneNavigator;
         }
 
         protected override void OnInitialize()
         {
-            _viewContainer.BackToTitleButton.onClick.AddListener(HandleBackToTitle);
+            _viewHolder.BackToTitleButton.RegisterClick(HandleBackToTitle);
             ApplyLabels();
-            _viewContainer.ResultView.Play(_result, onFinished: null);
+            _viewHolder.ResultView.Play(_result);
         }
 
         protected override void OnDispose()
         {
-            _viewContainer.BackToTitleButton.onClick.RemoveListener(HandleBackToTitle);
         }
 
         protected override void OnLocaleChanged()
@@ -40,17 +41,17 @@ namespace Live2DCardRogue.ResultScene.Presenters
 
         private void ApplyLabels()
         {
-            _viewContainer.TitleLabel.text = LocalizationHelper.GetUiText(UiTextKey.Result);
-            _viewContainer.TokenRowLabel.text = LocalizationHelper.GetUiText(UiTextKey.ResultRemainingTokens);
-            _viewContainer.BackupRowLabel.text = LocalizationHelper.GetUiText(UiTextKey.ResultBackupBoosts);
-            _viewContainer.ScoreLabel.text = LocalizationHelper.GetUiText(UiTextKey.Score);
-            _viewContainer.RankLabel.text = LocalizationHelper.GetUiText(UiTextKey.Rank);
-            _viewContainer.BackToTitleLabel.text = LocalizationHelper.GetUiText(UiTextKey.BackToTitle);
+            _viewHolder.TitleLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Result));
+            _viewHolder.TokenRowLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.ResultRemainingTokens));
+            _viewHolder.BackupRowLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.ResultBackupBoosts));
+            _viewHolder.ScoreLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Score));
+            _viewHolder.RankLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Rank));
+            _viewHolder.BackToTitleLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.BackToTitle));
         }
 
         private void HandleBackToTitle()
         {
-            _onBackToTitle.Invoke();
+            _sceneNavigator.LoadScene(new TitleSceneTransitionData());
         }
     }
 }

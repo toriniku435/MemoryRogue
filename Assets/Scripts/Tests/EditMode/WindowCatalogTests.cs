@@ -1,24 +1,20 @@
 using System;
 using System.Linq;
 using System.Runtime.Serialization;
-using Live2DCardRogue.Common.WindowSystem;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // カタログの抜けや取り違えは、そのウインドウを生成したとき（シーンを開いたとき）まで分からないので、ここで先に確かめる
+    /// <summary>
+    /// カタログの抜けや取り違えは、そのウインドウを生成したとき（シーンを開いたとき）まで分からないので、ここで先に確かめる
+    /// </summary>
     public sealed class WindowCatalogTests
     {
-        private const string CatalogPath = "Assets/Resources/WindowCatalog.asset";
-
-        private static WindowCatalog LoadCatalog()
-        {
-            var catalog = AssetDatabase.LoadAssetAtPath<WindowCatalog>(CatalogPath);
-            Assert.IsNotNull(catalog, $"{CatalogPath} がありません（WindowUseCase が Resources から読む）");
-            return catalog;
-        }
+        private const string CatalogPath = "Assets/ScriptableObjects/WindowCatalog.asset";
 
         [Test]
         public void EveryWindowId_HasAPrefab()
@@ -51,14 +47,23 @@ namespace Live2DCardRogue.Tests.EditMode
                 var prefab = catalog.Find(id);
                 if (prefab == null) continue;
 
-                var initializers = prefab.GetComponentsInChildren<IWindowInitializer>(true);
-                Assert.AreEqual(1, initializers.Length, $"{prefab.name}（{id}）には IWindowInitializer が1つだけ要ります");
-                Assert.AreSame(prefab, ((Component)initializers[0]).gameObject, $"{prefab.name}（{id}）の IWindowInitializer はプレハブのルートに付けます");
+                var initializers = prefab.GetComponentsInChildren<MonoBehaviour>(true).Where(IsWindowInitializer).ToArray();
+                Assert.AreEqual(1, initializers.Length, $"{prefab.name}（{id}）には WindowInitializerBase が1つだけ要ります");
+                Assert.AreSame(
+                    prefab,
+                    initializers[0].gameObject,
+                    $"{prefab.name}（{id}）の WindowInitializerBase はプレハブのルートに付けます");
 
                 var dataType = InitDataTypeOf(initializers[0].GetType());
                 // Id は定数を返すだけなので、コンストラクタの依存を用意せずに読む
-                var data = (WindowInitDataBase)FormatterServices.GetUninitializedObject(dataType);
-                Assert.AreEqual(id, data.Id, $"{prefab.name} の {initializers[0].GetType().Name} は {dataType.Name}（{data.Id}）を受け取ります");
+                Assert.IsTrue(
+                    typeof(ICatalogWindowData).IsAssignableFrom(dataType),
+                    $"{dataType.Name} が ICatalogWindowData を実装していません");
+                var data = (ICatalogWindowData)FormatterServices.GetUninitializedObject(dataType);
+                Assert.AreEqual(
+                    id,
+                    data.Id,
+                    $"{prefab.name} の {initializers[0].GetType().Name} は {dataType.Name}（{data.Id}）を受け取ります");
             }
         }
 
@@ -70,24 +75,46 @@ namespace Live2DCardRogue.Tests.EditMode
             foreach (WindowId id in Enum.GetValues(typeof(WindowId)))
             {
                 var prefab = catalog.Find(id);
-                var initializer = prefab != null ? prefab.GetComponent<IWindowInitializer>() as MonoBehaviour : null;
+                var initializer = prefab != null ? prefab.GetComponents<MonoBehaviour>().FirstOrDefault(IsWindowInitializer) : null;
                 if (initializer == null) continue;
 
                 var property = new SerializedObject(initializer).GetIterator();
                 while (property.NextVisible(true))
                 {
                     if (property.propertyType != SerializedPropertyType.ObjectReference || property.name == "m_Script") continue;
-                    Assert.IsNotNull(property.objectReferenceValue, $"{prefab.name} の {initializer.GetType().Name}.{property.name} が未設定です");
+                    Assert.IsNotNull(
+                        property.objectReferenceValue,
+                        $"{prefab.name} の {initializer.GetType().Name}.{property.name} が未設定です");
                 }
             }
         }
 
-        private static Type InitDataTypeOf(Type initializerType)
+        private WindowCatalog LoadCatalog()
         {
-            for (var t = initializerType; t != null; t = t.BaseType)
+            var catalog = AssetDatabase.LoadAssetAtPath<WindowCatalog>(CatalogPath);
+            Assert.IsNotNull(catalog, $"{CatalogPath} がありません（GameBoot が CatalogWindowPrefabLoader に渡す）");
+            return catalog;
+        }
+
+        private bool IsWindowInitializer(MonoBehaviour component)
+        {
+            return component != null && FindInitializerBase(component.GetType()) != null;
+        }
+
+        // WindowInitializerBase<TData, TPresenter> の型。パッケージの IWindowInitializer は internal なので、基底をたどって見つける
+        private Type FindInitializerBase(Type type)
+        {
+            for (var t = type; t != null; t = t.BaseType)
             {
-                if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(WindowInitializerBase<,>)) return t.GetGenericArguments()[0];
+                if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(WindowInitializerBase<,>)) return t;
             }
+            return null;
+        }
+
+        private Type InitDataTypeOf(Type initializerType)
+        {
+            var initializerBase = FindInitializerBase(initializerType);
+            if (initializerBase != null) return initializerBase.GetGenericArguments()[0];
             throw new InvalidOperationException($"{initializerType.Name} は WindowInitializerBase<TData, TPresenter> を継承していません");
         }
     }

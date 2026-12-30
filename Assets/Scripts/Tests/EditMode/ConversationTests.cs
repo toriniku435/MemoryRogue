@@ -1,14 +1,18 @@
 using System.Collections.Generic;
 using System.Text;
-using Live2DCardRogue.Common.Conversation;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine.TextCore.LowLevel;
+using ToriStudio.MemoryRogue.Common.Conversation;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Window.Conversation.Models;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// ConversationRunner のテスト。
+    /// </summary>
     public sealed class ConversationRunnerTests
     {
         [Test]
@@ -34,16 +38,12 @@ namespace Live2DCardRogue.Tests.EditMode
         }
     }
 
-    // 会話アセットはローカライズの表の外にある文なので、FontCoverageTests が見ない。ここで同じように確かめる
+    /// <summary>
+    /// 会話アセットはローカライズの表の外にある文なので、FontCoverageTests が見ない。ここで同じように確かめる
+    /// </summary>
     public sealed class ConversationDataTests
     {
         private const string FontAssetPath = "Assets/Fonts/DotGothic16/DotGothic16-Regular SDF.asset";
-
-        private static IEnumerable<ConversationData> AllConversations()
-        {
-            foreach (var guid in AssetDatabase.FindAssets("t:ConversationData"))
-                yield return AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid));
-        }
 
         [Test]
         public void EveryConversation_HasAnIdAndNoEmptyLine()
@@ -52,7 +52,11 @@ namespace Live2DCardRogue.Tests.EditMode
             {
                 Assert.IsFalse(string.IsNullOrEmpty(conversation.Id), $"{conversation.name}: ID が空");
                 for (int i = 0; i < conversation.Lines.Count; i++)
-                    Assert.IsFalse(string.IsNullOrEmpty(conversation.Lines[i]?.Text), $"{conversation.name}: {i + 1}行目の台詞が空");
+                {
+                    Assert.IsFalse(
+                        string.IsNullOrEmpty(conversation.Lines[i]?.Text),
+                        $"{conversation.name}: {i + 1}行目の台詞が空");
+                }
             }
         }
 
@@ -61,7 +65,9 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var seen = new HashSet<string>();
             foreach (var conversation in AllConversations())
+            {
                 Assert.IsTrue(seen.Add(conversation.Id), $"会話の ID {conversation.Id} が重なっている（{conversation.name}）");
+            }
         }
 
         [Test]
@@ -69,7 +75,9 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetPath);
             FontEngine.InitializeFontEngine();
-            Assert.AreEqual(FontEngineError.Success, FontEngine.LoadFontFace(font.sourceFontFile, (int)font.faceInfo.pointSize));
+            Assert.AreEqual(
+                FontEngineError.Success,
+                FontEngine.LoadFontFace(font.sourceFontFile, (int)font.faceInfo.pointSize));
 
             var missing = new SortedSet<string>();
             foreach (var conversation in AllConversations())
@@ -79,14 +87,20 @@ namespace Live2DCardRogue.Tests.EditMode
                     foreach (var ch in (line?.Speaker ?? "") + (line?.Text ?? ""))
                     {
                         if (char.IsControl(ch) || char.IsWhiteSpace(ch)) continue;
-                        if (FontEngine.TryGetGlyphWithUnicodeValue(ch, GlyphLoadFlags.LOAD_NO_BITMAP, out var glyph) && glyph.index != 0) continue;
+                        if (FontEngine.TryGetGlyphWithUnicodeValue(
+                            ch,
+                            GlyphLoadFlags.LOAD_NO_BITMAP,
+                            out var glyph) && glyph.index != 0) continue;
                         missing.Add($"'{ch}' (U+{(int)ch:X4}) in {conversation.name}");
                     }
                 }
             }
 
             var message = new StringBuilder("DotGothic16 に無い文字:\n");
-            foreach (var line in missing) message.AppendLine(line);
+            foreach (var line in missing)
+            {
+                message.AppendLine(line);
+            }
             Assert.IsEmpty(missing, message.ToString());
         }
 
@@ -94,11 +108,21 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void DefaultCampaign_HasAnOpeningAndAClearConversationPerStage()
         {
-            var balance = AssetDatabase.LoadAssetAtPath<CampaignBalance>("Assets/ScriptableObjects/CampaignBalance.asset");
+            var balance = AssetDatabase.LoadAssetAtPath<RunBalance>("Assets/ScriptableObjects/RunBalance.asset");
             var campaign = balance.GetEpisode(0);
             Assert.IsNotNull(campaign.OpeningConversation, "エピソードの始まりの会話が空欄");
             foreach (var stage in campaign.CreateStages())
+            {
                 Assert.IsNotNull(stage.ClearConversation, $"{stage.name}: クリア後の会話が空欄");
+            }
+        }
+
+        private IEnumerable<ConversationData> AllConversations()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:ConversationData"))
+            {
+                yield return AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid));
+            }
         }
     }
 }

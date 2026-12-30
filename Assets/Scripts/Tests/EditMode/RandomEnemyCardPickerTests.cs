@@ -1,29 +1,18 @@
 using System.Collections.Generic;
 using System.Reflection;
-using Live2DCardRogue.Common.Models.EnemyCardPickers;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// RandomEnemyCardPicker のテスト。
+    /// </summary>
     public sealed class RandomEnemyCardPickerTests
     {
-        private static CardData NewCard(string id)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            typeof(CardData)
-                .GetField("_id", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(card, id);
-            return card;
-        }
-
-        private static CardData[] ThreeCards()
-        {
-            return new[] { NewCard("Attack"), NewCard("Block"), NewCard("StrongAttack") };
-        }
-
-        // Directorはこの戻り値をそのままforeachするので、nullを返してはいけない
+        // BattleFlowはこの戻り値をそのままforeachするので、nullを返してはいけない
         [Test]
         public void Pick_NoCandidates_ReturnsEmptyNotNull()
         {
@@ -76,6 +65,20 @@ namespace Live2DCardRogue.Tests.EditMode
                     Assert.Contains(card, cards);
                 }
             }
+        }
+
+        private CardData NewCard(string id)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            typeof(CardData)
+                .GetField("_id", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(card, id);
+            return card;
+        }
+
+        private CardData[] ThreeCards()
+        {
+            return new[] { NewCard("Attack"), NewCard("Block"), NewCard("StrongAttack") };
         }
     }
 }

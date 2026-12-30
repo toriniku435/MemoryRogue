@@ -1,24 +1,23 @@
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
+using R3;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Features.Cards;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// CardPileModel のテスト。
+    /// </summary>
     public sealed class CardPileModelTests
     {
-        private static CardData NewCard()
-        {
-            return ScriptableObject.CreateInstance<CardData>();
-        }
-
         [Test]
-        public void AddCard_RaisesOnCardAdded_AndIncreasesCount()
+        public void AddCard_RaisesCardAdded_AndIncreasesCount()
         {
             var pile = new CardPileModel(new CardData[0]);
             var card = NewCard();
             CardData raised = null;
-            pile.OnCardAdded += c => raised = c;
+            pile.CardAdded.Subscribe(c => raised = c);
 
             pile.AddCard(card);
 
@@ -28,12 +27,12 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void RemoveCard_WhenPresent_RaisesOnCardRemoved_AndDecreasesCount()
+        public void RemoveCard_WhenPresent_RaisesCardRemoved_AndDecreasesCount()
         {
             var card = NewCard();
             var pile = new CardPileModel(new[] { card });
             CardData raised = null;
-            pile.OnCardRemoved += c => raised = c;
+            pile.CardRemoved.Subscribe(c => raised = c);
 
             pile.RemoveCard(card);
 
@@ -43,11 +42,11 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void RemoveCard_WhenNotPresent_DoesNotRaiseOnCardRemoved()
+        public void RemoveCard_WhenNotPresent_DoesNotRaiseCardRemoved()
         {
             var pile = new CardPileModel(new CardData[0]);
             bool raised = false;
-            pile.OnCardRemoved += _ => raised = true;
+            pile.CardRemoved.Subscribe(_ => raised = true);
 
             pile.RemoveCard(NewCard());
 
@@ -55,11 +54,11 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void Clear_RaisesOnCleared_AndEmptiesPile()
+        public void Clear_RaisesCleared_AndEmptiesPile()
         {
             var pile = new CardPileModel(new[] { NewCard(), NewCard() });
             bool raised = false;
-            pile.OnCleared += () => raised = true;
+            pile.Cleared.Subscribe(_ => raised = true);
 
             pile.Clear();
 
@@ -68,14 +67,14 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void MoveAllTo_FiresOnCardRemoved_ForEveryCard_AndFillsTargetPile()
+        public void MoveAllTo_RaisesCardRemoved_ForEveryCard_AndFillsTargetPile()
         {
             var cardA = NewCard();
             var cardB = NewCard();
             var source = new CardPileModel(new[] { cardA, cardB });
             var target = new CardPileModel(new CardData[0]);
             int removedCount = 0;
-            source.OnCardRemoved += _ => removedCount++;
+            source.CardRemoved.Subscribe(_ => removedCount++);
 
             source.MoveAllTo(target);
 
@@ -94,7 +93,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var cardC = NewCard();
             var pile = new CardPileModel(new[] { cardA, cardB, cardC });
 
-            pile.Shuffle();
+            pile.Shuffle(new System.Random(0));
 
             Assert.AreEqual(3, pile.Count);
             CollectionAssert.AreEquivalent(new[] { cardA, cardB, cardC }, pile.Cards);
@@ -109,6 +108,11 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Assert.AreSame(cardA, pile.GetCardAt(0));
             Assert.AreSame(cardB, pile.GetCardAt(1));
+        }
+
+        private CardData NewCard()
+        {
+            return ScriptableObject.CreateInstance<CardData>();
         }
     }
 }

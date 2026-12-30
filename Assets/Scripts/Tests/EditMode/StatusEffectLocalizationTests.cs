@@ -1,17 +1,18 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Localization;
+using ToriStudio.MemoryRogue.Features.Statuses;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 状態効果を1種類足してテーブルへの登録を忘れると、画面に "No translation found ..." が出るまで気付けない。
-    // IStatusEffectの実装を型から全部拾って突き合わせておく
-    // (テーブルアセットの検査はEditor APIなのでEditMode側)
+    /// <summary>
+    /// 状態効果を1種類足してテーブルへの登録を忘れると、画面に "No translation found ..." が出るまで気付けない。
+    /// IStatusEffectの実装を型から全部拾って突き合わせておく
+    /// (テーブルアセットの検査はEditor APIなのでEditMode側)
+    /// </summary>
     public sealed class StatusEffectLocalizationTests
     {
         // 状態効果は値付きコンストラクタしか持たないため、インスタンス化せずEffectId定数から取る
@@ -21,7 +22,9 @@ namespace Live2DCardRogue.Tests.EditMode
             {
                 if (type.IsAbstract || type.IsInterface) continue;
 
-                var field = type.GetField("EffectId", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
+                var field = type.GetField(
+                    "EffectId",
+                    BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
                 yield return (type.Name, field == null ? null : (string)field.GetRawConstantValue());
             }
         }
@@ -41,9 +44,9 @@ namespace Live2DCardRogue.Tests.EditMode
             }
         }
 
-        [TestCase(LocalizationHelper.StatusEffectNameTable)]
-        [TestCase(LocalizationHelper.StatusEffectDescriptionTable)]
-        [TestCase(LocalizationHelper.StatusEffectLogDetailTable)]
+        [TestCase(StatusEffectTextHelper.NameTable)]
+        [TestCase(StatusEffectTextHelper.DescriptionTable)]
+        [TestCase(StatusEffectTextHelper.LogDetailTable)]
         public void EveryStatusEffectId_HasTranslationInEveryLocale(string tableName)
         {
             var collection = LocalizationEditorSettings.GetStringTableCollection(tableName);

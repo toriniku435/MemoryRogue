@@ -690,6 +690,58 @@ MonoBehaviour:
     m_Localized: '{0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 30867988648787968
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30867988778811392
+    m_Localized: Defeat...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30867988778811393
+    m_Localized: Defeat... Connection cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30867988778811394
+    m_Localized: Defeat... Every command was purged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902533103616
+    m_Localized: No room for more commands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269440
+    m_Localized: Not enough memory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269441
+    m_Localized: Not enough tokens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269442
+    m_Localized: No buffer commands to purge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269443
+    m_Localized: Every stage has been cleared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269444
+    m_Localized: The active deck {0} needs exactly {1} commands (now {2})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269445
+    m_Localized: '{0}: up to {1} in a deck'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269446
+    m_Localized: Clear {0} to unlock this
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30868902558269447
+    m_Localized: '{0} is not available yet'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

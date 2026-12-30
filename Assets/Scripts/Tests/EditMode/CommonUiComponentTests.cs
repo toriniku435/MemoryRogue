@@ -1,19 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Live2DCardRogue.Common.Views;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using ToriStudio.MemoryRogue.Common.Views;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 画面上のテキスト・ボタンは必ずCommonText/CommonButtonを使う(素のTextMeshProUGUI/Buttonを直接置かない)。
-    // 素のまま置いても見た目も挙動も変わらないため、混入に気付けるのはこのテストだけ。
-    // プレハブはコンポーネントを直接見る。シーンはEditModeで開くと作業中のシーンを巻き込んでしまうので、
-    // 代わりに「素のクラスのMonoScriptに依存していないか」をAssetDatabaseの依存関係で見ている。
+    /// <summary>
+    /// 画面上のテキスト・ボタンは必ずCommonText/CommonButtonを使う(素のTextMeshProUGUI/Buttonを直接置かない)。
+    /// 素のまま置いても見た目も挙動も変わらないため、混入に気付けるのはこのテストだけ。
+    /// プレハブはコンポーネントを直接見る。シーンはEditModeで開くと作業中のシーンを巻き込んでしまうので、
+    /// 代わりに「素のクラスのMonoScriptに依存していないか」をAssetDatabaseの依存関係で見ている。
+    /// </summary>
     public sealed class CommonUiComponentTests
     {
         [Test]
@@ -51,7 +53,7 @@ namespace Live2DCardRogue.Tests.EditMode
             }
         }
 
-        private static void AssertPrefabsUseCommonType(Type rawType, Type commonType)
+        private void AssertPrefabsUseCommonType(Type rawType, Type commonType)
         {
             foreach (var prefabPath in AssetPaths("t:Prefab"))
             {
@@ -68,15 +70,17 @@ namespace Live2DCardRogue.Tests.EditMode
             }
         }
 
-        private static IEnumerable<string> AssetPaths(string filter)
+        // @Temp は外から入れた素材の置き場（git の対象外）で、中のプレハブやシーンは素のコンポーネントを使っている
+        private IEnumerable<string> AssetPaths(string filter)
         {
             return AssetDatabase.FindAssets(filter, new[] { "Assets" })
                 .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => !path.StartsWith("Assets/@Temp/"))
                 .Distinct();
         }
 
         // 型からMonoScriptを引く公開APIが無いので、名前で絞ってから実際のクラスで突き合わせる
-        private static string MonoScriptPath(Type type)
+        private string MonoScriptPath(Type type)
         {
             foreach (var guid in AssetDatabase.FindAssets(type.Name + " t:MonoScript"))
             {
@@ -89,7 +93,7 @@ namespace Live2DCardRogue.Tests.EditMode
             return null;
         }
 
-        private static string HierarchyPath(Transform transform)
+        private string HierarchyPath(Transform transform)
         {
             var path = transform.name;
             while (transform.parent != null)

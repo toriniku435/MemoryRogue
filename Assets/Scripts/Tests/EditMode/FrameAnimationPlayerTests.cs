@@ -1,16 +1,13 @@
-using Live2DCardRogue.Common.Views;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// FrameAnimationPlayer のテスト。
+    /// </summary>
     public class FrameAnimationPlayerTests
     {
-        // アイドル4コマ・行動4コマ・被弾2コマ、どれも 10fps（1コマ 0.1 秒）
-        private static FrameAnimationPlayer Create(int hitCount = 2)
-        {
-            return new FrameAnimationPlayer(4, 4, hitCount, 10f, 10f, 10f);
-        }
-
         private const float Frame = 0.1f;
         // 浮動小数の誤差でコマの境目を取りこぼさないよう、少しだけ長めに進める
         private const float Step = Frame + 0.001f;
@@ -19,7 +16,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void Idle_LoopsBackToFirstFrame()
         {
             var player = Create();
-            for (int i = 0; i < 4; i++) player.Tick(Step);
+            for (int i = 0; i < 4; i++)
+            {
+                player.Tick(Step);
+            }
 
             Assert.AreEqual(UnitAnimationClip.Idle, player.Clip);
             Assert.AreEqual(0, player.FrameIndex);
@@ -30,7 +30,10 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var player = Create();
             player.Play(UnitAnimationClip.Action);
-            for (int i = 0; i < 3; i++) player.Tick(Step);
+            for (int i = 0; i < 3; i++)
+            {
+                player.Tick(Step);
+            }
             Assert.AreEqual(UnitAnimationClip.Action, player.Clip);
             Assert.AreEqual(3, player.FrameIndex);
 
@@ -67,7 +70,10 @@ namespace Live2DCardRogue.Tests.EditMode
             var player = Create();
             player.Play(UnitAnimationClip.Hit);
             player.SetDefeated(true);
-            for (int i = 0; i < 10; i++) player.Tick(Step);
+            for (int i = 0; i < 10; i++)
+            {
+                player.Tick(Step);
+            }
 
             Assert.AreEqual(UnitAnimationClip.Hit, player.Clip);
             Assert.AreEqual(1, player.FrameIndex);
@@ -125,6 +131,12 @@ namespace Live2DCardRogue.Tests.EditMode
             player.Play(UnitAnimationClip.Action);
 
             Assert.AreEqual(UnitAnimationClip.Idle, player.Clip);
+        }
+
+        // アイドル4コマ・行動4コマ・被弾2コマ、どれも 10fps（1コマ 0.1 秒）
+        private FrameAnimationPlayer Create(int hitCount = 2)
+        {
+            return new FrameAnimationPlayer(4, 4, hitCount, 10f, 10f, 10f);
         }
     }
 }

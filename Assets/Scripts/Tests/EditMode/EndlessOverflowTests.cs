@@ -1,56 +1,34 @@
 using System.Reflection;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Repositories;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
-using Live2DCardRogue.MapScene.Models;
-using Live2DCardRogue.MapScene.Views;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.MapScene.Route;
+using ToriStudio.MemoryRogue.MapScene.RunRule;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // エンドレスの階層がとても深くなっても（int の上限付近でも）、階層から計算する値があふれて
-    // マイナスになったり小さくなったりしないこと
+    /// <summary>
+    /// エンドレスの階層がとても深くなっても（int の上限付近でも）、階層から計算する値があふれて
+    /// マイナスになったり小さくなったりしないこと
+    /// </summary>
     public sealed class EndlessOverflowTests
     {
-        private const int Deepest = CampaignProgressRepository.MaxStageIndex;
-
-        [TearDown]
-        public void TearDown()
-        {
-            CampaignProgressRepository.Reset();
-        }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static EndlessBalance NewBalance()
-        {
-            var enemy = ScriptableObject.CreateInstance<EnemyData>();
-            SetPrivateField(enemy, "_id", "A");
-            var entry = new EndlessBalance.EnemyEntry();
-            SetPrivateField(entry, "_enemy", enemy);
-            SetPrivateField(entry, "_fromLayer", 1);
-            SetPrivateField(entry, "_canAppearAlone", true);
-            var balance = ScriptableObject.CreateInstance<EndlessBalance>();
-            SetPrivateField(balance, "_enemies", new[] { entry });
-            return balance;
-        }
+        private const int Deepest = RunProgress.MaxStageIndex;
 
         // 進行は上限の1つ手前で止まる（表示の「階層 + 1」が int に収まる）。読み込んだ値も同じく止める
         [Test]
         public void Progress_StopsBeforeIntMax()
         {
-            CampaignProgressRepository.Restore(Deepest, 0);
-            CampaignProgressRepository.AdvanceStage();
-            Assert.AreEqual(Deepest, CampaignProgressRepository.CurrentStageIndex);
+            var progress = new RunProgress();
+            progress.Restore(Deepest, 0);
+            progress.AdvanceStage();
+            Assert.AreEqual(Deepest, progress.CurrentStageIndex);
 
-            CampaignProgressRepository.Restore(int.MaxValue, 0);
-            Assert.AreEqual(Deepest, CampaignProgressRepository.CurrentStageIndex);
+            progress.Restore(int.MaxValue, 0);
+            Assert.AreEqual(Deepest, progress.CurrentStageIndex);
         }
 
         // 敵の強さは深いほど上がるだけで、あふれて下がらない
@@ -96,14 +74,15 @@ namespace Live2DCardRogue.Tests.EditMode
 
         // ページの範囲は、上限付近でも int に収まる
         [Test]
-        public void PageWindow_StaysInsideInt()
+        public void PageRange_StaysInsideInt()
         {
             int page = Deepest / 10;
-            var window = MapPageWindow.Of(page, 1, 10, null);
+            var range = MapPageRangeHelper.GetRange(page, 1, 10, null);
 
-            Assert.LessOrEqual(window.First, window.End);
-            Assert.IsTrue(window.Contains(Deepest));
-            Assert.Greater(window.First, 0);
+            Assert.LessOrEqual(range.First, range.End);
+            Assert.GreaterOrEqual(Deepest, range.First);
+            Assert.Less(Deepest, range.End);
+            Assert.Greater(range.First, 0);
         }
 
         // 部屋のアドレスは下4桁だけ（256階層ごとに戻る）。とても深くてもマイナスにならない
@@ -120,8 +99,27 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void LayerText_NeverWrapsAround()
         {
-            var rule = new ChallengeMapRule(NewBalance(), 1, 0);
+            var rule = new ChallengeRunRuleModel(NewBalance(), 1, 0);
             Assert.AreEqual("LAYER 2147483648", rule.LayerText(int.MaxValue));
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private EndlessBalance NewBalance()
+        {
+            var enemy = ScriptableObject.CreateInstance<EnemyData>();
+            SetPrivateField(enemy, "_id", "A");
+            var entry = new EndlessBalance.EnemyEntry();
+            SetPrivateField(entry, "_enemy", enemy);
+            SetPrivateField(entry, "_fromLayer", 1);
+            SetPrivateField(entry, "_canAppearAlone", true);
+            var balance = ScriptableObject.CreateInstance<EndlessBalance>();
+            SetPrivateField(balance, "_enemies", new[] { entry });
+            return balance;
         }
     }
 }

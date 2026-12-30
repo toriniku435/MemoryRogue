@@ -1,33 +1,34 @@
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using R3;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // ターン数で切れる状態効果（TimedStatusEffectBase とその派生）。
-    // 数えるのは「効いたまま始まった持ち主のターン」だけ、という決まりをここで固定する
+    /// <summary>
+    /// ターン数で切れる状態効果（TimedStatusEffectBase とその派生）。
+    /// 数えるのは「効いたまま始まった持ち主のターン」だけ、という決まりをここで固定する
+    /// </summary>
     public sealed class TimedStatusEffectTests
     {
-        private static UnitStatusModel NewUnit(int maxStamina = 10) => new UnitStatusModel(maxHp: 50, maxStamina: maxStamina);
-
         // 付与されたターンは数えないので、2ターンの効果は次の持ち主のターンから2ターン残る
         [Test]
         public void Duration_DoesNotCountTheTurnItWasAppliedIn()
         {
             var unit = NewUnit();
-            unit.StartTurn();
-            unit.AddStatusEffect(new MemoryBoostStatusEffect(turns: 2, amount: 3));
-            unit.EndTurn(); // 付与したターン
+            unit.ResolveTurnStartEffects();
+            unit.StatusEffects.Add(new MemoryBoostStatusEffect(turns: 2, amount: 3));
+            unit.ResolveTurnEndEffects(); // 付与したターン
 
             Assert.AreEqual(1, unit.StatusEffects.Count);
             Assert.AreEqual(2, unit.StatusEffects[0].Value);
 
-            unit.StartTurn();
-            unit.EndTurn();
+            unit.ResolveTurnStartEffects();
+            unit.ResolveTurnEndEffects();
             Assert.AreEqual(1, unit.StatusEffects[0].Value);
 
-            unit.StartTurn();
-            unit.EndTurn();
+            unit.ResolveTurnStartEffects();
+            unit.ResolveTurnEndEffects();
             Assert.AreEqual(0, unit.StatusEffects.Count);
         }
 
@@ -36,14 +37,14 @@ namespace Live2DCardRogue.Tests.EditMode
         public void Duration_AppliedOutsideOwnersTurn_ExpiresAfterOwnersNextTurn()
         {
             var unit = NewUnit();
-            unit.AddStatusEffect(new StunStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new StunStatusEffect(turns: 1));
 
-            unit.StartTurn();
-            Assert.AreEqual(0, unit.CalculateLimit(StatLimitType.ActionCount, 2)); // このターンは行動できない
-            unit.EndTurn();
+            unit.ResolveTurnStartEffects();
+            Assert.AreEqual(0, unit.StatusEffects.CalculateLimit(StatLimitType.ActionCount, 2)); // このターンは行動できない
+            unit.ResolveTurnEndEffects();
 
             Assert.AreEqual(0, unit.StatusEffects.Count);
-            Assert.AreEqual(2, unit.CalculateLimit(StatLimitType.ActionCount, 2));
+            Assert.AreEqual(2, unit.StatusEffects.CalculateLimit(StatLimitType.ActionCount, 2));
         }
 
         // 重ねがけは長い方を残すだけで、足し合わせない（停止を重ねて永久に止められないように）
@@ -51,11 +52,11 @@ namespace Live2DCardRogue.Tests.EditMode
         public void OnDuplicated_KeepsTheLongerDuration_WithoutAdding()
         {
             var unit = NewUnit();
-            unit.AddStatusEffect(new StunStatusEffect(turns: 1));
-            unit.AddStatusEffect(new StunStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new StunStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new StunStatusEffect(turns: 1));
             Assert.AreEqual(1, unit.StatusEffects[0].Value);
 
-            unit.AddStatusEffect(new StunStatusEffect(turns: 3));
+            unit.StatusEffects.Add(new StunStatusEffect(turns: 3));
             Assert.AreEqual(3, unit.StatusEffects[0].Value);
         }
 
@@ -63,7 +64,7 @@ namespace Live2DCardRogue.Tests.EditMode
         public void MemoryBoost_RaisesMaxStamina_WhilePresent()
         {
             var unit = NewUnit(maxStamina: 10);
-            unit.AddStatusEffect(new MemoryBoostStatusEffect(turns: 1, amount: 4));
+            unit.StatusEffects.Add(new MemoryBoostStatusEffect(turns: 1, amount: 4));
 
             Assert.AreEqual(14, unit.MaxStamina);
             Assert.AreEqual(10, unit.BaseMaxStamina);
@@ -74,17 +75,17 @@ namespace Live2DCardRogue.Tests.EditMode
         public void MemoryBoost_Expiring_ClampsStaminaToTheBaseMax()
         {
             var unit = NewUnit(maxStamina: 10);
-            unit.AddStatusEffect(new MemoryBoostStatusEffect(turns: 1, amount: 4));
+            unit.StatusEffects.Add(new MemoryBoostStatusEffect(turns: 1, amount: 4));
             unit.RestoreStamina();
-            Assert.AreEqual(14, unit.Stamina);
+            Assert.AreEqual(14, unit.Stamina.CurrentValue);
 
             int notified = -1;
-            unit.OnStaminaChanged += stamina => notified = stamina;
-            unit.StartTurn();
-            unit.EndTurn();
+            unit.Stamina.Skip(1).Subscribe(stamina => notified = stamina);
+            unit.ResolveTurnStartEffects();
+            unit.ResolveTurnEndEffects();
 
             Assert.AreEqual(10, unit.MaxStamina);
-            Assert.AreEqual(10, unit.Stamina);
+            Assert.AreEqual(10, unit.Stamina.CurrentValue);
             Assert.AreEqual(10, notified);
         }
 
@@ -93,10 +94,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void HandSizeUpAndDown_Stack_AsANetChange()
         {
             var unit = NewUnit();
-            unit.AddStatusEffect(new HandSizeUpStatusEffect(turns: 2, amount: 2));
-            unit.AddStatusEffect(new HandSizeDownStatusEffect(turns: 2, amount: 3));
+            unit.StatusEffects.Add(new HandSizeUpStatusEffect(turns: 2, amount: 2));
+            unit.StatusEffects.Add(new HandSizeDownStatusEffect(turns: 2, amount: 3));
 
-            Assert.AreEqual(4, unit.CalculateLimit(StatLimitType.HandSize, 5));
+            Assert.AreEqual(4, unit.StatusEffects.CalculateLimit(StatLimitType.HandSize, 5));
         }
 
         [Test]
@@ -104,7 +105,7 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var unit = NewUnit();
             unit.ChangeHp(HpChangeType.TakeAttackDamage, -20); // 30
-            unit.AddStatusEffect(new HealReversalStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new HealReversalStatusEffect(turns: 1));
 
             unit.ChangeHp(HpChangeType.Heal, 6);
 
@@ -116,7 +117,7 @@ namespace Live2DCardRogue.Tests.EditMode
         public void HealReversal_LeavesDamageAlone()
         {
             var unit = NewUnit();
-            unit.AddStatusEffect(new HealReversalStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new HealReversalStatusEffect(turns: 1));
 
             unit.ChangeHp(HpChangeType.TakeAttackDamage, -5);
 
@@ -128,13 +129,15 @@ namespace Live2DCardRogue.Tests.EditMode
         public void HealReversal_AlsoReversesRegenerationTick_OnItsLastTurn()
         {
             var unit = NewUnit();
-            unit.AddStatusEffect(new HealReversalStatusEffect(turns: 1));
-            unit.AddStatusEffect(new RegenerationStatusEffect(3));
+            unit.StatusEffects.Add(new HealReversalStatusEffect(turns: 1));
+            unit.StatusEffects.Add(new RegenerationStatusEffect(3));
 
-            unit.StartTurn();
-            unit.EndTurn();
+            unit.ResolveTurnStartEffects();
+            unit.ResolveTurnEndEffects();
 
             Assert.AreEqual(47, unit.CurrentHp);
         }
+
+        private UnitStatusModel NewUnit(int maxStamina = 10) => new UnitStatusModel(maxHp: 50, maxStamina: maxStamina);
     }
 }

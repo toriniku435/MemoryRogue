@@ -1,18 +1,21 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.BattlePile.Presenters;
-using Live2DCardRogue.Window.BattlePile.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.BattlePile.Presenters;
+using ToriStudio.MemoryRogue.Window.BattlePile.Views;
 
-namespace Live2DCardRogue.Window.BattlePile.Initializer
+namespace ToriStudio.MemoryRogue.Window.BattlePile.Initializer
 {
-    // アーカイブ・パージの中身の一覧（BattlePileWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// 捨て札・パージの中身の一覧（BattlePileWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class BattlePileWindowInitializer : WindowInitializerBase<BattlePileInitData, BattlePileWindowPresenter>
     {
         [SerializeField] private BattlePileWindowView _view;
 
         protected override BattlePileWindowPresenter Initialize(BattlePileInitData data)
         {
-            return new BattlePileWindowPresenter(_view, data.Archive, data.Purge);
+            return new BattlePileWindowPresenter(_view);
         }
     }
 }

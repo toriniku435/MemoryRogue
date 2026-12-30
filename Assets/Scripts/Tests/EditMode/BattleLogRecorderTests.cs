@@ -1,13 +1,17 @@
 using System.Linq;
-using Live2DCardRogue.BattleScene.UseCase;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.BattleScene.Scope;
+using ToriStudio.MemoryRogue.BattleScene.Shared;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// BattleLogRecorder のテスト。
+    /// </summary>
     public sealed class BattleLogRecorderTests
     {
         private UnitStatusModel _player;
@@ -21,7 +25,7 @@ namespace Live2DCardRogue.Tests.EditMode
             _player = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             _enemy = new UnitStatusModel(maxHp: 20, maxStamina: 0);
             _log = new BattleLogModel();
-            _recorder = new BattleLogRecorder(_log, new[] { _player, _enemy });
+            _recorder = new BattleLogRecorder(_log, _player, null, new[] { (_enemy, (EnemyData)null) });
             _recorder.Initialize();
         }
 
@@ -31,7 +35,34 @@ namespace Live2DCardRogue.Tests.EditMode
             _recorder.Dispose();
         }
 
-        private BattleLogKind[] Kinds() => _log.Entries.Select(e => e.Kind).ToArray();
+        // 同じ敵が2体いれば、手前から A・B の札になる（文章にする側はユニットの並びを知らない）
+        [Test]
+        public void SameEnemyTwice_IsLabelledFromTheFront()
+        {
+            var data = ScriptableObject.CreateInstance<EnemyData>();
+            var front = new UnitStatusModel(maxHp: 20, maxStamina: 0);
+            var back = new UnitStatusModel(maxHp: 20, maxStamina: 0);
+            var log = new BattleLogModel();
+            var recorder = new BattleLogRecorder(log, _player, null, new[] { (front, data), (back, data) });
+            recorder.Initialize();
+
+            foreach (var unit in new[] { front, back, _player })
+            {
+                unit.StatusEffects.Add(new StunStatusEffect(turns: 1));
+            }
+            foreach (var unit in new[] { front, back, _player })
+            {
+                unit.ResolveTurnStartEffects();
+            }
+            recorder.Dispose();
+
+            var stunned = log.Entries.Where(e => e.Kind == BattleLogKind.Stunned).ToList();
+            Assert.AreEqual("A", stunned[0].Subject.Suffix);
+            Assert.AreEqual("B", stunned[1].Subject.Suffix);
+            Assert.AreSame(data, stunned[1].Subject.Enemy);
+            Assert.IsTrue(stunned[2].Subject.IsPlayer);
+            Assert.IsFalse(stunned[0].Subject.IsPlayer);
+        }
 
         // カードを使ったら、その後の変化はその使用者の行動として記録される（敵味方の色分けに使う）
         [Test]
@@ -44,10 +75,10 @@ namespace Live2DCardRogue.Tests.EditMode
 
             CollectionAssert.AreEqual(new[] { BattleLogKind.CardUsed, BattleLogKind.Damage }, Kinds());
             var damage = _log.Entries[1];
-            Assert.AreSame(_player, damage.Actor);
-            Assert.AreSame(_enemy, damage.Subject);
+            Assert.AreSame(_player, damage.Actor.Status);
+            Assert.AreSame(_enemy, damage.Subject.Status);
             Assert.AreEqual(6, damage.Amount);
-            Assert.AreSame(_enemy, _log.Entries[0].Target);
+            Assert.AreSame(_enemy, _log.Entries[0].Target.Status);
         }
 
         // 自分に使ったカードは対象を書かない（「あなたの「ブロック」→ あなた」とは出さない）
@@ -73,10 +104,10 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BlockAbsorption_RecordsBlockLossThenRemainingDamage()
         {
-            _player.AddStatusEffect(new BlockStatusEffect(5));
+            _player.StatusEffects.Add(new BlockStatusEffect(5));
 
             _player.ChangeHp(HpChangeType.TakeAttackDamage, -8);
-            _player.StartTurn(); // 使い切ったブロックが掃除される
+            _player.ResolveTurnStartEffects(); // 使い切ったブロックが掃除される
 
             // 付与には詳しい説明が続くが、0 まで使い切った減少には付けない
             CollectionAssert.AreEqual(
@@ -86,43 +117,54 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(3, _log.Entries[3].Amount);
         }
 
-        // ターン終了時の処理中の HP の変化は継続効果によるもので、そのターンの主の行動として書く
+        // 状態効果のフックの中の HP の変化は継続効果によるもので、そのターンの主の行動として書く
         [Test]
         public void TurnEnd_DamageIsRecordedAsOverTime()
         {
-            _recorder.BeginTurnEnd(_player);
-            _player.ChangeHp(HpChangeType.TakePoisonDamage, -2);
-            _recorder.EndTurnEnd(_player);
+            _recorder.RecordPlayerTurn(1);
+            _player.StatusEffects.Add(new PoisonStatusEffect(2));
+            _player.ResolveTurnEndEffects();
             _player.ChangeHp(HpChangeType.TakeAttackDamage, -1);
 
-            Assert.AreEqual(BattleLogKind.DamageOverTime, _log.Entries[0].Kind);
-            Assert.AreSame(_player, _log.Entries[0].Actor);
-            Assert.AreEqual(BattleLogKind.Damage, _log.Entries[1].Kind);
+            var overTime = _log.Entries.Single(e => e.Kind == BattleLogKind.DamageOverTime);
+            Assert.AreSame(_player, overTime.Actor.Status);
+            Assert.AreEqual(BattleLogKind.Damage, _log.Entries.Last().Kind);
         }
 
         // 継続ダメージには、それを起こした状態効果が付く（ログで「ウイルスで2ダメージ」と書くため）
         [Test]
         public void TurnEnd_VirusDamage_RecordsTheVirusAsItsCause()
         {
-            _player.AddStatusEffect(new PoisonStatusEffect(2));
+            _player.StatusEffects.Add(new PoisonStatusEffect(2));
 
-            _recorder.BeginTurnEnd(_player);
-            _player.EndTurn();
-            _recorder.EndTurnEnd(_player);
+            _player.ResolveTurnEndEffects();
 
             var damage = _log.Entries.First(e => e.Kind == BattleLogKind.DamageOverTime);
             Assert.IsInstanceOf<PoisonStatusEffect>(damage.Effect);
             Assert.AreEqual(2, damage.Amount);
         }
 
-        // 状態効果のフックの外で起きた変化（原因が分からない）は、効果を付けない
+        // 停止して何もしなかった敵でも、その後の継続効果の行はその敵の色になる
         [Test]
-        public void TurnEnd_DamageWithoutEffect_HasNoCause()
+        public void Stunned_FollowingOverTimeLines_AreTheStunnedUnits()
         {
-            _recorder.BeginTurnEnd(_player);
-            _player.ChangeHp(HpChangeType.TakePoisonDamage, -2);
-            _recorder.EndTurnEnd(_player);
+            _enemy.StatusEffects.Add(new StunStatusEffect(turns: 1));
+            _recorder.RecordEnemyTurn();
+            _enemy.ResolveTurnStartEffects();
+            _enemy.StatusEffects.Add(new PoisonStatusEffect(2));
+            _enemy.ResolveTurnEndEffects();
 
+            var overTime = _log.Entries.Single(e => e.Kind == BattleLogKind.DamageOverTime);
+            Assert.AreSame(_enemy, overTime.Actor.Status);
+        }
+
+        // 状態効果のフックの外で起きた変化は、継続効果にしない
+        [Test]
+        public void DamageOutsideStatusEffectHook_IsNotOverTime()
+        {
+            _player.ChangeHp(HpChangeType.TakePoisonDamage, -2);
+
+            Assert.AreEqual(BattleLogKind.Damage, _log.Entries[0].Kind);
             Assert.IsNull(_log.Entries[0].Effect);
         }
 
@@ -139,11 +181,12 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void TimedEffect_CountdownIsNotRecorded()
         {
-            _enemy.AddStatusEffect(new StunStatusEffect(turns: 2));
-            _enemy.StartTurn();
-            _enemy.EndTurn();
-            _enemy.StartTurn();
-            _enemy.EndTurn();
+            // 停止は動けないターンごとに1行残るので、ここでは使わない
+            _enemy.StatusEffects.Add(new MemoryBoostStatusEffect(turns: 2, amount: 4));
+            _enemy.ResolveTurnStartEffects();
+            _enemy.ResolveTurnEndEffects();
+            _enemy.ResolveTurnStartEffects();
+            _enemy.ResolveTurnEndEffects();
 
             CollectionAssert.AreEqual(new[] { BattleLogKind.StatusGained, BattleLogKind.StatusDetail, BattleLogKind.StatusRemoved }, Kinds());
         }
@@ -153,10 +196,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void StatusDetail_KeepsTheValuesAtThatMoment()
         {
             var stun = new StunStatusEffect(turns: 2);
-            _enemy.AddStatusEffect(stun);
-            _player.AddStatusEffect(new MemoryBoostStatusEffect(turns: 3, amount: 4));
-            _enemy.StartTurn();
-            _enemy.EndTurn(); // 停止の残りターンが 1 に減る
+            _enemy.StatusEffects.Add(stun);
+            _player.StatusEffects.Add(new MemoryBoostStatusEffect(turns: 3, amount: 4));
+            _enemy.ResolveTurnStartEffects();
+            _enemy.ResolveTurnEndEffects(); // 停止の残りターンが 1 に減る
 
             var stunDetail = _log.Entries.First(e => e.Kind == BattleLogKind.StatusDetail && e.Effect == stun);
             Assert.AreEqual(2, stunDetail.Amount);
@@ -170,8 +213,8 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void StatusIncrease_AddsDetailWithTheNewValue()
         {
-            _player.AddStatusEffect(new BlockStatusEffect(5));
-            _player.AddStatusEffect(new BlockStatusEffect(3));
+            _player.StatusEffects.Add(new BlockStatusEffect(5));
+            _player.StatusEffects.Add(new BlockStatusEffect(3));
 
             CollectionAssert.AreEqual(
                 new[] { BattleLogKind.StatusGained, BattleLogKind.StatusDetail, BattleLogKind.StatusChanged, BattleLogKind.StatusDetail },
@@ -180,16 +223,35 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void TurnHeaders_AndStun_AreRecorded()
+        public void TurnHeaders_AreRecorded()
         {
             _recorder.RecordPlayerTurn(3);
             _recorder.RecordEnemyTurn();
-            _recorder.RecordStunned(_enemy);
 
-            CollectionAssert.AreEqual(new[] { BattleLogKind.PlayerTurn, BattleLogKind.EnemyTurn, BattleLogKind.Stunned }, Kinds());
+            CollectionAssert.AreEqual(new[] { BattleLogKind.PlayerTurn, BattleLogKind.EnemyTurn }, Kinds());
             Assert.AreEqual(3, _log.Entries[0].Amount);
             Assert.IsNull(_log.Entries[0].Actor);
-            Assert.AreSame(_enemy, _log.Entries[2].Actor);
+        }
+
+        // 番を始めた時点で1回も動けなければ、記録係が自分で「停止」を書く
+        [Test]
+        public void TurnStarted_WhileStunned_RecordsStunned()
+        {
+            _enemy.StatusEffects.Add(new StunStatusEffect(turns: 1));
+
+            _enemy.ResolveTurnStartEffects();
+
+            var stunned = _log.Entries.Single(e => e.Kind == BattleLogKind.Stunned);
+            Assert.AreSame(_enemy, stunned.Actor.Status);
+            Assert.AreSame(_enemy, stunned.Subject.Status);
+        }
+
+        [Test]
+        public void TurnStarted_WithoutStun_RecordsNothing()
+        {
+            _enemy.ResolveTurnStartEffects();
+
+            Assert.IsFalse(_log.Entries.Any(e => e.Kind == BattleLogKind.Stunned));
         }
 
         [Test]
@@ -201,5 +263,7 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Assert.AreEqual(0, _log.Entries.Count);
         }
+
+        private BattleLogKind[] Kinds() => _log.Entries.Select(e => e.Kind).ToArray();
     }
 }

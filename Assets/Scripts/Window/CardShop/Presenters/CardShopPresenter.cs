@@ -1,162 +1,149 @@
 using System;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Views;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Window.CardShop.Views;
-using Live2DCardRogue.Common.WindowSystem;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Features.CardPacks;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Window.CardShop.Models;
+using ToriStudio.MemoryRogue.Window.CardShop.Views;
 
-namespace Live2DCardRogue.Window.CardShop.Presenters
+namespace ToriStudio.MemoryRogue.Window.CardShop.Presenters
 {
-    // マップの「マーケット」ボタンと、それで開くウインドウ（一覧のチップ / シングルのタブと購入パネル）を受け持つPresenter。
-    // 「買えるか」「個数を増やせるか」「あといくつ買えるか」はすべてモデルに聞くので、
-    // 表示上の活性と実際にできることがズレない。
-    //
-    // 開くたびに createModel でモデルを作り直す（その時点のトークン・所持コマンド・シングルの購入済み数で始める）。
-    // 買うたびに onPurchased で結果（手に入れたコマンド・そのうちシングルで買ったもの・残りトークン）を伝え、
-    // 保存先への書き戻しは Initializer が行う（この Presenter はリポジトリを知らない）
-    public sealed class CardShopPresenter : PresenterBase, IWindowPresenter
+    /// <summary>
+    /// マップの「ショップ」ウインドウ（パック / シングルのタブと購入パネル）を受け持つ Presenter。「買えるか」などはすべてモデルに聞く。
+    /// 開くたびに初期化データの Func で今のトークンと持ち物を読んでモデルを作り直し、買うたびに onPurchased で結果を伝える。
+    /// 保存先への書き戻しはマップ側の仕事で、この Presenter はリポジトリを知らない。
+    /// </summary>
+    public sealed class CardShopPresenter : PresenterBase, IWindowPresenter<EmptyShowData>
     {
-        // 選んでいるタブの文字の色（選んでいない方は暗く）
-        private static readonly Color ActiveTabColor = new Color(1f, 0.9f, 0f, 1f);
-        private static readonly Color InactiveTabColor = new Color(0.55f, 0.62f, 0.72f, 1f);
-
-        private readonly CardShopWindowView _viewContainer;
-        private readonly TokenCounterView _mapTokenCounter;
-        private readonly Func<CardShopModel> _createModel;
+        private readonly CardShopWindowView _view;
+        private readonly CardShopInitData _data;
         private readonly Action<CardData[], CardData[], int> _onPurchased;
 
-        // 買い物の状態。開くたびに作り直す（まだ一度も開いていなければ null）
         private CardShopModel _model;
+        private IDisposable _modelSubscription;
 
-        /// <param name="mapTokenCounter">マップのトークン表示。買って減った分を数え下げる</param>
-        /// <param name="createModel">開いたときの状態でモデルを作る</param>
-        /// <param name="onPurchased">買った（手に入れたコマンド, そのうちシングルで買ったもの, 残りトークン）</param>
-        public CardShopPresenter(
-            CardShopWindowView window,
-            TokenCounterView mapTokenCounter,
-            Func<CardShopModel> createModel,
-            Action<CardData[], CardData[], int> onPurchased)
+        public bool IsOpen => _view.IsOpen;
+
+        public CardShopPresenter(CardShopWindowView window, CardShopInitData data)
         {
-            _viewContainer = window;
-            _mapTokenCounter = mapTokenCounter;
-            _createModel = createModel;
-            _onPurchased = onPurchased;
-        }
-
-        public bool IsOpen => _viewContainer.IsOpen;
-
-        public void HideImmediate()
-        {
-            _viewContainer.HideImmediate();
+            _view = window;
+            _data = data;
+            _onPurchased = data.OnPurchased;
         }
 
         protected override void OnInitialize()
         {
-            _viewContainer.OnCloseClicked += Close;
+            _view.CloseClicked.Subscribe(_ => Close()).AddTo(Disposables);
 
-            _viewContainer.PackList.Initialize(BindPackItem);
-            _viewContainer.SingleList.Initialize(BindSingleItem);
-            _viewContainer.PurchaseView.IncreaseButton.onClick.AddListener(HandleIncrease);
-            _viewContainer.PurchaseView.DecreaseButton.onClick.AddListener(HandleDecrease);
-            _viewContainer.PurchaseView.BuyButton.onClick.AddListener(HandleBuy);
-            _viewContainer.ResultView.CloseButton.onClick.AddListener(HandleResultClose);
-            _viewContainer.ChipTabButton.onClick.AddListener(HandleChipTab);
-            _viewContainer.SingleTabButton.onClick.AddListener(HandleSingleTab);
+            _view.PackList.Initialize(BindPackItem);
+            _view.SingleList.Initialize(BindSingleItem);
+            _view.PurchaseView.IncreaseButton.RegisterClick(HandleIncrease);
+            _view.PurchaseView.DecreaseButton.RegisterClick(HandleDecrease);
+            _view.PurchaseView.BuyButton.RegisterClick(HandleBuy);
+            _view.ResultView.CloseButton.RegisterClick(HandleResultClose);
+            _view.PackTabButton.RegisterClick(HandlePackTab);
+            _view.SingleTabButton.RegisterClick(HandleSingleTab);
 
-            _viewContainer.PurchaseView.Hide();
-            _viewContainer.ResultView.Hide();
+            _view.PurchaseView.Hide();
+            _view.ResultView.Hide();
             ApplyLabels();
         }
 
         protected override void OnDispose()
         {
-            _viewContainer.OnCloseClicked -= Close;
             ReleaseModel();
 
-            _viewContainer.PackList.Dispose();
-            _viewContainer.SingleList.Dispose();
-            _viewContainer.PurchaseView.IncreaseButton.onClick.RemoveListener(HandleIncrease);
-            _viewContainer.PurchaseView.DecreaseButton.onClick.RemoveListener(HandleDecrease);
-            _viewContainer.PurchaseView.BuyButton.onClick.RemoveListener(HandleBuy);
-            _viewContainer.ResultView.CloseButton.onClick.RemoveListener(HandleResultClose);
-            _viewContainer.ChipTabButton.onClick.RemoveListener(HandleChipTab);
-            _viewContainer.SingleTabButton.onClick.RemoveListener(HandleSingleTab);
+            _view.PackList.Dispose();
+            _view.SingleList.Dispose();
         }
 
-        // チップ名もコマンド名もボタンのラベルもローカライズテーブル由来なので、言語切り替えで引き直す
         protected override void OnLocaleChanged()
         {
             ApplyLabels();
-            if (_model != null) Sync();
+            if (_model != null)
+            {
+                Sync();
+            }
         }
 
-        private void ApplyLabels()
+        public void HideImmediate()
         {
-            string title = LocalizationHelper.GetUiText(UiTextKey.CardShop);
-            _viewContainer.TitleText.text = title;
-            _viewContainer.CloseLabel.text = LocalizationHelper.GetUiText(UiTextKey.Close);
-            _viewContainer.PurchaseView.BuyLabel.text = LocalizationHelper.GetUiText(UiTextKey.Buy);
-            _viewContainer.ResultView.TitleText.text = LocalizationHelper.GetUiText(UiTextKey.AcquiredCards);
-            _viewContainer.ResultView.CloseLabel.text = LocalizationHelper.GetUiText(UiTextKey.Close);
-            _viewContainer.ResultView.RefreshTexts();
+            _view.HideImmediate();
         }
 
-        // 開くたびに、その時点のトークンと持ち物で買い物を始め直す（タブはチップ、何も選んでいない状態）
-        public void Open()
+        public void Open(EmptyShowData _)
         {
-            if (_viewContainer.IsOpen) return;
+            if (_view.IsOpen) return;
             ReleaseModel();
-            _model = _createModel.Invoke();
-            _model.OnChanged += HandleModelChanged;
+            _model = new CardShopModel(new CardPurchaseModel(
+                _data.Packs,
+                _data.GetTokens.Invoke(),
+                new System.Random(),
+                _data.PriceMultiplier,
+                _data.SingleRule,
+                _data.GetPurchasedSingles.Invoke(),
+                _data.GetOwnedCards.Invoke()));
+            _modelSubscription = _model.Changed.Subscribe(_ => HandleModelChanged());
 
-            _viewContainer.ResultView.Hide();
-            _viewContainer.Open();
-            _viewContainer.PackList.SetItemCount(_model.Packs.Count);
-            _viewContainer.SingleList.SetItemCount(_model.Singles.Count);
-            _viewContainer.PackList.ScrollToStart();
-            _viewContainer.SingleList.ScrollToStart();
+            _view.ResultView.Hide();
+            _view.Open();
+            _view.PackList.SetItemCount(_model.Purchase.Packs.Count);
+            _view.SingleList.SetItemCount(_model.Purchase.Singles.Count);
+            _view.PackList.ScrollToStart();
+            _view.SingleList.ScrollToStart();
             Sync();
         }
 
         // 買ったものはその都度伝えてあるので、閉じるだけでよい
         public void Close()
         {
-            _viewContainer.Close();
+            _view.Close();
+        }
+
+        private void ApplyLabels()
+        {
+            string title = LocalizationHelper.GetUiText(UiTextKey.CardShop);
+            _view.TitleText.SetText(title);
+            _view.CloseLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Close));
+            _view.PurchaseView.BuyLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Buy));
+            _view.ResultView.TitleText.SetText(LocalizationHelper.GetUiText(UiTextKey.AcquiredCards));
+            _view.ResultView.CloseLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.Close));
+            _view.ResultView.RefreshTexts();
         }
 
         private void ReleaseModel()
         {
             if (_model == null) return;
-            _model.OnChanged -= HandleModelChanged;
+            _modelSubscription.Dispose();
             _model = null;
         }
 
         private void Sync()
         {
-            _viewContainer.TokensText.text = $"{LocalizationHelper.GetUiText(UiTextKey.Tokens)}  {_model.Tokens}";
+            _view.TokensText.SetText($"{LocalizationHelper.GetUiText(UiTextKey.Tokens)}  {_model.Purchase.Tokens}");
 
             SyncTabs();
-            // 選択中の色付けや残り数が変わるので、一覧も描き直す
-            _viewContainer.PackList.Refresh();
-            _viewContainer.SingleList.Refresh();
+            _view.PackList.Refresh();
+            _view.SingleList.Refresh();
             SyncPurchaseView();
         }
 
         private void SyncTabs()
         {
-            bool chips = _model.Tab == ShopTab.Chips;
-            _viewContainer.ChipTabLabel.text = LocalizationHelper.GetUiText(UiTextKey.ChipTab);
-            _viewContainer.SingleTabLabel.text = LocalizationHelper.GetUiText(UiTextKey.SingleTab);
-            _viewContainer.ChipTabLabel.color = chips ? ActiveTabColor : InactiveTabColor;
-            _viewContainer.SingleTabLabel.color = chips ? InactiveTabColor : ActiveTabColor;
+            bool packs = _model.Tab == ShopTab.Packs;
+            _view.PackTabLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.PackTab));
+            _view.SingleTabLabel.SetText(LocalizationHelper.GetUiText(UiTextKey.SingleTab));
+            _view.SetPackTabSelected(packs);
             // 見出しの飾りは英語のまま（ローカライズしない）
-            _viewContainer.ListDeco.text = chips ? "// CHIPS" : "// SINGLES";
-            _viewContainer.PurchaseView.SetEmptyHint(chips ? "// SELECT A CHIP" : "// SELECT A COMMAND");
-            _viewContainer.PackList.gameObject.SetActive(chips);
-            _viewContainer.SingleList.gameObject.SetActive(!chips);
+            _view.ListDeco.SetText(packs ? "// CHIPS" : "// SINGLES");
+            _view.PurchaseView.SetEmptyHint(packs ? "// SELECT A CHIP" : "// SELECT A COMMAND");
+            _view.PackList.gameObject.SetActive(packs);
+            _view.SingleList.gameObject.SetActive(!packs);
         }
 
         private void SyncPurchaseView()
@@ -164,10 +151,10 @@ namespace Live2DCardRogue.Window.CardShop.Presenters
             if (_model.SelectedPack != null)
             {
                 var pack = _model.SelectedPack;
-                _viewContainer.PurchaseView.Show(
-                    LocalizationHelper.GetCardPackName(pack),
-                    string.Format(LocalizationHelper.GetUiText(UiTextKey.ChipInstallInfo), pack.CardCount),
-                    LocalizationHelper.GetCardPackDescription(pack),
+                _view.PurchaseView.Show(
+                    CardPackTextHelper.GetName(pack),
+                    string.Format(LocalizationHelper.GetUiText(UiTextKey.PackOpeningInfo), pack.CardCount),
+                    CardPackTextHelper.GetDescription(pack),
                     pack.Illustration,
                     _model.Quantity,
                     _model.TotalPrice,
@@ -181,12 +168,17 @@ namespace Live2DCardRogue.Window.CardShop.Presenters
             {
                 var card = _model.SelectedSingle;
                 // 例: 「レア  コスト3  残り 2/3  所持 4」
-                string info = string.Format(LocalizationHelper.GetUiText(UiTextKey.SingleInfo),
-                    RarityName(card.Rarity), card.Cost, _model.RemainingOf(card), _model.SingleLimit, _model.OwnedCountOf(card));
-                _viewContainer.PurchaseView.Show(
-                    LocalizationHelper.GetCardName(card),
+                string info = string.Format(
+                    LocalizationHelper.GetUiText(UiTextKey.SingleInfo),
+                    RarityName(card.Rarity),
+                    card.Cost,
+                    _model.Purchase.RemainingOf(card),
+                    _model.Purchase.SingleLimit,
+                    _model.Purchase.OwnedCountOf(card));
+                _view.PurchaseView.Show(
+                    CardTextHelper.GetName(card),
                     info,
-                    LocalizationHelper.GetCardDescription(card),
+                    CardTextHelper.GetDescription(card),
                     card.Illustration,
                     _model.Quantity,
                     _model.TotalPrice,
@@ -194,14 +186,16 @@ namespace Live2DCardRogue.Window.CardShop.Presenters
                     canDecrease: _model.CanDecreaseQuantity,
                     canBuy: _model.CanBuy,
                     deckLimit: card.MaxCopiesInDeck,
-                    deckLimitLabel: card.MaxCopiesInDeck > 0 ? string.Format(LocalizationHelper.GetUiText(UiTextKey.DeckLimit), card.MaxCopiesInDeck) : null);
+                    deckLimitLabel: card.MaxCopiesInDeck > 0 ? string.Format(
+                        LocalizationHelper.GetUiText(UiTextKey.DeckLimit),
+                        card.MaxCopiesInDeck) : null);
                 return;
             }
 
-            _viewContainer.PurchaseView.Hide();
+            _view.PurchaseView.Hide();
         }
 
-        private static string RarityName(CardRarity rarity)
+        private string RarityName(CardRarity rarity)
         {
             switch (rarity)
             {
@@ -213,41 +207,42 @@ namespace Live2DCardRogue.Window.CardShop.Presenters
 
         private void BindPackItem(int index, RectTransform item)
         {
-            var pack = _model.Packs[index];
+            var pack = _model.Purchase.Packs[index];
             item.GetComponent<CardPackView>().Bind(
                 pack,
-                LocalizationHelper.GetCardPackName(pack),
+                CardPackTextHelper.GetName(pack),
                 pack == _model.SelectedPack,
-                _model.PriceOf(pack),
-                _model.PriceOf(pack) <= _model.Tokens,
+                _model.Purchase.PriceOf(pack),
+                _model.Purchase.PriceOf(pack) <= _model.Purchase.Tokens,
                 HandlePackClicked);
         }
 
         private void BindSingleItem(int index, RectTransform item)
         {
-            var card = _model.Singles[index];
-            int remaining = _model.RemainingOf(card);
+            var card = _model.Purchase.Singles[index];
+            int remaining = _model.Purchase.RemainingOf(card);
             bool soldOut = remaining <= 0;
             string stock = soldOut
                 ? LocalizationHelper.GetUiText(UiTextKey.SoldOut)
-                : string.Format(LocalizationHelper.GetUiText(UiTextKey.SingleStock), remaining, _model.SingleLimit);
-            // 例: 「残り 2/3   所持 4」
-            stock += "   " + string.Format(LocalizationHelper.GetUiText(UiTextKey.SingleOwned), _model.OwnedCountOf(card));
-            item.GetComponent<SingleCommandView>().Bind(
+                : string.Format(LocalizationHelper.GetUiText(UiTextKey.SingleStock), remaining, _model.Purchase.SingleLimit);
+            stock += "   " + string.Format(
+                LocalizationHelper.GetUiText(UiTextKey.SingleOwned),
+                _model.Purchase.OwnedCountOf(card));
+            item.GetComponent<SingleCardView>().Bind(
                 card,
-                LocalizationHelper.GetCardName(card),
+                CardTextHelper.GetName(card),
                 card == _model.SelectedSingle,
-                $"{_model.PriceOfSingle(card)} TKN",
-                _model.PriceOfSingle(card) <= _model.Tokens,
+                $"{_model.Purchase.PriceOfSingle(card)} TKN",
+                _model.Purchase.PriceOfSingle(card) <= _model.Purchase.Tokens,
                 stock,
                 soldOut,
                 HandleSingleClicked);
         }
 
-        private void HandleChipTab()
+        private void HandlePackTab()
         {
             if (_model == null) return;
-            _model.SetTab(ShopTab.Chips);
+            _model.SetTab(ShopTab.Packs);
         }
 
         private void HandleSingleTab()
@@ -280,33 +275,31 @@ namespace Live2DCardRogue.Window.CardShop.Presenters
             _model.DecreaseQuantity();
         }
 
-        // チップもシングルも、手に入ったものは同じインストールのウインドウで見せる
         private void HandleBuy()
         {
-            if (_model == null || !_viewContainer.IsOpen) return;
+            if (_model == null || !_view.IsOpen) return;
 
             bool isSingle = _model.SelectedPack == null;
             var bought = _model.Buy();
             if (bought.Length == 0) return;
 
-            _viewContainer.ResultView.Show(bought, HandleResultCardHovered, HandleResultCardUnhovered);
-            _mapTokenCounter.CountTo(_model.Tokens);
-            _onPurchased.Invoke(bought, isSingle ? bought : new CardData[0], _model.Tokens);
+            _view.ResultView.Show(bought, HandleResultCardHovered, HandleResultCardUnhovered);
+            _onPurchased.Invoke(bought, isSingle ? bought : new CardData[0], _model.Purchase.Tokens);
         }
 
         private void HandleResultCardHovered(CardData card)
         {
-            _viewContainer.ResultView.ShowDetail(card);
+            _view.ResultView.ShowDetail(card);
         }
 
         private void HandleResultCardUnhovered(CardData card)
         {
-            _viewContainer.ResultView.HideDetail();
+            _view.ResultView.HideDetail();
         }
 
         private void HandleResultClose()
         {
-            _viewContainer.ResultView.Close();
+            _view.ResultView.Close();
         }
 
         private void HandleModelChanged()

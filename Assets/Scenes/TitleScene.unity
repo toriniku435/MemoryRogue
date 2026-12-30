@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 19650988}
   - component: {fileID: 19650990}
   - component: {fileID: 19650989}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,7 @@ GameObject:
   - component: {fileID: 83602485}
   - component: {fileID: 83602487}
   - component: {fileID: 83602486}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -281,7 +281,7 @@ GameObject:
   - component: {fileID: 129787493}
   - component: {fileID: 129787492}
   - component: {fileID: 129787494}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: TitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -320,7 +320,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -338,7 +338,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294965992
   m_fontColor: {r: 0.91, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -351,7 +351,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -420,17 +420,24 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4758d764cf1b69468ac2afcbd9365f3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleLogoGlitchView
-  _logo: {fileID: 129787491}
-  _text: {fileID: 129787492}
-  _ghosts:
-  - {fileID: 822235433}
-  - {fileID: 1663364263}
-  _intervalRange: {x: 2.5, y: 4.5}
-  _glitchDuration: 0.22
-  _tickInterval: 0.04
-  _jitter: 14
-  _ghostOffset: 10
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Views.TitleLogoGlitchView
+  _motion:
+    _text: {fileID: 129787492}
+    _ghosts:
+    - {fileID: 822235433}
+    - {fileID: 1663364263}
+    _jitter: 14
+    _ghostShift:
+      _offset: {x: 10, y: 0}
+      _minRate: 0.5
+      _maxRate: 1.5
+    _flicker:
+      _chance: 0.3
+      _dimAlpha: 0.4
+    _timer:
+      _intervalRange: {x: 2.5, y: 4.5}
+      _duration: 0.22
+      _tickInterval: 0.04
 --- !u!1 &199652510
 GameObject:
   m_ObjectHideFlags: 0
@@ -442,7 +449,7 @@ GameObject:
   - component: {fileID: 199652511}
   - component: {fileID: 199652513}
   - component: {fileID: 199652512}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +525,7 @@ GameObject:
   - component: {fileID: 252477495}
   - component: {fileID: 252477494}
   - component: {fileID: 252477493}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: BackCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -575,7 +582,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 519918841}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -605,7 +612,7 @@ RectTransform:
   - {fileID: 1463285960}
   - {fileID: 1332371420}
   - {fileID: 1372031270}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 417404079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -623,7 +630,7 @@ GameObject:
   - component: {fileID: 269349515}
   - component: {fileID: 269349517}
   - component: {fileID: 269349516}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -698,7 +705,7 @@ GameObject:
   - component: {fileID: 288347402}
   - component: {fileID: 288347404}
   - component: {fileID: 288347403}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -735,7 +742,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -753,7 +760,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294965992
   m_fontColor: {r: 0.91, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -766,7 +773,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -835,7 +842,7 @@ GameObject:
   - component: {fileID: 311426501}
   - component: {fileID: 311426503}
   - component: {fileID: 311426502}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -914,7 +921,7 @@ GameObject:
   - component: {fileID: 338103726}
   - component: {fileID: 338103728}
   - component: {fileID: 338103727}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: CampaignButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -956,7 +963,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e40ab1083a50604e8e4aa8d9e541de9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonButton
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -1040,7 +1047,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e49d347c1325ae54c9e3af2c5729ee34, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleModeButtonView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Views.TitleModeButtonView
   _mode: 0
   _button: {fileID: 338103723}
   _label: {fileID: 1453869394}
@@ -1055,26 +1062,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdb9f0618dc6bd40abcc400a04d3781, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.ButtonRippleEffect
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.ButtonRippleEffect
   _selectable: {fileID: 338103723}
-  _canvasGroup: {fileID: 338103728}
-  _disabledAlpha: 0.4
-  _color: {r: 0, g: 0.94, b: 1, a: 1}
-  _echoes:
-  - {fileID: 1648852907}
-  - {fileID: 488720167}
-  - {fileID: 404315556}
-  _echoInterval: 0.55
-  _echoDuration: 0.6
-  _echoScale: 1.25
-  _rippleArea: {fileID: 1477131563}
-  _ripples:
-  - {fileID: 1150825635}
-  - {fileID: 500932898}
-  - {fileID: 1884750643}
-  _flash: {fileID: 269349516}
-  _rippleDuration: 0.55
-  _flashDuration: 0.2
+  _motion:
+    _canvasGroup: {fileID: 338103728}
+    _disabledAlpha: 0.4
+    _color: {r: 0, g: 0.94, b: 1, a: 1}
+    _echoes:
+    - {fileID: 1648852907}
+    - {fileID: 488720167}
+    - {fileID: 404315556}
+    _echoInterval: 0.55
+    _echoDuration: 0.6
+    _echoScale: 1.25
+    _rippleArea: {fileID: 1477131563}
+    _ripples:
+    - {fileID: 1150825635}
+    - {fileID: 500932898}
+    - {fileID: 1884750643}
+    _flash: {fileID: 269349516}
+    _rippleDuration: 0.55
+    _flashDuration: 0.2
 --- !u!225 &338103728
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1102,7 +1110,7 @@ GameObject:
   - component: {fileID: 366537082}
   - component: {fileID: 366537088}
   - component: {fileID: 366537087}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: OptionsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1120,7 +1128,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e49d347c1325ae54c9e3af2c5729ee34, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleModeButtonView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Views.TitleModeButtonView
   _mode: 3
   _button: {fileID: 366537084}
   _label: {fileID: 439923573}
@@ -1159,7 +1167,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e40ab1083a50604e8e4aa8d9e541de9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonButton
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -1243,26 +1251,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdb9f0618dc6bd40abcc400a04d3781, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.ButtonRippleEffect
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.ButtonRippleEffect
   _selectable: {fileID: 366537084}
-  _canvasGroup: {fileID: 366537088}
-  _disabledAlpha: 0.4
-  _color: {r: 0, g: 0.94, b: 1, a: 1}
-  _echoes:
-  - {fileID: 957015861}
-  - {fileID: 1073395801}
-  - {fileID: 1575950249}
-  _echoInterval: 0.55
-  _echoDuration: 0.6
-  _echoScale: 1.25
-  _rippleArea: {fileID: 1472397948}
-  _ripples:
-  - {fileID: 996877215}
-  - {fileID: 2137958675}
-  - {fileID: 638396503}
-  _flash: {fileID: 407094975}
-  _rippleDuration: 0.55
-  _flashDuration: 0.2
+  _motion:
+    _canvasGroup: {fileID: 366537088}
+    _disabledAlpha: 0.4
+    _color: {r: 0, g: 0.94, b: 1, a: 1}
+    _echoes:
+    - {fileID: 957015861}
+    - {fileID: 1073395801}
+    - {fileID: 1575950249}
+    _echoInterval: 0.55
+    _echoDuration: 0.6
+    _echoScale: 1.25
+    _rippleArea: {fileID: 1472397948}
+    _ripples:
+    - {fileID: 996877215}
+    - {fileID: 2137958675}
+    - {fileID: 638396503}
+    _flash: {fileID: 407094975}
+    _rippleDuration: 0.55
+    _flashDuration: 0.2
 --- !u!225 &366537088
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1286,7 +1295,7 @@ GameObject:
   - component: {fileID: 404315556}
   - component: {fileID: 404315558}
   - component: {fileID: 404315557}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1361,7 +1370,7 @@ GameObject:
   - component: {fileID: 407094974}
   - component: {fileID: 407094976}
   - component: {fileID: 407094975}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1425,6 +1434,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 407094973}
   m_CullTransparentMesh: 1
+--- !u!1 &417404077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 417404079}
+  - component: {fileID: 417404078}
+  m_Layer: 0
+  m_Name: ScreenSheet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &417404078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417404077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869b5926516005648ad64004507755c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.ScreenSheets.ScreenSheet
+  _options:
+    _skipBehind: 0
+    _blurBehind: 0
+    _blockBehindInput: 1
+    _postProcess: 1
+    _overridePostProcessUntil: 0
+    _postProcessUntilLayer: 0
+    _overrideVolumeProfile: 0
+    _volumeProfile: {fileID: 0}
+--- !u!4 &417404079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417404077}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1159347746}
+  - {fileID: 252477496}
+  - {fileID: 1903248876}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &439923572
 GameObject:
   m_ObjectHideFlags: 0
@@ -1436,7 +1501,7 @@ GameObject:
   - component: {fileID: 439923575}
   - component: {fileID: 439923574}
   - component: {fileID: 439923573}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1454,7 +1519,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -1472,7 +1537,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294965992
   m_fontColor: {r: 0.91, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1485,7 +1550,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1573,7 +1638,7 @@ GameObject:
   - component: {fileID: 488720167}
   - component: {fileID: 488720169}
   - component: {fileID: 488720168}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1648,7 +1713,7 @@ GameObject:
   - component: {fileID: 500932898}
   - component: {fileID: 500932900}
   - component: {fileID: 500932899}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1712,78 +1777,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 500932897}
   m_CullTransparentMesh: 1
---- !u!1001 &519918840
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8286030333603964357, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_Name
-      value: UICameraRig
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
---- !u!20 &519918841 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 4991354581652349389, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-  m_PrefabInstance: {fileID: 519918840}
-  m_PrefabAsset: {fileID: 0}
---- !u!20 &519918842 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 8016789172650579934, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-  m_PrefabInstance: {fileID: 519918840}
-  m_PrefabAsset: {fileID: 0}
---- !u!20 &519918843 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 5221298248960176969, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-  m_PrefabInstance: {fileID: 519918840}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &548748126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1795,7 +1788,7 @@ GameObject:
   - component: {fileID: 548748127}
   - component: {fileID: 548748129}
   - component: {fileID: 548748128}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1870,7 +1863,7 @@ GameObject:
   - component: {fileID: 638396503}
   - component: {fileID: 638396505}
   - component: {fileID: 638396504}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1945,7 +1938,7 @@ GameObject:
   - component: {fileID: 822235432}
   - component: {fileID: 822235434}
   - component: {fileID: 822235433}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: GhostCyan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1982,7 +1975,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -2082,7 +2075,7 @@ GameObject:
   - component: {fileID: 893140901}
   - component: {fileID: 893140903}
   - component: {fileID: 893140902}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2158,7 +2151,7 @@ GameObject:
   - component: {fileID: 944745529}
   - component: {fileID: 944745528}
   - component: {fileID: 944745527}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RippleMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2250,7 +2243,7 @@ GameObject:
   - component: {fileID: 957015861}
   - component: {fileID: 957015863}
   - component: {fileID: 957015862}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2329,7 +2322,7 @@ GameObject:
   - component: {fileID: 960513265}
   - component: {fileID: 960513267}
   - component: {fileID: 960513266}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: EndlessButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2371,7 +2364,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e40ab1083a50604e8e4aa8d9e541de9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonButton
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -2455,7 +2448,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e49d347c1325ae54c9e3af2c5729ee34, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleModeButtonView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Views.TitleModeButtonView
   _mode: 1
   _button: {fileID: 960513262}
   _label: {fileID: 1723656286}
@@ -2470,26 +2463,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdb9f0618dc6bd40abcc400a04d3781, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.ButtonRippleEffect
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.ButtonRippleEffect
   _selectable: {fileID: 960513262}
-  _canvasGroup: {fileID: 960513267}
-  _disabledAlpha: 0.4
-  _color: {r: 0, g: 0.94, b: 1, a: 1}
-  _echoes:
-  - {fileID: 893140901}
-  - {fileID: 83602485}
-  - {fileID: 311426501}
-  _echoInterval: 0.55
-  _echoDuration: 0.6
-  _echoScale: 1.25
-  _rippleArea: {fileID: 944745526}
-  _ripples:
-  - {fileID: 1139450113}
-  - {fileID: 1250696389}
-  - {fileID: 1928774785}
-  _flash: {fileID: 2094642668}
-  _rippleDuration: 0.55
-  _flashDuration: 0.2
+  _motion:
+    _canvasGroup: {fileID: 960513267}
+    _disabledAlpha: 0.4
+    _color: {r: 0, g: 0.94, b: 1, a: 1}
+    _echoes:
+    - {fileID: 893140901}
+    - {fileID: 83602485}
+    - {fileID: 311426501}
+    _echoInterval: 0.55
+    _echoDuration: 0.6
+    _echoScale: 1.25
+    _rippleArea: {fileID: 944745526}
+    _ripples:
+    - {fileID: 1139450113}
+    - {fileID: 1250696389}
+    - {fileID: 1928774785}
+    _flash: {fileID: 2094642668}
+    _rippleDuration: 0.55
+    _flashDuration: 0.2
 --- !u!225 &960513267
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2513,7 +2507,7 @@ GameObject:
   - component: {fileID: 996877215}
   - component: {fileID: 996877217}
   - component: {fileID: 996877216}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2588,7 +2582,7 @@ GameObject:
   - component: {fileID: 1073395801}
   - component: {fileID: 1073395803}
   - component: {fileID: 1073395802}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2663,7 +2657,7 @@ GameObject:
   - component: {fileID: 1091367724}
   - component: {fileID: 1091367726}
   - component: {fileID: 1091367725}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2742,7 +2736,7 @@ GameObject:
   - component: {fileID: 1099983812}
   - component: {fileID: 1099983814}
   - component: {fileID: 1099983813}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: CollectionButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2784,7 +2778,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e40ab1083a50604e8e4aa8d9e541de9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonButton
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -2868,7 +2862,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e49d347c1325ae54c9e3af2c5729ee34, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleModeButtonView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Views.TitleModeButtonView
   _mode: 2
   _button: {fileID: 1099983809}
   _label: {fileID: 288347403}
@@ -2883,26 +2877,27 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ebdb9f0618dc6bd40abcc400a04d3781, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.ButtonRippleEffect
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.ButtonRippleEffect
   _selectable: {fileID: 1099983809}
-  _canvasGroup: {fileID: 1099983814}
-  _disabledAlpha: 0.4
-  _color: {r: 0, g: 0.94, b: 1, a: 1}
-  _echoes:
-  - {fileID: 1582053400}
-  - {fileID: 548748127}
-  - {fileID: 199652511}
-  _echoInterval: 0.55
-  _echoDuration: 0.6
-  _echoScale: 1.25
-  _rippleArea: {fileID: 1423903024}
-  _ripples:
-  - {fileID: 1825105419}
-  - {fileID: 19650988}
-  - {fileID: 1545548941}
-  _flash: {fileID: 1908533457}
-  _rippleDuration: 0.55
-  _flashDuration: 0.2
+  _motion:
+    _canvasGroup: {fileID: 1099983814}
+    _disabledAlpha: 0.4
+    _color: {r: 0, g: 0.94, b: 1, a: 1}
+    _echoes:
+    - {fileID: 1582053400}
+    - {fileID: 548748127}
+    - {fileID: 199652511}
+    _echoInterval: 0.55
+    _echoDuration: 0.6
+    _echoScale: 1.25
+    _rippleArea: {fileID: 1423903024}
+    _ripples:
+    - {fileID: 1825105419}
+    - {fileID: 19650988}
+    - {fileID: 1545548941}
+    _flash: {fileID: 1908533457}
+    _rippleDuration: 0.55
+    _flashDuration: 0.2
 --- !u!225 &1099983814
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2926,7 +2921,7 @@ GameObject:
   - component: {fileID: 1139450113}
   - component: {fileID: 1139450115}
   - component: {fileID: 1139450114}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3001,7 +2996,7 @@ GameObject:
   - component: {fileID: 1150825635}
   - component: {fileID: 1150825637}
   - component: {fileID: 1150825636}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3077,32 +3072,13 @@ GameObject:
   - component: {fileID: 1159347749}
   - component: {fileID: 1159347748}
   - component: {fileID: 1159347747}
-  - component: {fileID: 1159347745}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1159347745
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1159347744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad1d61613dafdc246ba461d5ee4df907, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Views.TitleSceneViewContainer
-  _modeButtons:
-  - {fileID: 338103726}
-  - {fileID: 960513265}
-  - {fileID: 1099983812}
-  - {fileID: 366537082}
-  _popupCanvas: {fileID: 1903248876}
 --- !u!224 &1159347746
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3120,7 +3096,7 @@ RectTransform:
   - {fileID: 960513261}
   - {fileID: 1099983808}
   - {fileID: 366537083}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 417404079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -3177,7 +3153,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 519918842}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -3185,7 +3161,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 2019209170
   m_SortingOrder: 0
@@ -3201,7 +3177,7 @@ GameObject:
   - component: {fileID: 1250696389}
   - component: {fileID: 1250696391}
   - component: {fileID: 1250696390}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3276,7 +3252,7 @@ GameObject:
   - component: {fileID: 1332371420}
   - component: {fileID: 1332371422}
   - component: {fileID: 1332371421}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: AmbientSparkles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8112,7 +8088,7 @@ GameObject:
   - component: {fileID: 1372031270}
   - component: {fileID: 1372031272}
   - component: {fileID: 1372031271}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: AmbientShards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12949,7 +12925,7 @@ GameObject:
   - component: {fileID: 1423903027}
   - component: {fileID: 1423903026}
   - component: {fileID: 1423903025}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RippleMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13041,7 +13017,7 @@ GameObject:
   - component: {fileID: 1453869393}
   - component: {fileID: 1453869395}
   - component: {fileID: 1453869394}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13078,7 +13054,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -13096,7 +13072,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294965992
   m_fontColor: {r: 0.91, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -13109,7 +13085,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -13178,7 +13154,7 @@ GameObject:
   - component: {fileID: 1463285960}
   - component: {fileID: 1463285962}
   - component: {fileID: 1463285961}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: TopBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13254,7 +13230,7 @@ GameObject:
   - component: {fileID: 1472397951}
   - component: {fileID: 1472397950}
   - component: {fileID: 1472397949}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RippleMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13347,7 +13323,7 @@ GameObject:
   - component: {fileID: 1477131566}
   - component: {fileID: 1477131565}
   - component: {fileID: 1477131564}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: RippleMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13428,51 +13404,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1477131562}
   m_CullTransparentMesh: 1
---- !u!1 &1539580225
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1539580227}
-  - component: {fileID: 1539580226}
-  m_Layer: 0
-  m_Name: SceneBgm
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1539580226
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539580225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09ccd21e2d085064bb7e16f20b1a83a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Audio.SceneBgm
-  _bgm: 1
---- !u!4 &1539580227
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539580225}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1545548940
 GameObject:
   m_ObjectHideFlags: 0
@@ -13484,7 +13415,7 @@ GameObject:
   - component: {fileID: 1545548941}
   - component: {fileID: 1545548943}
   - component: {fileID: 1545548942}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13559,7 +13490,7 @@ GameObject:
   - component: {fileID: 1575950249}
   - component: {fileID: 1575950251}
   - component: {fileID: 1575950250}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13634,7 +13565,7 @@ GameObject:
   - component: {fileID: 1582053400}
   - component: {fileID: 1582053402}
   - component: {fileID: 1582053401}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13709,7 +13640,7 @@ GameObject:
   - component: {fileID: 1648852907}
   - component: {fileID: 1648852909}
   - component: {fileID: 1648852908}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Echo1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13784,7 +13715,7 @@ GameObject:
   - component: {fileID: 1663364262}
   - component: {fileID: 1663364264}
   - component: {fileID: 1663364263}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: GhostMagenta
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13821,7 +13752,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -13921,7 +13852,7 @@ GameObject:
   - component: {fileID: 1723656285}
   - component: {fileID: 1723656287}
   - component: {fileID: 1723656286}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13958,7 +13889,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -13976,7 +13907,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294965992
   m_fontColor: {r: 0.91, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -13989,7 +13920,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -14137,7 +14068,7 @@ GameObject:
   - component: {fileID: 1825105419}
   - component: {fileID: 1825105421}
   - component: {fileID: 1825105420}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14212,7 +14143,7 @@ GameObject:
   - component: {fileID: 1884750643}
   - component: {fileID: 1884750645}
   - component: {fileID: 1884750644}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14288,7 +14219,7 @@ GameObject:
   - component: {fileID: 1903248875}
   - component: {fileID: 1903248874}
   - component: {fileID: 1903248873}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: PopupCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14345,7 +14276,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 519918843}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -14355,7 +14286,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 440751425
+  m_SortingLayerID: 2019209170
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &1903248876
@@ -14370,7 +14301,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 417404079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -14388,7 +14319,7 @@ GameObject:
   - component: {fileID: 1908533456}
   - component: {fileID: 1908533458}
   - component: {fileID: 1908533457}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14463,7 +14394,7 @@ GameObject:
   - component: {fileID: 1928774785}
   - component: {fileID: 1928774787}
   - component: {fileID: 1928774786}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14538,7 +14469,7 @@ GameObject:
   - component: {fileID: 1984572596}
   - component: {fileID: 1984572598}
   - component: {fileID: 1984572597}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: BottomBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14613,7 +14544,7 @@ GameObject:
   - component: {fileID: 2047723316}
   - component: {fileID: 2047723315}
   m_Layer: 0
-  m_Name: TitleSceneInitializer
+  m_Name: TitleSceneLifetimeScope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14630,11 +14561,23 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a1b1ddd3b1585e346a91f68625520ab2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.TitleScene.Initializer.TitleSceneInitializer
-  _viewContainer: {fileID: 1159347745}
-  _cardCatalog: {fileID: 11400000, guid: 21f843d4975ce194d9236a1d0b27ebec, type: 2}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.TitleScene.Initializer.TitleSceneInitializer
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+  _screenSheet: {fileID: 417404078}
+  _bgm: 1
+  _viewHolder:
+    _modeButtons:
+    - {fileID: 338103726}
+    - {fileID: 960513265}
+    - {fileID: 1099983812}
+    - {fileID: 366537082}
+    _popupCanvas: {fileID: 1903248876}
+    _logoGlitch: {fileID: 129787494}
   _balance: {fileID: 11400000, guid: 8b18c396c56c791489549a0aba9a5580, type: 2}
-  _commandCollection: {fileID: 11400000, guid: 388ffde176215aa40bd836e8cc28de61, type: 2}
+  _cardCollection: {fileID: 11400000, guid: 388ffde176215aa40bd836e8cc28de61, type: 2}
   _enemyCollection: {fileID: 11400000, guid: 352705a459e5830448aed7949e317ad0, type: 2}
   _endlessBalance: {fileID: 11400000, guid: a969316d89b4f994b8f85348e90dee4d, type: 2}
   _challengeCatalog: {fileID: 11400000, guid: bea24e5c6c78895429da0a724b083d4a, type: 2}
@@ -14664,7 +14607,7 @@ GameObject:
   - component: {fileID: 2094642667}
   - component: {fileID: 2094642669}
   - component: {fileID: 2094642668}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14728,55 +14671,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2094642666}
   m_CullTransparentMesh: 1
---- !u!1 &2136233899
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2136233901}
-  - component: {fileID: 2136233900}
-  m_Layer: 0
-  m_Name: PostProcessVolume
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2136233900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136233899}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 0
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: 1fcb25cb7713d2d4f9a999dc3da74fbd, type: 2}
---- !u!4 &2136233901
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136233899}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2137958674
 GameObject:
   m_ObjectHideFlags: 0
@@ -14788,7 +14682,7 @@ GameObject:
   - component: {fileID: 2137958675}
   - component: {fileID: 2137958677}
   - component: {fileID: 2137958676}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Ripple2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14856,11 +14750,6 @@ CanvasRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 519918840}
-  - {fileID: 1159347746}
   - {fileID: 1728129568}
   - {fileID: 2047723316}
-  - {fileID: 252477496}
-  - {fileID: 2136233901}
-  - {fileID: 1539580227}
-  - {fileID: 1903248876}
+  - {fileID: 417404079}

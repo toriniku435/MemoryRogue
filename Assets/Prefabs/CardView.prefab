@@ -522,7 +522,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a9e56343787fdc4dae70adbccc493b7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Live2DCardRogue.BattleScene.Views.BattleCardView
+  m_EditorClassIdentifier: Assembly-CSharp::ToriStudio.MemoryRogue.BattleScene.Views.BattleCardView
   _nameText: {fileID: 5917021614943595090}
   _costText: {fileID: 7118435522099768659}
   _descriptionText: {fileID: 5807908495026649087}
@@ -537,7 +537,7 @@ MonoBehaviour:
   _hoverDwell: 0.1
   _disabledOverlay: {fileID: 5542017861965327609}
   _costNormalColor: {r: 1, g: 1, b: 1, a: 1}
-  _costShortColor: {r: 1, g: 0.18, b: 0.77, a: 1}
+  _palette: {fileID: 11400000, guid: 2f4ba0ccf1efd574b80b7e3aad1e26ab, type: 2}
   _purgeMark: {fileID: 6222238075391300613}
 --- !u!225 &8582862466629111054
 CanvasGroup:
@@ -562,21 +562,29 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17643a62903958e409569cff76b7f029, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.BattleScene.Views.BattleCardMotionView
-  _root: {fileID: 2244588713636429815}
-  _canvasGroup: {fileID: 8582862466629111054}
-  _selectGlow: {fileID: 8713588702180508630}
-  _flash: {fileID: 0}
-  _selectColor: {r: 0, g: 0.94, b: 1, a: 1}
-  _moveDuration: 0.1
-  _step: 8
-  _enterDuration: 0.3
-  _executeFlashDuration: 0.12
-  _collapseDuration: 0.14
-  _travelDuration: 0.2
-  _glitchInterval: 0.04
-  _jitter: 10
-  _selectGlitchDuration: 0.12
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.BattleScene.Views.BattleCardMotionView
+  _motion:
+    _root: {fileID: 2244588713636429815}
+    _canvasGroup: {fileID: 8582862466629111054}
+    _selectGlow: {fileID: 8713588702180508630}
+    _flash: {fileID: 0}
+    _moveDuration: 0.1
+    _enterDuration: 0.3
+    _executeFlashDuration: 0.12
+    _collapseDuration: 0.14
+    _travelDuration: 0.2
+    _selectGlitchDuration: 0.12
+    _selectColor: {r: 0, g: 0.94, b: 1, a: 1}
+    _step: 8
+    _glitchInterval: 0.04
+    _jitter: 10
+    _selectFlicker:
+      _chance: 0.35
+      _dimAlpha: 0.25
+    _glowPulse:
+      _shape: 0
+      _speed: 8
+      _min: 0.2
 --- !u!1 &2742749608873998525
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2969356964333868274}
   - component: {fileID: 3383777663595884118}
   - component: {fileID: 7389715003902334659}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -148,7 +148,7 @@ GameObject:
   - component: {fileID: 2568769069647906996}
   - component: {fileID: 4847809906305714649}
   - component: {fileID: 6378075348944621680}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Unknown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -287,7 +287,7 @@ GameObject:
   - component: {fileID: 8293143511905033136}
   - component: {fileID: 8097212287075883691}
   - component: {fileID: 5772432190555668246}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: EnemyDetailSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -369,7 +369,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e40ab1083a50604e8e4aa8d9e541de9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonButton
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -415,13 +415,20 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5afc9946c95306d4a9e682839bc65639, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.MapScene.Views.EnemyDetailSlotView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.MapScene.Views.EnemyDetailSlotView
   _button: {fileID: 8097212287075883691}
   _visualRoot: {fileID: 4581392050113819371}
   _iconImage: {fileID: 6095091017145790191}
   _nameText: {fileID: 7389715003902334659}
   _countText: {fileID: 4424417791018783829}
-  _cursor: {fileID: 8407562508217744946}
+  _cursor:
+    _target: {fileID: 8407562508217744946}
+    _direction: {x: 1, y: 0}
+    _swing:
+      _center: 0
+      _amplitude: 6
+      _speed: 6
+      _step: 2
   _selectedFrame: {fileID: 8190905622528247029}
   _unknownMark: {fileID: 2472613765548363467}
 --- !u!1 &4949467573544220246
@@ -435,7 +442,7 @@ GameObject:
   - component: {fileID: 7978294784256754895}
   - component: {fileID: 2619254478363360393}
   - component: {fileID: 4424417791018783829}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Count
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -480,7 +487,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -572,7 +579,7 @@ GameObject:
   - component: {fileID: 4581392050113819371}
   - component: {fileID: 5597019970549676060}
   - component: {fileID: 6095091017145790191}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -647,7 +654,7 @@ GameObject:
   - component: {fileID: 5497982811841242540}
   - component: {fileID: 1240088675613188429}
   - component: {fileID: 3287573501020648436}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -722,7 +729,7 @@ GameObject:
   - component: {fileID: 6931768341965522037}
   - component: {fileID: 1632735066640179624}
   - component: {fileID: 1088708269131507485}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: SelectedFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -797,7 +804,7 @@ GameObject:
   - component: {fileID: 8407562508217744946}
   - component: {fileID: 3105350168124149341}
   - component: {fileID: 8306180658489184121}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Cursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

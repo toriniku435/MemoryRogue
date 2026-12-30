@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7884083542981632318}
   - component: {fileID: 2858063703671967448}
   - component: {fileID: 1739548309565762131}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: MapLinkView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87,7 +87,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073e5c17033ff64489690133c0453269, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.MapScene.Views.MapLinkView
-  _line: {fileID: 2858063703671967448}
-  _litColor: {r: 0, g: 0.94, b: 1, a: 1}
-  _unlitColor: {r: 0, g: 0.94, b: 1, a: 0.18}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.MapScene.Views.MapLinkView
+  _motion:
+    _line: {fileID: 2858063703671967448}
+    _litColor: {r: 0, g: 0.94, b: 1, a: 1}
+    _unlitColor: {r: 0, g: 0.94, b: 1, a: 0.18}

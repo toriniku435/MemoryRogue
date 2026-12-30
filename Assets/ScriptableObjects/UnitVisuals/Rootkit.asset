@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fa4c210a4f65224586f6592e540510f, type: 3}
   m_Name: Rootkit
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.SpriteSheetUnitVisualDefinition
-  _icon: {fileID: 21300000, guid: 552b0ffe1b55f564d91296d8042485d8, type: 3}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Units.SpriteSheetUnitVisualDefinition
+  _icon: {fileID: 0}
   _idleFrames:
   - {fileID: 21300000, guid: 95c90235926a5ca43a191ef0c4bbe2f7, type: 3}
   - {fileID: 21300000, guid: f6b77eb17a4038e4388689ce4a728ead, type: 3}

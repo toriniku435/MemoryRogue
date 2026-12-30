@@ -2,12 +2,14 @@ using System;
 using System.Reflection;
 using UnityEditor;
 
-namespace Live2DCardRogue.Editor
+namespace ToriStudio.MemoryRogue.Editor
 {
-    // Game ビューの解像度を、対応する画面比率に切り替えるメニュー（表示崩れの確認用）。
-    // 16:9 が基準、16:10（Steam Deck など）と 21:9（ウルトラワイド）でも崩れないことを確かめる。
-    // Game ビューの解像度を切り替える公開 API が無いので、Unity 内部の型を反射で呼んでいる。
-    // Unity の更新で内部の名前が変わると動かなくなるが、その場合はメニューが例外を出すだけで、ゲーム本体には影響しない
+    /// <summary>
+    /// Game ビューの解像度を、対応する画面比率に切り替えるメニュー（表示崩れの確認用）。
+    /// 16:9 が基準、16:10（Steam Deck など）と 21:9（ウルトラワイド）でも崩れないことを確かめる。
+    /// Game ビューの解像度を切り替える公開 API が無いので、Unity 内部の型を反射で呼んでいる。
+    /// Unity の更新で内部の名前が変わると動かなくなるが、その場合はメニューが例外を出すだけで、ゲーム本体には影響しない
+    /// </summary>
     public static class GameViewAspectMenu
     {
         [MenuItem("Tools/Game View/16:9 (1920x1080)")]
@@ -34,14 +36,18 @@ namespace Live2DCardRogue.Editor
                 var sizeType = asm.GetType("UnityEditor.GameViewSize");
                 var sizeTypeEnum = asm.GetType("UnityEditor.GameViewSizeType");
                 var ctor = sizeType.GetConstructor(new[] { sizeTypeEnum, typeof(int), typeof(int), typeof(string) });
-                var newSize = ctor.Invoke(new object[] { Enum.Parse(sizeTypeEnum, "FixedResolution"), width, height, $"{width}x{height}" });
+                var newSize = ctor.Invoke(new object[] { Enum.Parse(
+                    sizeTypeEnum,
+                    "FixedResolution"), width, height, $"{width}x{height}" });
                 groupType.GetMethod("AddCustomSize").Invoke(group, new[] { newSize });
                 index = (int)groupType.GetMethod("GetTotalCount").Invoke(group, null) - 1;
             }
 
             var gameViewType = asm.GetType("UnityEditor.GameView");
             var window = EditorWindow.GetWindow(gameViewType);
-            var select = gameViewType.GetMethod("SizeSelectionCallback", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            var select = gameViewType.GetMethod(
+                "SizeSelectionCallback",
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             select.Invoke(window, new object[] { index, null });
         }
 

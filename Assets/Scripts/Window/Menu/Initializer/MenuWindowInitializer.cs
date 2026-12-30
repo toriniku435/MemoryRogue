@@ -1,11 +1,14 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.Menu.Presenters;
-using Live2DCardRogue.Window.Menu.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.Menu.Presenters;
+using ToriStudio.MemoryRogue.Window.Menu.Views;
 
-namespace Live2DCardRogue.Window.Menu.Initializer
+namespace ToriStudio.MemoryRogue.Window.Menu.Initializer
 {
-    // ボタンを縦に並べるだけのウインドウ（MenuWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// ボタンを縦に並べるだけのウインドウ（MenuWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class MenuWindowInitializer : WindowInitializerBase<MenuWindowInitData, MenuWindowPresenter>
     {
         [SerializeField] private MenuWindowView _view;

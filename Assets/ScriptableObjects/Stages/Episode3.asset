@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5657ae08338704b43b7bbe664094000e, type: 3}
   m_Name: Episode3
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.CampaignData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Run.Campaign.CampaignData
   _stages:
   - {fileID: 11400000, guid: 37215d82a5b1906468a88ad3c2b1e369, type: 2}
   - {fileID: 11400000, guid: 5c86ea246b385324988f7a63fe914783, type: 2}

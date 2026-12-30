@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Back
+    uniqueID: 107534737
+    locked: 0
+  - name: BackEffect
+    uniqueID: 2124267751
+    locked: 0
+  - name: Front
+    uniqueID: 1263049599
+    locked: 0
+  - name: FrontEffect
+    uniqueID: 42713973
+    locked: 0
+  - name: Runtime_Back_0
+    uniqueID: 538739287
+    locked: 0
+  - name: Runtime_BackEffect_0
+    uniqueID: 756343947
+    locked: 0
+  - name: Runtime_Front_0
+    uniqueID: 1154038610
+    locked: 0
+  - name: Runtime_FrontEffect_0
+    uniqueID: 2134623455
+    locked: 0
+  - name: Runtime_Back_1
+    uniqueID: 1010154784
+    locked: 0
+  - name: Runtime_BackEffect_1
+    uniqueID: 1451251198
+    locked: 0
+  - name: Runtime_Front_1
+    uniqueID: 1746930922
+    locked: 0
+  - name: Runtime_FrontEffect_1
+    uniqueID: 1441147097
+    locked: 0
+  - name: Runtime_Back_2
+    uniqueID: 1963428123
+    locked: 0
+  - name: Runtime_BackEffect_2
+    uniqueID: 412284679
+    locked: 0
+  - name: Runtime_Front_2
+    uniqueID: 684343002
+    locked: 0
+  - name: Runtime_FrontEffect_2
+    uniqueID: 883349521
+    locked: 0
+  - name: Runtime_Back_3
+    uniqueID: 463596698
+    locked: 0
+  - name: Runtime_BackEffect_3
+    uniqueID: 1772234627
+    locked: 0
+  - name: Runtime_Front_3
+    uniqueID: 1619811679
+    locked: 0
+  - name: Runtime_FrontEffect_3
+    uniqueID: 375187995
+    locked: 0
+  - name: Runtime_Back_4
+    uniqueID: 1398245032
+    locked: 0
+  - name: Runtime_BackEffect_4
+    uniqueID: 863334829
+    locked: 0
+  - name: Runtime_Front_4
+    uniqueID: 1091595328
+    locked: 0
+  - name: Runtime_FrontEffect_4
+    uniqueID: 839288588
+    locked: 0
+  - name: Runtime_Back_5
+    uniqueID: 804183215
+    locked: 0
+  - name: Runtime_BackEffect_5
+    uniqueID: 806911039
+    locked: 0
+  - name: Runtime_Front_5
+    uniqueID: 1895494423
+    locked: 0
+  - name: Runtime_FrontEffect_5
+    uniqueID: 1565924429
+    locked: 0
+  - name: Runtime_Back_6
+    uniqueID: 816779815
+    locked: 0
+  - name: Runtime_BackEffect_6
+    uniqueID: 913781427
+    locked: 0
+  - name: Runtime_Front_6
+    uniqueID: 1930556447
+    locked: 0
+  - name: Runtime_FrontEffect_6
+    uniqueID: 546269923
+    locked: 0
+  - name: Runtime_Back_7
+    uniqueID: 1357554214
+    locked: 0
+  - name: Runtime_BackEffect_7
+    uniqueID: 1602890140
+    locked: 0
+  - name: Runtime_Front_7
+    uniqueID: 1152885531
+    locked: 0
+  - name: Runtime_FrontEffect_7
+    uniqueID: 1503647023
+    locked: 0
+  - name: Runtime_Back_8
+    uniqueID: 2046844608
+    locked: 0
+  - name: Runtime_BackEffect_8
+    uniqueID: 851212873
+    locked: 0
+  - name: Runtime_Front_8
+    uniqueID: 254685227
+    locked: 0
+  - name: Runtime_FrontEffect_8
+    uniqueID: 1786636933
+    locked: 0
+  - name: Runtime_Back_9
+    uniqueID: 591529248
+    locked: 0
+  - name: Runtime_BackEffect_9
+    uniqueID: 2076744306
+    locked: 0
+  - name: Runtime_Front_9
+    uniqueID: 2025097436
+    locked: 0
+  - name: Runtime_FrontEffect_9
+    uniqueID: 1097656454
+    locked: 0
+  - name: Runtime_Back_10
+    uniqueID: 840925855
+    locked: 0
+  - name: Runtime_BackEffect_10
+    uniqueID: 187623043
+    locked: 0
+  - name: Runtime_Front_10
+    uniqueID: 408266392
+    locked: 0
+  - name: Runtime_FrontEffect_10
+    uniqueID: 887238580
+    locked: 0
+  - name: Runtime_Back_11
+    uniqueID: 1109751523
+    locked: 0
+  - name: Runtime_BackEffect_11
+    uniqueID: 1668606763
+    locked: 0
+  - name: Runtime_Front_11
+    uniqueID: 1426182449
+    locked: 0
+  - name: Runtime_FrontEffect_11
+    uniqueID: 1817862719
+    locked: 0
+  - name: Runtime_Back_12
+    uniqueID: 106937288
+    locked: 0
+  - name: Runtime_BackEffect_12
+    uniqueID: 1634792619
+    locked: 0
+  - name: Runtime_Front_12
+    uniqueID: 929894804
+    locked: 0
+  - name: Runtime_FrontEffect_12
+    uniqueID: 803795454
+    locked: 0
+  - name: Runtime_Back_13
+    uniqueID: 444784322
+    locked: 0
+  - name: Runtime_BackEffect_13
+    uniqueID: 1983356557
+    locked: 0
+  - name: Runtime_Front_13
+    uniqueID: 798126304
+    locked: 0
+  - name: Runtime_FrontEffect_13
+    uniqueID: 1291423794
+    locked: 0
+  - name: Runtime_Back_14
+    uniqueID: 420445070
+    locked: 0
+  - name: Runtime_BackEffect_14
+    uniqueID: 1147709727
+    locked: 0
+  - name: Runtime_Front_14
+    uniqueID: 729955539
+    locked: 0
+  - name: Runtime_FrontEffect_14
+    uniqueID: 1655968903
+    locked: 0
+  m_RenderingLayers:
+  - Default

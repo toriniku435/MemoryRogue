@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf45272e2d3b61543afae3e451f417be, type: 3}
   m_Name: Episode1_Stage04_Clear
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Conversation.ConversationData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Conversation.ConversationData
   _id: Episode1_Stage04_Clear
   _lines:
   - _speaker: "\u30CA\u30D3"

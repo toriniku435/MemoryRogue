@@ -1,29 +1,19 @@
 using System.Reflection;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Cards;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// CardFrameSet のテスト。
+    /// </summary>
     public sealed class CardFrameSetTests
     {
         private CardFrameSet _frameSet;
         private Sprite _normal;
         private Sprite _rare;
         private Sprite _epic;
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static Sprite NewSprite(string name)
-        {
-            var sprite = Sprite.Create(new Texture2D(4, 4), new Rect(0, 0, 4, 4), Vector2.zero);
-            sprite.name = name;
-            return sprite;
-        }
 
         [SetUp]
         public void SetUp()
@@ -70,6 +60,19 @@ namespace Live2DCardRogue.Tests.EditMode
         public void GetFrame_ReturnsNull_WhenNothingIsSet()
         {
             Assert.IsNull(_frameSet.GetFrame(CardRarity.Epic));
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private Sprite NewSprite(string name)
+        {
+            var sprite = Sprite.Create(new Texture2D(4, 4), new Rect(0, 0, 4, 4), Vector2.zero);
+            sprite.name = name;
+            return sprite;
         }
     }
 }

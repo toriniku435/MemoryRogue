@@ -1,64 +1,27 @@
 using System.Linq;
 using System.Reflection;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
-using Live2DCardRogue.MapScene.Models;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using Live2DCardRogue.Common.SceneTransition;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.MapScene.Route;
+using ToriStudio.MemoryRogue.MapScene.RunRule;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // エンドレス: 階層の組み方（EndlessBalance）、マップに差し込むルール、ページの範囲、敵の強さの上乗せ、成績
+    /// <summary>
+    /// エンドレス: 階層の組み方（EndlessBalance）、マップに差し込むルール、ページの範囲、敵の強さの上乗せ、成績
+    /// </summary>
     public sealed class EndlessModeTests
     {
         private const string BalancePath = "Assets/ScriptableObjects/EndlessBalance.asset";
 
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static EnemyData NewEnemy(string id, int maxHp = 100)
-        {
-            var enemy = ScriptableObject.CreateInstance<EnemyData>();
-            SetPrivateField(enemy, "_id", id);
-            SetPrivateField(enemy, "_maxHp", maxHp);
-            return enemy;
-        }
-
-        private static EndlessBalance.EnemyEntry NewEntry(EnemyData enemy, int fromLayer, bool canAppearAlone = true)
-        {
-            var entry = new EndlessBalance.EnemyEntry();
-            SetPrivateField(entry, "_enemy", enemy);
-            SetPrivateField(entry, "_fromLayer", fromLayer);
-            SetPrivateField(entry, "_canAppearAlone", canAppearAlone);
-            return entry;
-        }
-
-        // 1階層目から出る A、5階層目から出る B、単独では出ない Support（10階層目から2体）
-        private static EndlessBalance NewBalance(out EnemyData a, out EnemyData b, out EnemyData support)
-        {
-            a = NewEnemy("A");
-            b = NewEnemy("B");
-            support = NewEnemy("Support");
-            var balance = ScriptableObject.CreateInstance<EndlessBalance>();
-            SetPrivateField(balance, "_enemies", new[] { NewEntry(a, 1), NewEntry(b, 5), NewEntry(support, 1, canAppearAlone: false) });
-            SetPrivateField(balance, "_twoEnemiesFromLayer", 10);
-            SetPrivateField(balance, "_twoEnemiesChancePercent", 100);
-            SetPrivateField(balance, "_layersPerTier", 10);
-            SetPrivateField(balance, "_hpPercentPerTier", 25);
-            SetPrivateField(balance, "_attackBonusPerTier", 2);
-            SetPrivateField(balance, "_victoryTokensBase", 100);
-            SetPrivateField(balance, "_victoryTokensPerLayer", 10);
-            return balance;
-        }
-
         // ---------------- EndlessBalance ----------------
-
         // 同じシードと階層なら、何度組んでも同じ編成になる（戦闘から戻っても、再開しても変わらない）
         [Test]
         public void CreateStage_IsDeterministicForTheSameSeedAndLayer()
@@ -98,7 +61,10 @@ namespace Live2DCardRogue.Tests.EditMode
                     var enemies = balance.CreateStage(seed, index).Enemies;
                     Assert.AreEqual(1, enemies.Length, $"layer {index + 1}");
                     CollectionAssert.DoesNotContain(enemies, support);
-                    if (index + 1 < 5) CollectionAssert.DoesNotContain(enemies, b);
+                    if (index + 1 < 5)
+                    {
+                        CollectionAssert.DoesNotContain(enemies, b);
+                    }
                 }
                 Assert.AreEqual(2, balance.CreateStage(seed, 9).Enemies.Length);
             }
@@ -130,13 +96,12 @@ namespace Live2DCardRogue.Tests.EditMode
             }
         }
 
-        // ---------------- MapRunRule ----------------
-
+        // ---------------- RunRuleModel ----------------
         [Test]
         public void CampaignRule_HasAnEnd()
         {
             var stage = ScriptableObject.CreateInstance<StageData>();
-            var rule = new CampaignMapRule(new[] { stage, stage, stage }, null);
+            var rule = new CampaignRunRuleModel(new[] { stage, stage, stage }, null);
 
             Assert.IsTrue(rule.HasStory);
             Assert.IsFalse(rule.EndsOnDefeat);
@@ -151,7 +116,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void EndlessChallenge_NeverEnds_AndReusesTheSamePlan()
         {
-            var rule = new ChallengeMapRule(NewBalance(out _, out _, out _), 7, 0);
+            var rule = new ChallengeRunRuleModel(NewBalance(out _, out _, out _), 7, 0);
 
             Assert.IsFalse(rule.HasStory);
             Assert.IsTrue(rule.EndsOnDefeat);
@@ -166,7 +131,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void LimitedChallenge_EndsAtItsLayerCount()
         {
-            var rule = new ChallengeMapRule(NewBalance(out _, out _, out _), 7, 30);
+            var rule = new ChallengeRunRuleModel(NewBalance(out _, out _, out _), 7, 30);
 
             Assert.AreEqual(30, rule.StageCount);
             Assert.IsTrue(rule.EndsOnDefeat);
@@ -178,35 +143,30 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(30, rule.SavedStageCount);
         }
 
-        // ---------------- MapPageWindow ----------------
-
+        // ---------------- MapPageRangeHelper ----------------
         // 出しておくのは今のページと前後のページだけ
         [Test]
-        public void PageWindow_CoversTheCurrentAndNeighbouringPages()
+        public void PageRange_CoversTheCurrentAndNeighbouringPages()
         {
-            var first = MapPageWindow.Of(0, 1, 10, null);
+            var first = MapPageRangeHelper.GetRange(0, 1, 10, null);
             Assert.AreEqual(0, first.First);
             Assert.AreEqual(20, first.End);
 
-            var deep = MapPageWindow.Of(7, 1, 10, null);
+            var deep = MapPageRangeHelper.GetRange(7, 1, 10, null);
             Assert.AreEqual(60, deep.First);
             Assert.AreEqual(90, deep.End);
-            Assert.IsTrue(deep.Contains(75));
-            Assert.IsFalse(deep.Contains(59));
-            Assert.IsFalse(deep.Contains(90));
         }
 
         // 部屋の数が決まっていれば、それを超えない
         [Test]
-        public void PageWindow_StopsAtTheStageCount()
+        public void PageRange_StopsAtTheStageCount()
         {
-            var window = MapPageWindow.Of(0, 1, 10, 10);
-            Assert.AreEqual(0, window.First);
-            Assert.AreEqual(10, window.End);
+            var range = MapPageRangeHelper.GetRange(0, 1, 10, 10);
+            Assert.AreEqual(0, range.First);
+            Assert.AreEqual(10, range.End);
         }
 
         // ---------------- 敵の強さ ----------------
-
         [Test]
         public void EnemyStrength_ScalesMaxHp()
         {
@@ -231,14 +191,13 @@ namespace Live2DCardRogue.Tests.EditMode
         public void LayerBoost_StacksWithStrength()
         {
             var unit = new UnitStatusModel(100, 0);
-            unit.AddStatusEffect(new LayerBoostStatusEffect(2));
-            unit.AddStatusEffect(new StrengthStatusEffect(3));
+            unit.StatusEffects.Add(new LayerBoostStatusEffect(2));
+            unit.StatusEffects.Add(new StrengthStatusEffect(3));
 
             Assert.AreEqual(2, unit.StatusEffects.Count);
         }
 
         // ---------------- 成績 ----------------
-
         [Test]
         public void ChallengeResult_UpdatesTheBestOnlyWhenDeeper()
         {
@@ -249,6 +208,49 @@ namespace Live2DCardRogue.Tests.EditMode
             var notRecord = new ChallengeResultTransitionData(ChallengeType.Normal, 9, false, 15);
             Assert.IsFalse(notRecord.IsNewRecord);
             Assert.AreEqual(15, notRecord.BestLayer);
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private EnemyData NewEnemy(string id, int maxHp = 100)
+        {
+            var enemy = ScriptableObject.CreateInstance<EnemyData>();
+            SetPrivateField(enemy, "_id", id);
+            SetPrivateField(enemy, "_maxHp", maxHp);
+            return enemy;
+        }
+
+        private EndlessBalance.EnemyEntry NewEntry(EnemyData enemy, int fromLayer, bool canAppearAlone = true)
+        {
+            var entry = new EndlessBalance.EnemyEntry();
+            SetPrivateField(entry, "_enemy", enemy);
+            SetPrivateField(entry, "_fromLayer", fromLayer);
+            SetPrivateField(entry, "_canAppearAlone", canAppearAlone);
+            return entry;
+        }
+
+        // 1階層目から出る A、5階層目から出る B、単独では出ない Support（10階層目から2体）
+        private EndlessBalance NewBalance(out EnemyData a, out EnemyData b, out EnemyData support)
+        {
+            a = NewEnemy("A");
+            b = NewEnemy("B");
+            support = NewEnemy("Support");
+            var balance = ScriptableObject.CreateInstance<EndlessBalance>();
+            SetPrivateField(balance, "_enemies", new[] { NewEntry(
+                a,
+                1), NewEntry(b, 5), NewEntry(support, 1, canAppearAlone: false) });
+            SetPrivateField(balance, "_twoEnemiesFromLayer", 10);
+            SetPrivateField(balance, "_twoEnemiesChancePercent", 100);
+            SetPrivateField(balance, "_layersPerTier", 10);
+            SetPrivateField(balance, "_hpPercentPerTier", 25);
+            SetPrivateField(balance, "_attackBonusPerTier", 2);
+            SetPrivateField(balance, "_victoryTokensBase", 100);
+            SetPrivateField(balance, "_victoryTokensPerLayer", 10);
+            return balance;
         }
     }
 }

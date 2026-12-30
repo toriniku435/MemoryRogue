@@ -1,25 +1,16 @@
 using System;
-using System.Linq;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEditor;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// CampaignResultCalculator のテスト。
+    /// </summary>
     public sealed class CampaignResultCalculatorTests
     {
-        // 計算そのものを確かめるための決まり（アセットの調整に左右されないよう、ここで作る）
-        private static CampaignScoreRule Rule()
-        {
-            return new CampaignScoreRule(1, 1000, new[] { 0, 150, 350, 600, 900, 1200, 1600, 2000 }, CampaignRank.S, CampaignRank.B);
-        }
-
-        private static CampaignBalance LoadBalance()
-        {
-            return AssetDatabase.LoadAssetAtPath<CampaignBalance>("Assets/ScriptableObjects/CampaignBalance.asset");
-        }
-
         [Test]
         public void Calculate_AddsTokensAndSubtractsBackupBoosts()
         {
@@ -105,6 +96,17 @@ namespace Live2DCardRogue.Tests.EditMode
         public void ScoreRule_RejectsTheWrongNumberOfThresholds()
         {
             Assert.Throws<ArgumentException>(() => new CampaignScoreRule(1, 1000, new[] { 0, 100 }, CampaignRank.S, CampaignRank.B));
+        }
+
+        // 計算そのものを確かめるための決まり（アセットの調整に左右されないよう、ここで作る）
+        private CampaignScoreRule Rule()
+        {
+            return new CampaignScoreRule(1, 1000, new[] { 0, 150, 350, 600, 900, 1200, 1600, 2000 }, CampaignRank.S, CampaignRank.B);
+        }
+
+        private RunBalance LoadBalance()
+        {
+            return AssetDatabase.LoadAssetAtPath<RunBalance>("Assets/ScriptableObjects/RunBalance.asset");
         }
     }
 }

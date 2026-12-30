@@ -1,18 +1,21 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.BattleLog.Presenters;
-using Live2DCardRogue.Window.BattleLog.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.BattleLog.Presenters;
+using ToriStudio.MemoryRogue.Window.BattleLog.Views;
 
-namespace Live2DCardRogue.Window.BattleLog.Initializer
+namespace ToriStudio.MemoryRogue.Window.BattleLog.Initializer
 {
-    // 戦闘全体のログ（BattleLogWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// 戦闘全体のログのウインドウ（BattleLogWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class BattleLogWindowInitializer : WindowInitializerBase<BattleLogInitData, BattleLogWindowPresenter>
     {
         [SerializeField] private BattleLogWindowView _view;
 
         protected override BattleLogWindowPresenter Initialize(BattleLogInitData data)
         {
-            return new BattleLogWindowPresenter(data.Log, _view, data.Formatter);
+            return new BattleLogWindowPresenter(_view);
         }
     }
 }

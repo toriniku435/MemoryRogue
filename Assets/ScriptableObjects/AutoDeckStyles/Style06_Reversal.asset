@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d84ecd04dfb4a4790f64f44c800410, type: 3}
+  m_Name: Style06_Reversal
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Cards.AutoDeckStyleData
+  _label: "\u56DE\u5FA9\u53CD\u8EE2"
+  _note: "\u30EA\u30D0\u30FC\u30B9\u30D1\u30C3\u30C1\u3092\u5F53\u3066\u305F\u6575\u306B\u3001\u30EA\u30DA\u30A2\u30D1\u30B1\u30C3\u30C8\u3092\u6483\u3061\u8FBC\u3080"
+  _attackCount: 2
+  _defenseCount: 5
+  _supportCount: 13
+  _coreCards:
+  - _card: {fileID: 11400000, guid: fc7ed69e7d3e8d4488a79653bb266c76, type: 2}
+    _count: 3
+  - _card: {fileID: 11400000, guid: 4e61d4e83abde004695385e87bc6907c, type: 2}
+    _count: 8
+  - _card: {fileID: 11400000, guid: e47b8f573aaf49248a9bf547fb13c648, type: 2}
+    _count: 4
+  - _card: {fileID: 11400000, guid: 0d2a39b07f3ed1342b4529c0863b529b, type: 2}
+    _count: 1
+  - _card: {fileID: 11400000, guid: 1177637397447294cb5b357249549ed6, type: 2}
+    _count: 2
+  - _card: {fileID: 11400000, guid: c1f1fd7d7f2a29d45b4f7165bf494881, type: 2}
+    _count: 2
+  _maxCopiesPerCard: 3
+  _order: 1

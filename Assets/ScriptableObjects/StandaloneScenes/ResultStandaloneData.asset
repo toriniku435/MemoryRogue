@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de69b1ab1c95c245b709e11c7a67d2a, type: 3}
+  m_Name: ResultStandaloneData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition.ResultStandaloneData
+  _remainingTokens: 1500
+  _backupBoostCount: 0
+  _balance: {fileID: 11400000, guid: 8b18c396c56c791489549a0aba9a5580, type: 2}
+  _isChallenge: 0
+  _challenge: 3
+  _reachedLayer: 23
+  _cleared: 0

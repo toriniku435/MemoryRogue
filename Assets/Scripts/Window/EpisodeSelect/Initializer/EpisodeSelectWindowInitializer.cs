@@ -1,18 +1,27 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.EpisodeSelect.Presenters;
-using Live2DCardRogue.Window.EpisodeSelect.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.EpisodeSelect.Presenters;
+using ToriStudio.MemoryRogue.Window.EpisodeSelect.Views;
 
-namespace Live2DCardRogue.Window.EpisodeSelect.Initializer
+namespace ToriStudio.MemoryRogue.Window.EpisodeSelect.Initializer
 {
-    // ストーリーのエピソード選択（EpisodeSelectWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// ストーリーのエピソード選択（EpisodeSelectWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class EpisodeSelectWindowInitializer : WindowInitializerBase<EpisodeSelectInitData, EpisodeSelectPresenter>
     {
         [SerializeField] private EpisodeSelectWindowView _view;
 
         protected override EpisodeSelectPresenter Initialize(EpisodeSelectInitData data)
         {
-            return new EpisodeSelectPresenter(_view, data.Confirm, data.GetState, data.OnEpisodeChosen, data.GetBestRank);
+            return new EpisodeSelectPresenter(
+                _view,
+                data.Confirm,
+                data.IsUnlocked,
+                data.GetRequiredEpisode,
+                data.OnEpisodeChosen,
+                data.GetBestRank);
         }
     }
 }

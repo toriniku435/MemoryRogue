@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fa4c210a4f65224586f6592e540510f, type: 3}
   m_Name: Player
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.SpriteSheetUnitVisualDefinition
-  _icon: {fileID: 21300000, guid: e7618d1af6cf2824d9dc0bc37559c5fb, type: 3}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Units.SpriteSheetUnitVisualDefinition
+  _icon: {fileID: 0}
   _idleFrames:
   - {fileID: 21300000, guid: 3a0957849f823cc49b43be4190b3da95, type: 3}
   - {fileID: 21300000, guid: ac38126084e01ed4cb5ddcd43a70463d, type: 3}

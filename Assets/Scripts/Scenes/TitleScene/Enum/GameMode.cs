@@ -1,11 +1,13 @@
-namespace Live2DCardRogue.TitleScene
+namespace ToriStudio.MemoryRogue.TitleScene
 {
-    // タイトルから選べるモード。ボタン1つにつき1つ対応する。
-    // この並び順が画面の並び順なのではなく、どのボタンがどのモードかはInspector側で決める
+    /// <summary>
+    /// タイトルから選べるモード。ボタン1つにつき1つ。
+    /// 並び順は画面の並び順ではなく、どのボタンがどのモードかは Inspector で決める。
+    /// </summary>
     public enum GameMode
     {
         Campaign,
-        // ノーマル / ハード / マスター / エンドレス（以前はエンドレスのボタン。値はそのまま）
+        // 値は以前のエンドレスのまま
         Challenge,
         Collection,
         Options,

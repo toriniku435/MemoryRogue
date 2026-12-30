@@ -1,20 +1,18 @@
-using System;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Common.Audio;
-using Live2DCardRogue.Common.Views;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.Common.Views;
 
-namespace Live2DCardRogue.Window.CampaignResume.Views
+namespace ToriStudio.MemoryRogue.Window.CampaignResume.Views
 {
-    // 中断したキャンペーンがあるときに出す3択のウインドウ（Assets/Prefabs/CampaignResumeDialog.prefab）。
-    // 再開 / 破棄 / キャンセル。背面のクリックはキャンセルと同じ扱い。
-    // 押されたことを伝えるだけで、何をするかは Presenter と Initializer が決める。
-    // 開閉の動きと背後のぼかしは、ゲーム共通の WindowTransition（_dialog に付いている）に任せる
-    public sealed class CampaignResumeDialogView : MonoBehaviour
+    /// <summary>
+    /// 中断したランがあるときに出す3択のウインドウ（CampaignResumeDialog.prefab）。背面のクリックはキャンセルと同じ扱い。
+    /// 押されたことを伝えるだけで、何をするかは Presenter が決める。
+    /// </summary>
+    public sealed class CampaignResumeDialogView : WindowViewBase
     {
-        [SerializeField] private WindowTransition _dialog;
         [SerializeField] private ClickArea _backgroundArea;
         [SerializeField] private CommonText _messageText;
-        // 中断したところ（LAYER 04 / 10 など）
         [SerializeField] private CommonText _detailText;
         [SerializeField] private CommonButton _resumeButton;
         [SerializeField] private CommonText _resumeLabel;
@@ -23,75 +21,69 @@ namespace Live2DCardRogue.Window.CampaignResume.Views
         [SerializeField] private CommonButton _cancelButton;
         [SerializeField] private CommonText _cancelLabel;
 
-        public event Action OnResumeClicked;
-        public event Action OnDiscardClicked;
+        private readonly Subject<Unit> _resumeClicked = new Subject<Unit>();
+        public Observable<Unit> ResumeClicked => _resumeClicked;
 
-        /// <summary>キャンセルが押された、または背面がクリックされた</summary>
-        public event Action OnCancelRequested;
+        private readonly Subject<Unit> _discardClicked = new Subject<Unit>();
+        public Observable<Unit> DiscardClicked => _discardClicked;
 
-        public bool IsOpen => _dialog.gameObject.activeSelf && !_dialog.IsClosing;
+        private readonly Subject<Unit> _cancelRequested = new Subject<Unit>();
+        public Observable<Unit> CancelRequested => _cancelRequested;
 
-        private void Awake()
+        protected override void OnInitialize()
         {
-            _resumeButton.onClick.AddListener(HandleResume);
-            _discardButton.onClick.AddListener(HandleDiscard);
-            _cancelButton.onClick.AddListener(HandleCancel);
-            _backgroundArea.OnClicked += HandleBackgroundClicked;
-        }
-
-        private void OnDestroy()
-        {
-            _resumeButton.onClick.RemoveListener(HandleResume);
-            _discardButton.onClick.RemoveListener(HandleDiscard);
-            _cancelButton.onClick.RemoveListener(HandleCancel);
-            _backgroundArea.OnClicked -= HandleBackgroundClicked;
+            _resumeButton.RegisterClick(HandleResume);
+            _discardButton.RegisterClick(HandleDiscard);
+            _cancelButton.RegisterClick(HandleCancel);
+            _backgroundArea.Clicked.Subscribe(_ => HandleBackgroundClicked());
         }
 
         public void SetTexts(string message, string resume, string discard, string cancel)
         {
-            _messageText.text = message;
-            _resumeLabel.text = resume;
-            _discardLabel.text = discard;
-            _cancelLabel.text = cancel;
+            _messageText.SetText(message);
+            _resumeLabel.SetText(resume);
+            _discardLabel.SetText(discard);
+            _cancelLabel.SetText(cancel);
         }
 
         public void Open(string detail)
         {
-            _detailText.text = detail;
-            _dialog.PlayOpen();
-        }
-
-        public void Close()
-        {
-            _dialog.PlayClose(null);
-        }
-
-        /// <summary>動きなしで閉じる（画面の初期化用）</summary>
-        public void HideImmediate()
-        {
-            _dialog.HideImmediate();
+            _detailText.SetText(detail);
+            PlayOpen();
         }
 
         // 閉じる途中の二度押しは伝えない
         private void HandleResume()
         {
-            if (IsOpen) OnResumeClicked?.Invoke();
+            if (IsOpen)
+            {
+                _resumeClicked.OnNext(Unit.Default);
+            }
         }
 
         private void HandleDiscard()
         {
-            if (IsOpen) OnDiscardClicked?.Invoke();
+            if (IsOpen)
+            {
+                _discardClicked.OnNext(Unit.Default);
+            }
         }
 
         private void HandleCancel()
         {
-            if (IsOpen) OnCancelRequested?.Invoke();
+            if (IsOpen)
+            {
+                _cancelRequested.OnNext(Unit.Default);
+            }
         }
 
         // 背面のクリックはボタンと違って自分では鳴らないので、取り消しの音をここで鳴らす
         private void HandleBackgroundClicked()
         {
-            if (IsOpen) AudioUseCase.PlaySe(SeId.Cancel);
+            if (IsOpen)
+            {
+                SePlayer.PlaySe(SeId.Cancel);
+            }
             HandleCancel();
         }
     }

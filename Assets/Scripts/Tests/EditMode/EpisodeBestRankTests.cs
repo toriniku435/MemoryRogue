@@ -1,10 +1,12 @@
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Save;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // エピソード選択に出す、エピソードごとの一番良いランク（CampaignClearData.BestRank）
+    /// <summary>
+    /// エピソード選択に出す、エピソードごとの一番良いランク（CampaignClearData.BestRank）
+    /// </summary>
     public sealed class EpisodeBestRankTests
     {
         [Test]

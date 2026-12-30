@@ -2,18 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Live2DCardRogue.Common.Audio;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEngine;
+using ToriStudio.SoundPlayback.UnityAudio;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // Resources/SoundLibrary.asset が SeId / BgmId と揃っているか。
-    // 割り当て漏れも名前の打ち間違いも、実行時には「音が鳴らない」だけでエラーにならない
+    /// <summary>
+    /// SoundLibrary.asset（GameBoot のプレハブの AudioSourceSoundBackend が持つ）が SeId / BgmId と揃っているか。
+    /// 割り当て漏れも名前の打ち間違いも、実行時には「音が鳴らない」だけでエラーにならない
+    /// </summary>
     public sealed class SoundLibraryTests
     {
-        private const string LibraryPath = "Assets/Resources/SoundLibrary.asset";
+        private const string LibraryPath = "Assets/ScriptableObjects/SoundLibrary.asset";
 
         private SoundLibrary _library;
 
@@ -27,14 +29,14 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void EverySeIdHasAClip()
         {
-            var missing = Ids<SeId>().Where(id => _library.FindSe(id) == null).ToList();
+            var missing = Ids<SeId>().Where(id => _library.FindSe(id.ToString()) == null).ToList();
             Assert.IsEmpty(missing, "音が割り当てられていない SeId: " + string.Join(", ", missing));
         }
 
         [Test]
         public void EveryBgmIdHasAClip()
         {
-            var missing = Ids<BgmId>().Where(id => _library.FindBgm(id) == null).ToList();
+            var missing = Ids<BgmId>().Where(id => _library.FindBgm(id.ToString()) == null).ToList();
             Assert.IsEmpty(missing, "音が割り当てられていない BgmId: " + string.Join(", ", missing));
         }
 
@@ -62,40 +64,12 @@ namespace Live2DCardRogue.Tests.EditMode
             AssertUsageLabels<BgmId>();
         }
 
-        [Test]
-        public void FindSeIgnoresUnknownAndDuplicateRows()
-        {
-            var library = ScriptableObject.CreateInstance<SoundLibrary>();
-            var first = AudioClip.Create("first", 1, 1, 44100, false);
-            var second = AudioClip.Create("second", 1, 1, 44100, false);
-            try
-            {
-                var entries = new[]
-                {
-                    new SoundLibrary.SeEntry { Id = "NoSuchSound", Clip = second },
-                    new SoundLibrary.SeEntry { Id = nameof(SeId.Hit), Clip = first },
-                    new SoundLibrary.SeEntry { Id = nameof(SeId.Hit), Clip = second },
-                };
-                typeof(SoundLibrary).GetField("_se", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .SetValue(library, entries);
-
-                Assert.AreSame(first, library.FindSe(SeId.Hit).Clip);
-                Assert.IsNull(library.FindSe(SeId.Heal));
-            }
-            finally
-            {
-                UnityEngine.Object.DestroyImmediate(first);
-                UnityEngine.Object.DestroyImmediate(second);
-                UnityEngine.Object.DestroyImmediate(library);
-            }
-        }
-
-        private static IEnumerable<TId> Ids<TId>() where TId : struct, Enum
+        private IEnumerable<TId> Ids<TId>() where TId : struct, Enum
         {
             return Enum.GetValues(typeof(TId)).Cast<TId>().Where(id => id.ToString() != "None");
         }
 
-        private static void AssertKnownAndUnique<TId>(IEnumerable<string> ids, string label) where TId : struct, Enum
+        private void AssertKnownAndUnique<TId>(IEnumerable<string> ids, string label) where TId : struct, Enum
         {
             var list = ids.ToList();
             var unknown = list.Where(id => !Enum.TryParse(id, out TId _) || id == "None").ToList();
@@ -105,7 +79,7 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.IsEmpty(duplicates, $"{label} に同じ名前の行が複数あります: " + string.Join(", ", duplicates));
         }
 
-        private static void AssertUsageLabels<TId>() where TId : struct, Enum
+        private void AssertUsageLabels<TId>() where TId : struct, Enum
         {
             var missing = Ids<TId>()
                 .Where(id => typeof(TId).GetField(id.ToString()).GetCustomAttribute<SoundUsageAttribute>() == null)

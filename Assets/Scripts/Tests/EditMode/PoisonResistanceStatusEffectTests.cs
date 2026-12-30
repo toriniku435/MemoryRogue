@@ -1,19 +1,22 @@
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// PoisonResistanceStatusEffect のテスト。
+    /// </summary>
     public sealed class PoisonResistanceStatusEffectTests
     {
         [Test]
         public void ReducesPoisonDamageByItsValue()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(2));
-            owner.AddStatusEffect(new PoisonStatusEffect(5));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(2));
+            owner.StatusEffects.Add(new PoisonStatusEffect(5));
 
-            owner.EndTurn();
+            owner.ResolveTurnEndEffects();
 
             Assert.AreEqual(27, owner.CurrentHp); // 5 - 2 = 3
         }
@@ -23,10 +26,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void ResistanceAtOrAbovePoison_NegatesTheDamage()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(5));
-            owner.AddStatusEffect(new PoisonStatusEffect(5));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(5));
+            owner.StatusEffects.Add(new PoisonStatusEffect(5));
 
-            owner.EndTurn();
+            owner.ResolveTurnEndEffects();
 
             Assert.AreEqual(30, owner.CurrentHp);
         }
@@ -36,7 +39,7 @@ namespace Live2DCardRogue.Tests.EditMode
         public void DoesNotReduceOrdinaryDamage()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(3));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(3));
 
             owner.ChangeHp(HpChangeType.TakeAttackDamage, -10);
 
@@ -48,10 +51,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void SurvivesTurnCleanup()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(2));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(2));
 
-            owner.StartTurn();
-            owner.EndTurn();
+            owner.ResolveTurnStartEffects();
+            owner.ResolveTurnEndEffects();
 
             Assert.AreEqual(1, owner.StatusEffects.Count);
             Assert.IsFalse(owner.StatusEffects[0].IsExpired);
@@ -62,9 +65,9 @@ namespace Live2DCardRogue.Tests.EditMode
         public void OnDuplicated_KeepsTheLargerValue()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(1));
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(2));
-            owner.AddStatusEffect(new PoisonResistanceStatusEffect(1));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(1));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(2));
+            owner.StatusEffects.Add(new PoisonResistanceStatusEffect(1));
 
             Assert.AreEqual(1, owner.StatusEffects.Count);
             Assert.AreEqual(2, owner.StatusEffects[0].Value);

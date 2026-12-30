@@ -1,72 +1,82 @@
 using System;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.TitleScene.Views;
-using UnityEngine.Events;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.TitleScene.Services;
+using ToriStudio.MemoryRogue.TitleScene.UseCase;
+using ToriStudio.MemoryRogue.TitleScene.Views;
 
-namespace Live2DCardRogue.TitleScene.Presenters
+namespace ToriStudio.MemoryRogue.TitleScene.Presenters
 {
-    // モード選択ボタン一式を受け持つPresenter。
-    // ラベルを流し込み、押されたモードを報告するだけで、モードごとに何が起きるかは知らない
+    /// <summary>
+    /// モード選択ボタン一式を受け持ち、押されたモードで何を開くかを決める。ウインドウそのものは TitleWindowService。
+    /// 中断したデータがあれば再開を尋ね、無いときだけ選択を開く。
+    /// </summary>
     public sealed class TitleModePresenter : PresenterBase
     {
-        private readonly TitleSceneViewContainer _viewContainer;
-        private readonly Action<GameMode> _onModeSelected;
+        private readonly TitleSceneViewHolder _viewHolder;
+        private readonly TitleRunUseCase _runUseCase;
+        private readonly TitleWindowService _windowService;
 
-        // 解除するために、購読時に作ったデリゲートをボタンと同じ並びで覚えておく
-        private readonly UnityAction[] _clickHandlers;
-
-        public TitleModePresenter(TitleSceneViewContainer viewContainer, Action<GameMode> onModeSelected)
+        public TitleModePresenter(
+            TitleSceneViewHolder viewHolder,
+            TitleRunUseCase runUseCase,
+            TitleWindowService windowService)
         {
-            _viewContainer = viewContainer;
-            _onModeSelected = onModeSelected;
-            _clickHandlers = new UnityAction[viewContainer.ModeButtons.Count];
+            _viewHolder = viewHolder;
+            _runUseCase = runUseCase;
+            _windowService = windowService;
         }
 
         protected override void OnInitialize()
         {
-            for (int i = 0; i < _viewContainer.ModeButtons.Count; i++)
+            foreach (var modeButton in _viewHolder.ModeButtons)
             {
-                var modeButton = _viewContainer.ModeButtons[i];
-                _clickHandlers[i] = () => _onModeSelected.Invoke(modeButton.Mode);
-                modeButton.Button.onClick.AddListener(_clickHandlers[i]);
+                modeButton.Button.RegisterClick(() => HandleModeSelected(modeButton.Mode));
             }
 
             ApplyLabels();
         }
 
-        protected override void OnDispose()
-        {
-            for (int i = 0; i < _viewContainer.ModeButtons.Count; i++)
-            {
-                _viewContainer.ModeButtons[i].Button.onClick.RemoveListener(_clickHandlers[i]);
-            }
-        }
-
-        // ラベルはローカライズテーブル由来なので、言語切り替えで引き直す
         protected override void OnLocaleChanged()
         {
             ApplyLabels();
         }
 
-        private void ApplyLabels()
-        {
-            foreach (var modeButton in _viewContainer.ModeButtons)
-            {
-                modeButton.SetLabel(LocalizationHelper.GetUiText(ToUiTextKey(modeButton.Mode)));
-            }
-        }
-
-        // モードを増やしたらここも足す。分岐を1箇所に閉じ込めてあるので、足し忘れれば例外で気付ける
-        private static UiTextKey ToUiTextKey(GameMode mode)
+        private void HandleModeSelected(GameMode mode)
         {
             switch (mode)
             {
-                case GameMode.Campaign: return UiTextKey.Campaign;
-                case GameMode.Challenge: return UiTextKey.Challenge;
-                case GameMode.Collection: return UiTextKey.Collection;
-                case GameMode.Options: return UiTextKey.Options;
-                default: throw new ArgumentOutOfRangeException(nameof(mode), mode, "対応するUIテキストのキーがありません");
+                case GameMode.Campaign:
+                    OpenResumeOrSelect(RunMode.Campaign, _windowService.OpenEpisodeSelect);
+                    return;
+                case GameMode.Challenge:
+                    OpenResumeOrSelect(RunMode.Challenge, _windowService.OpenChallengeSelect);
+                    return;
+                case GameMode.Collection:
+                    _windowService.OpenCollection();
+                    return;
+                case GameMode.Options:
+                    _windowService.OpenOptions();
+                    return;
+            }
+        }
+
+        private void OpenResumeOrSelect(RunMode runMode, Action openSelect)
+        {
+            if (_runUseCase.TryLoadSuspended(runMode, out var run))
+            {
+                _windowService.OpenResume(run);
+                return;
+            }
+            openSelect.Invoke();
+        }
+
+        private void ApplyLabels()
+        {
+            foreach (var modeButton in _viewHolder.ModeButtons)
+            {
+                modeButton.SetLabel(LocalizationHelper.GetUiText(modeButton.Mode.ToUiTextKey()));
             }
         }
     }

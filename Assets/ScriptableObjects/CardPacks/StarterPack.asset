@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a0259275c882b0449f55c66801cb47a, type: 3}
   m_Name: StarterPack
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.CardPackData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Chips.CardPackData
   _id: StarterPack
   _price: 100
   _cardCount: 5
@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3caefff58d9a98d46ac2a083fb1294fb, type: 2}
   - {fileID: 11400000, guid: 25373b9067e2c3e44aca836ce8257db4, type: 2}
   - {fileID: 11400000, guid: ca168b6aef0d621448f4b87d2fe3dbcf, type: 2}
+  - {fileID: 11400000, guid: 856ecf4a5bd0cd54699ffb360922a77f, type: 2}
   _rarityWeights:
   - _rarity: 0
     _weight: 70

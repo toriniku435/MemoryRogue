@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEditor;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // チャレンジの種類と階層数（ChallengeCatalog）
+    /// <summary>
+    /// チャレンジの種類と階層数（ChallengeCatalog）
+    /// </summary>
     public sealed class ChallengeCatalogTests
     {
         private const string CatalogPath = "Assets/ScriptableObjects/ChallengeCatalog.asset";
@@ -24,8 +25,14 @@ namespace Live2DCardRogue.Tests.EditMode
             foreach (var entry in catalog.Challenges)
             {
                 Assert.IsTrue(seen.Add(entry.Type), entry.Type.ToString());
-                if (entry.Type == ChallengeType.Endless) Assert.AreEqual(0, entry.LayerCount);
-                else Assert.Greater(entry.LayerCount, 0, entry.Type.ToString());
+                if (entry.Type == ChallengeType.Endless)
+                {
+                    Assert.AreEqual(0, entry.LayerCount);
+                }
+                else
+                {
+                    Assert.Greater(entry.LayerCount, 0, entry.Type.ToString());
+                }
             }
             foreach (ChallengeType type in Enum.GetValues(typeof(ChallengeType)))
             {
@@ -52,7 +59,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var keys = new HashSet<UiTextKey>();
             foreach (ChallengeType type in Enum.GetValues(typeof(ChallengeType)))
             {
-                Assert.IsTrue(keys.Add(LocalizationHelper.ToUiTextKey(type)), type.ToString());
+                Assert.IsTrue(keys.Add(ChallengeTextHelper.ToUiTextKey(type)), type.ToString());
             }
         }
     }

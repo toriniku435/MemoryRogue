@@ -1,26 +1,21 @@
 using System.Reflection;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Models.Cards;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using R3;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// CardEffect のテスト。
+    /// </summary>
     public sealed class CardEffectTests
     {
-        // _damage / _blockAmount are private [SerializeField]s with no public setter (Inspector-only by design),
-        // so tests set them via reflection rather than adding a test-only constructor to production code.
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
         [Test]
         public void BasicAttackCardEffect_Execute_DealsDamageToTarget()
         {
-            var effect = new BasicAttackCardEffect();
-            SetPrivateField(effect, "_damage", 7);
+            var effect = new BasicAttackCardEffect(damage: 7);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -33,8 +28,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicBlockCardEffect_Execute_AddsBlockStatusEffectToUser_NotTarget()
         {
-            var effect = new BasicBlockCardEffect();
-            SetPrivateField(effect, "_blockAmount", 5);
+            var effect = new BasicBlockCardEffect(blockAmount: 5);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -49,8 +43,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicPoisonCardEffect_Execute_AddsPoisonStatusEffectToTarget_NotUser()
         {
-            var effect = new BasicPoisonCardEffect();
-            SetPrivateField(effect, "_poisonAmount", 4);
+            var effect = new BasicPoisonCardEffect(poisonAmount: 4);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -66,8 +59,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicPoisonCardEffect_ZeroAmount_AddsNothing()
         {
-            var effect = new BasicPoisonCardEffect();
-            SetPrivateField(effect, "_poisonAmount", 0);
+            var effect = new BasicPoisonCardEffect(poisonAmount: 0);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -79,8 +71,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicStrengthCardEffect_Execute_AddsStrengthToUser_NotTarget()
         {
-            var effect = new BasicStrengthCardEffect();
-            SetPrivateField(effect, "_strengthAmount", 3);
+            var effect = new BasicStrengthCardEffect(strengthAmount: 3);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -96,10 +87,8 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicStrengthCardEffect_BoostsLaterAttacks()
         {
-            var strengthEffect = new BasicStrengthCardEffect();
-            SetPrivateField(strengthEffect, "_strengthAmount", 4);
-            var attackEffect = new BasicAttackCardEffect();
-            SetPrivateField(attackEffect, "_damage", 6);
+            var strengthEffect = new BasicStrengthCardEffect(strengthAmount: 4);
+            var attackEffect = new BasicAttackCardEffect(damage: 6);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -113,8 +102,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicStrengthCardEffect_ZeroAmount_AddsNothing()
         {
-            var effect = new BasicStrengthCardEffect();
-            SetPrivateField(effect, "_strengthAmount", 0);
+            var effect = new BasicStrengthCardEffect(strengthAmount: 0);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
@@ -126,12 +114,11 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicAttackCardEffect_ZeroDamage_DoesNotCallTakeDamage()
         {
-            var effect = new BasicAttackCardEffect();
-            SetPrivateField(effect, "_damage", 0);
+            var effect = new BasicAttackCardEffect(damage: 0);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             bool raised = false;
-            target.OnHpChanged += (_, __) => raised = true;
+            target.HpChanged.Subscribe(_ => raised = true);
 
             effect.Execute(user, target);
 
@@ -142,8 +129,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicHealCardEffect_Execute_HealsUser_NotTarget()
         {
-            var effect = new BasicHealCardEffect();
-            SetPrivateField(effect, "_healAmount", 6);
+            var effect = new BasicHealCardEffect(healAmount: 6);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             user.ChangeHp(HpChangeType.TakeAttackDamage, -10);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
@@ -159,8 +145,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicHealCardEffect_DoesNotHealAboveMaxHp()
         {
-            var effect = new BasicHealCardEffect();
-            SetPrivateField(effect, "_healAmount", 20);
+            var effect = new BasicHealCardEffect(healAmount: 20);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             user.ChangeHp(HpChangeType.TakeAttackDamage, -5);
 
@@ -172,12 +157,11 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicHealCardEffect_ZeroAmount_DoesNothing()
         {
-            var effect = new BasicHealCardEffect();
-            SetPrivateField(effect, "_healAmount", 0);
+            var effect = new BasicHealCardEffect(healAmount: 0);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             user.ChangeHp(HpChangeType.TakeAttackDamage, -10);
             bool raised = false;
-            user.OnHpChanged += (_, __) => raised = true;
+            user.HpChanged.Subscribe(_ => raised = true);
 
             effect.Execute(user, user);
 
@@ -189,8 +173,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicRegenerationCardEffect_Execute_AddsRegenerationToUser_NotTarget()
         {
-            var effect = new BasicRegenerationCardEffect();
-            SetPrivateField(effect, "_regenerationAmount", 3);
+            var effect = new BasicRegenerationCardEffect(regenerationAmount: 3);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             user.ChangeHp(HpChangeType.TakeAttackDamage, -10);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
@@ -207,8 +190,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicRegenerationCardEffect_ZeroAmount_AddsNothing()
         {
-            var effect = new BasicRegenerationCardEffect();
-            SetPrivateField(effect, "_regenerationAmount", 0);
+            var effect = new BasicRegenerationCardEffect(regenerationAmount: 0);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
             effect.Execute(user, user);
@@ -220,11 +202,10 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void BasicHealCardEffect_IsNotBoostedByStrength()
         {
-            var effect = new BasicHealCardEffect();
-            SetPrivateField(effect, "_healAmount", 5);
+            var effect = new BasicHealCardEffect(healAmount: 5);
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             user.ChangeHp(HpChangeType.TakeAttackDamage, -20);
-            user.AddStatusEffect(new StrengthStatusEffect(4));
+            user.StatusEffects.Add(new StrengthStatusEffect(4));
 
             effect.Execute(user, user);
 
@@ -236,17 +217,25 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void TargetsOpponent_IsTrue_ForEffectsThatActOnTarget()
         {
-            Assert.IsTrue(new BasicAttackCardEffect().TargetsOpponent);
-            Assert.IsTrue(new BasicPoisonCardEffect().TargetsOpponent);
+            Assert.IsTrue(new BasicAttackCardEffect(damage: 0).TargetsOpponent);
+            Assert.IsTrue(new BasicPoisonCardEffect(poisonAmount: 0).TargetsOpponent);
         }
 
         [Test]
         public void TargetsOpponent_IsFalse_ForEffectsThatActOnUser()
         {
-            Assert.IsFalse(new BasicBlockCardEffect().TargetsOpponent);
-            Assert.IsFalse(new BasicStrengthCardEffect().TargetsOpponent);
-            Assert.IsFalse(new BasicHealCardEffect().TargetsOpponent);
-            Assert.IsFalse(new BasicRegenerationCardEffect().TargetsOpponent);
+            Assert.IsFalse(new BasicBlockCardEffect(blockAmount: 0).TargetsOpponent);
+            Assert.IsFalse(new BasicStrengthCardEffect(strengthAmount: 0).TargetsOpponent);
+            Assert.IsFalse(new BasicHealCardEffect(healAmount: 0).TargetsOpponent);
+            Assert.IsFalse(new BasicRegenerationCardEffect(regenerationAmount: 0).TargetsOpponent);
+        }
+
+        // _damage / _blockAmount are private [SerializeField]s with no public setter (Inspector-only by design),
+        // so tests set them via reflection rather than adding a test-only constructor to production code.
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
         }
     }
 }

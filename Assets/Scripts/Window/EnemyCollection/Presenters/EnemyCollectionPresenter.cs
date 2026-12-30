@@ -1,66 +1,104 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Views;
-using Live2DCardRogue.Common.WindowSystem;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.AssetLoading;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Window.EnemyCollection.Presenters
+namespace ToriStudio.MemoryRogue.Window.EnemyCollection.Presenters
 {
-    // エネミーのコレクションのウインドウを受け持つPresenter。マップの敵詳細と同じウインドウ（EnemyDetailWindowView）で、
-    // 左の列に出会う敵をすべて並べ（多ければスクロールする）、クリックした敵の詳細を右に出す。開いたときは一番上の敵を選ぶ。
-    // 中身は EnemyDetailInfoBuilder が組む（強さの上乗せは無し。敵そのものの値を見せる）。
-    // まだ出会っていない敵は、影と「？？？」で伏せる（選ぶことはできる）。出会ったかは開くたびに聞き直す
-    public sealed class EnemyCollectionPresenter : PresenterBase, IWindowPresenter
+    /// <summary>
+    /// エネミーコレクションを受け持つ Presenter。敵詳細と同じウインドウで、出会う敵をすべて並べ、選んだ敵の詳細（強さの上乗せ無し）を出す。
+    /// まだ出会っていない敵は影と「？？？」で伏せる（出会ったかは開くたびに聞き直す）。影も動く見た目から作るので、読み終えてから開く。
+    /// </summary>
+    public sealed class EnemyCollectionPresenter : PresenterBase, IWindowPresenter<EmptyShowData>
     {
         private readonly EnemyDetailWindowView _view;
-        private readonly EnemyCollectionData _data;
+        private readonly IReadOnlyList<EnemyData> _enemyData;
         private readonly Func<ISet<string>> _getDiscoveredIds;
+        private readonly AssetLoader _assetLoader;
+        private readonly CancellationTokenSource _cancellation = new CancellationTokenSource();
         private ISet<string> _discoveredIds = new HashSet<string>();
 
         private List<EnemyDetailInfo> _enemies = new List<EnemyDetailInfo>();
         private int _selectedIndex;
+        private bool _isLoading;
 
-        /// <param name="getDiscoveredIds">一度でも戦ったことがある敵の ID（開くたびに聞き直す）</param>
-        public EnemyCollectionPresenter(EnemyDetailWindowView view, EnemyCollectionData data, Func<ISet<string>> getDiscoveredIds)
+        public bool IsOpen => _view.IsOpen;
+
+        // 開くたびに聞き直す
+        public EnemyCollectionPresenter(
+            EnemyDetailWindowView view,
+            IReadOnlyList<EnemyData> enemies,
+            Func<ISet<string>> getDiscoveredIds,
+            AssetLoader assetLoader)
         {
             _view = view;
-            _data = data;
+            _enemyData = enemies ?? new EnemyData[0];
             _getDiscoveredIds = getDiscoveredIds;
+            _assetLoader = assetLoader;
         }
 
         protected override void OnInitialize()
         {
-            _view.OnCloseRequested += Close;
-            _view.OnEnemyClicked += HandleEnemyClicked;
+            _view.CloseRequested.Subscribe(_ => Close()).AddTo(Disposables);
+            _view.EnemyClicked.Subscribe(HandleEnemyClicked).AddTo(Disposables);
             ApplyLabels();
         }
 
         protected override void OnDispose()
         {
-            _view.OnCloseRequested -= Close;
-            _view.OnEnemyClicked -= HandleEnemyClicked;
+            _cancellation.Cancel();
+            _cancellation.Dispose();
         }
 
-        // 文字はどれもローカライズテーブル由来なので、開いていれば中身ごと引き直す（選んでいる敵はそのまま）
+        // 選んでいる敵はそのまま引き直す
         protected override void OnLocaleChanged()
         {
             ApplyLabels();
-            if (_view.IsOpen) Rebuild();
+            if (_view.IsOpen)
+            {
+                Rebuild();
+            }
         }
-
-        public bool IsOpen => _view.IsOpen;
 
         public void HideImmediate()
         {
             _view.HideImmediate();
         }
 
-        public void Open()
+        public void Open(EmptyShowData _)
         {
+            if (_isLoading) return;
+            OpenAsync(_cancellation.Token).Forget();
+        }
+
+        public void Close()
+        {
+            _view.Close();
+        }
+
+        private async UniTaskVoid OpenAsync(CancellationToken token)
+        {
+            _isLoading = true;
+            try
+            {
+                await _assetLoader.LoadAsync(_enemyData, token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            finally
+            {
+                _isLoading = false;
+            }
+
             _selectedIndex = 0;
             _discoveredIds = _getDiscoveredIds.Invoke() ?? new HashSet<string>();
             if (!Rebuild()) return;
@@ -71,25 +109,18 @@ namespace Live2DCardRogue.Window.EnemyCollection.Presenters
         {
             _view.SetTexts(
                 LocalizationHelper.GetUiText(UiTextKey.EnemyCollection),
-                LocalizationHelper.GetUiText(UiTextKey.EnemyCommands),
+                LocalizationHelper.GetUiText(UiTextKey.EnemyCards),
                 LocalizationHelper.GetUiText(UiTextKey.Close));
         }
 
-        // 敵を並べ直して、選んでいる敵を出す。並べる敵がいなければ false
         private bool Rebuild()
         {
-            if (_data == null)
-            {
-                Debug.LogError("TitleSceneInitializer に EnemyCollectionData が設定されていません");
-                return false;
-            }
-
             _enemies = new List<EnemyDetailInfo>();
-            foreach (var enemy in _data.Enemies)
+            foreach (var enemy in _enemyData)
             {
                 _enemies.Add(_discoveredIds.Contains(enemy.Id)
-                    ? EnemyDetailInfoBuilder.Create(enemy, 1, EnemyStrength.None)
-                    : EnemyDetailInfoBuilder.CreateUnknown(enemy));
+                    ? EnemyDetailInfoBuilder.Create(enemy, 1, EnemyStrength.None, _assetLoader)
+                    : EnemyDetailInfoBuilder.CreateUnknown(enemy, _assetLoader));
             }
             if (_enemies.Count == 0) return false;
 
@@ -104,11 +135,6 @@ namespace Live2DCardRogue.Window.EnemyCollection.Presenters
             if (index < 0 || index >= _enemies.Count || index == _selectedIndex) return;
             _selectedIndex = index;
             _view.ShowSelected(_selectedIndex, _enemies[_selectedIndex]);
-        }
-
-        public void Close()
-        {
-            _view.Close();
         }
     }
 }

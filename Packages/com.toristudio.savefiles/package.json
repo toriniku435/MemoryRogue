@@ -1,0 +1,9 @@
+{
+  "name": "com.toristudio.savefiles",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Save Files",
+  "description": "Save-file primitives: atomic file writes in one folder, AES-256-CBC + HMAC-SHA256 sealing with a game-supplied key and magic, and the WebGL IndexedDB flush.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {}
+}

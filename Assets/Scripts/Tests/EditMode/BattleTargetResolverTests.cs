@@ -1,22 +1,19 @@
 using System.Collections.Generic;
-using Live2DCardRogue.BattleScene.Models;
-using Live2DCardRogue.BattleScene.UseCase;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Statuses;
+using System.Reflection;
 using NUnit.Framework;
+using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 対象の決め方: クリックだけで使うときの狙い先と、倒れていたときの振り直し。トークンの払い戻しも
+    /// <summary>
+    /// 対象の決め方: 選ばせずに向ける相手、クリックだけで使うときの狙い先と、倒れていたときの振り直し。トークンの払い戻しも
+    /// </summary>
     public sealed class BattleTargetResolverTests
     {
-        private static UnitStatusModel NewUnit() => new UnitStatusModel(maxHp: 30, maxStamina: 0);
-
-        private static void Defeat(UnitStatusModel unit)
-        {
-            unit.ChangeHp(HpChangeType.TakePiercingDamage, -unit.CurrentHp);
-        }
-
         [Test]
         public void FindFrontOpponent_PrefersThePriorityTargetWhileItLives()
         {
@@ -37,6 +34,26 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var resolver = new BattleTargetResolver(NewUnit(), null, () => new List<UnitStatusModel>(), null);
             Assert.IsNull(resolver.FindFrontOpponent());
+        }
+
+        // 選ぶ余地が無ければその相手、あれば優先ターゲットに向けるときだけ優先ターゲット、そうでなければ選ばせる（null）
+        [Test]
+        public void ChooseTarget_UsesThePriorityTargetOnlyWhenAsked()
+        {
+            var player = NewUnit();
+            var front = NewUnit();
+            var back = NewUnit();
+            var living = new List<UnitStatusModel> { front, back };
+            var resolver = new BattleTargetResolver(player, null, () => living, () => back);
+            var attack = NewCard(new BasicAttackCardEffect(damage: 6));
+            var block = NewCard(new BasicBlockCardEffect(blockAmount: 5));
+
+            Assert.AreSame(player, resolver.ChooseTarget(block, usePriority: false));
+            Assert.IsNull(resolver.ChooseTarget(attack, usePriority: false));
+            Assert.AreSame(back, resolver.ChooseTarget(attack, usePriority: true));
+
+            living.Remove(back);
+            Assert.AreSame(front, resolver.ChooseTarget(attack, usePriority: false)); // 1体だけなら選ばせない
         }
 
         [Test]
@@ -94,6 +111,21 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(0, wallet.Spent);
 
             Assert.AreEqual(0, new BattleTokenModel(-5).Tokens);
+        }
+
+        private UnitStatusModel NewUnit() => new UnitStatusModel(maxHp: 30, maxStamina: 0);
+
+        private CardData NewCard(CardEffectBase effect)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            var field = typeof(CardData).GetField("_effects", BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(card, new[] { effect });
+            return card;
+        }
+
+        private void Defeat(UnitStatusModel unit)
+        {
+            unit.ChangeHp(HpChangeType.TakePiercingDamage, -unit.CurrentHp);
         }
     }
 }

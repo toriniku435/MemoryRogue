@@ -1,10 +1,12 @@
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.WindowSystem;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 共通メニューの中身: 項目は渡した順に並び、押せるかは渡した条件に従う（無ければ常に押せる）
+    /// <summary>
+    /// 共通メニューの中身: 項目は渡した順に並び、押せるかは渡した条件に従う（無ければ常に押せる）
+    /// </summary>
     public sealed class MenuWindowDataTests
     {
         [Test]
@@ -44,7 +46,11 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             Assert.IsNull(new MenuItemData(UiTextKey.Options, () => { }).Confirm);
 
-            var confirm = new MenuConfirmData(UiTextKey.SuspendConfirm, UiTextKey.SuspendConfirmDetail, UiTextKey.SuspendOk, UiTextKey.Back);
+            var confirm = new MenuConfirmData(
+                UiTextKey.SuspendConfirm,
+                UiTextKey.SuspendConfirmDetail,
+                UiTextKey.SuspendOk,
+                UiTextKey.Back);
             Assert.AreSame(confirm, new MenuItemData(UiTextKey.Suspend, () => { }, confirm: confirm).Confirm);
         }
     }

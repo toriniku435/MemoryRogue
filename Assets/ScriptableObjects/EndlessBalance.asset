@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93e16aafa67483d478f75200ef5bc76f, type: 3}
   m_Name: EndlessBalance
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.EndlessBalance
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Run.Challenge.EndlessBalance
   _enemies:
   - _enemy: {fileID: 11400000, guid: 7803bac84b381c04488f8b58434fd9b4, type: 2}
     _fromLayer: 1
@@ -32,6 +32,6 @@ MonoBehaviour:
   _attackBonusPerTier: 2
   _victoryTokensBase: 100
   _victoryTokensPerLayer: 10
-  _rewardChipsByTier:
+  _rewardPacksByTier:
   - {fileID: 11400000, guid: a83022fa29f1dc14cb42322d1f8519ac, type: 2}
   - {fileID: 11400000, guid: 809137691ab4fcf43b5ed4509a4ea1d6, type: 2}

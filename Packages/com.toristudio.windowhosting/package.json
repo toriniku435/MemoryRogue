@@ -1,0 +1,9 @@
+{
+  "name": "com.toristudio.windowhosting",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Window Hosting",
+  "description": "Creates windows from init data through an injected prefab loader and returns typed handlers. Requires UniTask (com.cysharp.unitask) in the project manifest.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {}
+}

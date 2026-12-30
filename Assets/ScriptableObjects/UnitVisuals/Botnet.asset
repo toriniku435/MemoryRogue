@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fa4c210a4f65224586f6592e540510f, type: 3}
   m_Name: Botnet
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.SpriteSheetUnitVisualDefinition
-  _icon: {fileID: 21300000, guid: eaab98c32e11df54ea49e61b7a2b5b3a, type: 3}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Units.SpriteSheetUnitVisualDefinition
+  _icon: {fileID: 0}
   _idleFrames:
   - {fileID: 21300000, guid: beaa176d25a7cfb4abf9a493bed6ae07, type: 3}
   - {fileID: 21300000, guid: fc9d32d9f585c7e428c411e33a268c15, type: 3}

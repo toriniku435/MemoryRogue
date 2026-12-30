@@ -1,32 +1,22 @@
 using System.Reflection;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Models.Cards;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// StrengthStatusEffect のテスト。
+    /// </summary>
     public sealed class StrengthStatusEffectTests
     {
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static BasicAttackCardEffect NewAttackEffect(int damage)
-        {
-            var effect = new BasicAttackCardEffect();
-            SetPrivateField(effect, "_damage", damage);
-            return effect;
-        }
-
         [Test]
         public void IncreasesDealtAttackDamage()
         {
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            user.AddStatusEffect(new StrengthStatusEffect(3));
+            user.StatusEffects.Add(new StrengthStatusEffect(3));
 
             NewAttackEffect(6).Execute(user, target);
 
@@ -40,7 +30,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var firstTarget = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var secondTarget = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            user.AddStatusEffect(new StrengthStatusEffect(2));
+            user.StatusEffects.Add(new StrengthStatusEffect(2));
 
             var effect = NewAttackEffect(5);
             effect.Execute(user, firstTarget);
@@ -66,7 +56,7 @@ namespace Live2DCardRogue.Tests.EditMode
         public void DoesNotAffectDamageTaken()
         {
             var owner = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            owner.AddStatusEffect(new StrengthStatusEffect(5));
+            owner.StatusEffects.Add(new StrengthStatusEffect(5));
 
             owner.ChangeHp(HpChangeType.TakeAttackDamage, -10);
 
@@ -79,23 +69,23 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             var target = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            user.AddStatusEffect(new StrengthStatusEffect(5));
+            user.StatusEffects.Add(new StrengthStatusEffect(5));
 
             NewAttackEffect(0).Execute(user, target);
 
             Assert.AreEqual(30, target.CurrentHp);
         }
 
-        // 重ね掛けは大きい方を残して1増え（2026-10-04 のルール）、永続効果なのでターンをまたいでも消えない
+        // 重ね掛けは大きい方を残して1増え、永続効果なのでターンをまたいでも消えない
         [Test]
         public void Duplicated_KeepsTheLargerPlusOne_AndSurvivesTurnCleanup()
         {
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            user.AddStatusEffect(new StrengthStatusEffect(1));
-            user.AddStatusEffect(new StrengthStatusEffect(2));
+            user.StatusEffects.Add(new StrengthStatusEffect(1));
+            user.StatusEffects.Add(new StrengthStatusEffect(2));
 
-            user.StartTurn();
-            user.EndTurn();
+            user.ResolveTurnStartEffects();
+            user.ResolveTurnEndEffects();
 
             Assert.AreEqual(1, user.StatusEffects.Count);
             Assert.AreEqual(3, user.StatusEffects[0].Value);
@@ -106,11 +96,23 @@ namespace Live2DCardRogue.Tests.EditMode
         public void Duplicated_WithSmallerValue_DoesNotWeaken()
         {
             var user = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            user.AddStatusEffect(new StrengthStatusEffect(3));
-            user.AddStatusEffect(new StrengthStatusEffect(1));
+            user.StatusEffects.Add(new StrengthStatusEffect(3));
+            user.StatusEffects.Add(new StrengthStatusEffect(1));
 
             Assert.AreEqual(1, user.StatusEffects.Count);
             Assert.AreEqual(4, user.StatusEffects[0].Value);
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private BasicAttackCardEffect NewAttackEffect(int damage)
+        {
+            var effect = new BasicAttackCardEffect(damage: damage);
+            return effect;
         }
     }
 }

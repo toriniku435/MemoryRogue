@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#ceac8d6946b1125fe782cd171fbcb245b567dbf9",
+    "com.toristudio.framework2d.vcontainer": "file:../../../Packages/com.toristudio.framework2d.vcontainer",
+    "com.toristudio.localdata": "file:../../../Packages/com.toristudio.localdata",
+    "com.toristudio.savefiles": "file:../../../Packages/com.toristudio.savefiles",
+    "com.toristudio.scenetransitions": "file:../../../Packages/com.toristudio.scenetransitions",
+    "com.toristudio.screensheets": "file:../../../Packages/com.toristudio.screensheets",
+    "com.toristudio.soundplayback": "file:../../../Packages/com.toristudio.soundplayback",
+    "com.toristudio.windowhosting": "file:../../../Packages/com.toristudio.windowhosting",
+    "com.unity.ide.rider": "3.0.40",
+    "com.unity.ide.visualstudio": "2.0.28",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.ugui": "2.0.0",
+    "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0"
+  }
+}

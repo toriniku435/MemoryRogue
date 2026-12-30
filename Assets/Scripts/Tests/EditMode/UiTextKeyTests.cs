@@ -1,22 +1,17 @@
 using System;
-using Live2DCardRogue.Common.Localization;
 using NUnit.Framework;
 using UnityEditor.Localization;
+using ToriStudio.MemoryRogue.Common.Localization;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // UiTextKeyはテーブルのキーそのものなので、enumとテーブルが食い違うと
-    // 画面に "No translation found ..." が出るまで誰も気付けない。そこをEditModeで潰しておく。
-    // (テーブルアセットの検査はEditor APIなのでEditMode側。実際の取得はPlayModeテストで見ている)
+    /// <summary>
+    /// UiTextKeyはテーブルのキーそのものなので、enumとテーブルが食い違うと
+    /// 画面に "No translation found ..." が出るまで誰も気付けない。そこをEditModeで潰しておく。
+    /// (テーブルアセットの検査はEditor APIなのでEditMode側。実際の取得はPlayModeテストで見ている)
+    /// </summary>
     public sealed class UiTextKeyTests
     {
-        private static StringTableCollection GetCollection()
-        {
-            var collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationHelper.UiTextTable);
-            Assert.IsNotNull(collection, LocalizationHelper.UiTextTable + " テーブルが見つからない");
-            return collection;
-        }
-
         [Test]
         public void EveryKey_ExistsInSharedTableData()
         {
@@ -44,6 +39,13 @@ namespace Live2DCardRogue.Tests.EditMode
                         table.LocaleIdentifier.Code + " の " + key + " が空");
                 }
             }
+        }
+
+        private StringTableCollection GetCollection()
+        {
+            var collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationHelper.UiTextTable);
+            Assert.IsNotNull(collection, LocalizationHelper.UiTextTable + " テーブルが見つからない");
+            return collection;
         }
     }
 }

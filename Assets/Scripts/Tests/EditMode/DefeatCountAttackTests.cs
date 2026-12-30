@@ -1,35 +1,18 @@
 using System.Reflection;
-using Live2DCardRogue.BattleScene.Data;
-using Live2DCardRogue.BattleScene.Models;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Models.Cards;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // フォレンジック: 倒した敵の数でダメージが増える。数えるのは EnemyPartyModel（生成で戻った敵は倒すたびに数える）
+    /// <summary>
+    /// フォレンジック: 倒した敵の数でダメージが増える。数えるのは EnemyPartyModel（生成で戻った敵は倒すたびに数える）
+    /// </summary>
     public sealed class DefeatCountAttackTests
     {
-        private static DefeatCountAttackCardEffect NewEffect(int damage, int perDefeat)
-        {
-            var effect = new DefeatCountAttackCardEffect();
-            var type = typeof(DefeatCountAttackCardEffect);
-            type.GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, damage);
-            type.GetField("_damagePerDefeat", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, perDefeat);
-            return effect;
-        }
-
-        private static BattleEnemy NewEnemy(int hp)
-        {
-            var data = ScriptableObject.CreateInstance<EnemyData>();
-            return new BattleEnemy(data, new UnitStatusModel(hp, 0));
-        }
-
-        private static void Defeat(UnitStatusModel unit) => unit.ChangeHp(HpChangeType.TakePiercingDamage, -unit.CurrentHp);
-
         [Test]
         public void Damage_AddsThePerDefeatBonusForEachDefeatedEnemy()
         {
@@ -75,5 +58,24 @@ namespace Live2DCardRogue.Tests.EditMode
             front.Status.ChangeHp(HpChangeType.TakePiercingDamage, -5);
             Assert.AreEqual(3, party.DefeatedCount);
         }
+
+        private DefeatCountAttackCardEffect NewEffect(int damage, int perDefeat)
+        {
+            var effect = new DefeatCountAttackCardEffect(damage: 6, damagePerDefeat: 10);
+            var type = typeof(DefeatCountAttackCardEffect);
+            type.GetField("_damage", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, damage);
+            type.GetField(
+                "_damagePerDefeat",
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, perDefeat);
+            return effect;
+        }
+
+        private BattleEnemy NewEnemy(int hp)
+        {
+            var data = ScriptableObject.CreateInstance<EnemyData>();
+            return new BattleEnemy(data, new UnitStatusModel(hp, 0));
+        }
+
+        private void Defeat(UnitStatusModel unit) => unit.ChangeHp(HpChangeType.TakePiercingDamage, -unit.CurrentHp);
     }
 }

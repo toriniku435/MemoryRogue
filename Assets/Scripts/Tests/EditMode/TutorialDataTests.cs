@@ -2,42 +2,40 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Tutorial;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Localization;
+using ToriStudio.Tutorials;
+using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
+using ToriStudio.MemoryRogue.MapScene.Tutorial;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // チュートリアルの手順のアセットと、文言・目印・出来事の突き合わせ。
-    // 手を差し込んだり、UI を作り直したりしたときに、画面で「文言が無い」「強調する場所が無い」「進まない」になる前に気付くためのもの
+    /// <summary>
+    /// チュートリアルの手順のアセットと、文言・目印・出来事の突き合わせ。
+    /// 手を差し込んだり、UI を作り直したりしたときに、画面で「文言が無い」「強調する場所が無い」「進まない」になる前に気付くためのもの
+    /// </summary>
     public sealed class TutorialDataTests
     {
-        // 実行時にシーンが登録する、動的な目印の接頭辞（TutorialAnchorRegistry.RegisterResolver）
+        // 実行時にシーンが登録する、動的な目印の接頭辞（TutorialFacade.RegisterAnchorResolver）
         private static readonly HashSet<string> DynamicPrefixes = new HashSet<string> { "HandCard", "MapRoom" };
-
-        private static IEnumerable<TutorialSequence> AllSequences()
-        {
-            return AssetDatabase.FindAssets("t:TutorialSequence")
-                .Select(guid => AssetDatabase.LoadAssetAtPath<TutorialSequence>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(sequence => sequence != null);
-        }
 
         [Test]
         public void EverySequence_HasSteps()
         {
             var sequences = AllSequences().ToArray();
             Assert.IsNotEmpty(sequences, "チュートリアルの手順のアセットが1つも無い");
-            foreach (var sequence in sequences) Assert.IsNotEmpty(sequence.Steps, sequence.name + " に手が無い");
+            foreach (var sequence in sequences)
+            {
+                Assert.IsNotEmpty(sequence.Steps, sequence.name + " に手が無い");
+            }
         }
 
         [Test]
         public void EveryTextKey_HasTextInEveryLocale()
         {
-            var collection = LocalizationEditorSettings.GetStringTableCollection(LocalizationHelper.TutorialTextTable);
-            Assert.IsNotNull(collection, LocalizationHelper.TutorialTextTable + " テーブルが見つからない");
+            var collection = LocalizationEditorSettings.GetStringTableCollection(GameTutorialTextSource.TextTable);
+            Assert.IsNotNull(collection, GameTutorialTextSource.TextTable + " テーブルが見つからない");
 
             foreach (var sequence in AllSequences())
             {
@@ -47,7 +45,9 @@ namespace Live2DCardRogue.Tests.EditMode
                     {
                         var entry = table.GetEntry(step.TextKey);
                         Assert.IsNotNull(entry, $"{sequence.name}: {table.LocaleIdentifier.Code} に {step.TextKey} が無い");
-                        Assert.IsFalse(string.IsNullOrWhiteSpace(entry.Value), $"{sequence.name}: {table.LocaleIdentifier.Code} の {step.TextKey} が空");
+                        Assert.IsFalse(
+                            string.IsNullOrWhiteSpace(entry.Value),
+                            $"{sequence.name}: {table.LocaleIdentifier.Code} の {step.TextKey} が空");
                     }
                 }
             }
@@ -95,19 +95,24 @@ namespace Live2DCardRogue.Tests.EditMode
 
                 foreach (var step in sequence.Steps.Where(s => s.HasAnchor))
                 {
-                    int separator = step.AnchorId.IndexOf(TutorialAnchorRegistry.PrefixSeparator);
+                    int separator = step.AnchorId.IndexOf(TutorialFacade.AnchorPrefixSeparator);
                     if (separator > 0)
                     {
-                        CollectionAssert.Contains(DynamicPrefixes, step.AnchorId.Substring(0, separator), $"{sequence.name}: 知らない動的な目印 {step.AnchorId}");
+                        CollectionAssert.Contains(
+                            DynamicPrefixes,
+                            step.AnchorId.Substring(0, separator),
+                            $"{sequence.name}: 知らない動的な目印 {step.AnchorId}");
                         continue;
                     }
-                    StringAssert.Contains("_anchorId: " + step.AnchorId + "\n", sceneText.Replace("\r\n", "\n"),
+                    StringAssert.Contains(
+                        "_anchorId: " + step.AnchorId + "\n",
+                        sceneText.Replace("\r\n", "\n"),
                         $"{sequence.name}: {sequence.SceneName} に目印 {step.AnchorId} が無い");
                 }
             }
         }
 
-        // 練習の戦闘で「手札の○○」を指す手は、そのコマンドが固定のデッキに入っている
+        // 練習の戦闘で「手札の○○」を指す手は、そのカードが固定のデッキに入っている
         [Test]
         public void BattleHandCardAnchors_AreInTheTutorialDeck()
         {
@@ -118,9 +123,19 @@ namespace Live2DCardRogue.Tests.EditMode
                 var deckIds = data.Deck.Where(c => c != null).Select(c => c.Id).ToHashSet();
                 foreach (var step in data.BattleSequence.Steps.Where(s => s.HasAnchor && s.AnchorId.StartsWith("HandCard:")))
                 {
-                    CollectionAssert.Contains(deckIds, step.AnchorId.Substring("HandCard:".Length), $"{data.name}: {step.AnchorId} のコマンドがデッキに無い");
+                    CollectionAssert.Contains(
+                        deckIds,
+                        step.AnchorId.Substring("HandCard:".Length),
+                        $"{data.name}: {step.AnchorId} のコマンドがデッキに無い");
                 }
             }
+        }
+
+        private IEnumerable<TutorialSequence> AllSequences()
+        {
+            return AssetDatabase.FindAssets("t:TutorialSequence")
+                .Select(guid => AssetDatabase.LoadAssetAtPath<TutorialSequence>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(sequence => sequence != null);
         }
     }
 }

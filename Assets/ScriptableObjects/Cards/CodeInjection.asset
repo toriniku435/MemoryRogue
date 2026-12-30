@@ -11,20 +11,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca5f699be1726f34db8f7ae849f6afd2, type: 3}
   m_Name: CodeInjection
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.CardData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Cards.CardData
   _id: CodeInjection
   _cost: 2
   _rarity: 1
-  _effects:
-  - rid: 2090394364956639315
+  _effectSpecs:
+  - _id: GlitchInject
+    _values: 0300000032000000
+    _assets:
+    - {fileID: 11400000, guid: 93ea0378187811b4981a2d010e7d641d, type: 2}
   _illustration: {fileID: 21300000, guid: a126b733a850bd44fb055d1a7e6e8c7c, type: 3}
   _purgeOnUse: 0
   _maxCopiesInDeck: 0
-  references:
-    version: 2
-    RefIds:
-    - rid: 2090394364956639315
-      type: {class: GlitchInjectCardEffect, ns: Live2DCardRogue.Common.Models.Cards, asm: Live2DCardRogue.Runtime}
-      data:
-        _turns: 3
-        _percent: 50

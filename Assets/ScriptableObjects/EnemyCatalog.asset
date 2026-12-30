@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b9e753af985d714aa344dc56f2752ae, type: 3}
+  m_Name: EnemyCatalog
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.MasterData.EnemyCatalog
+  _items:
+  - {fileID: 11400000, guid: 73710c40abb3b0a4fb0436fbc5d9a962, type: 2}
+  - {fileID: 11400000, guid: 80fac840886bfb645b8d4e8f6737abcf, type: 2}
+  - {fileID: 11400000, guid: 69475adef9597d74ba3de3fd269d7db1, type: 2}
+  - {fileID: 11400000, guid: 07ace4a04f7d5da4fbd783d3197d3b53, type: 2}
+  - {fileID: 11400000, guid: 7803bac84b381c04488f8b58434fd9b4, type: 2}
+  - {fileID: 11400000, guid: 4b3f99edcb97dc1479fc5582f6a9702b, type: 2}

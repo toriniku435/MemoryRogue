@@ -1,0 +1,9 @@
+{
+  "name": "com.toristudio.soundplayback",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Sound Playback",
+  "description": "Plays sound effects and BGM by id through a swappable backend, with an AudioSource backend and an injectable clip loader. Requires UniTask (com.cysharp.unitask) in the project manifest.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {}
+}

@@ -1,16 +1,22 @@
 using System.Collections.Generic;
 using System.Reflection;
-using Live2DCardRogue.Common.Models.EnemyCardPickers;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// EnemyData のテスト。
+    /// </summary>
     public sealed class EnemyDataTests
     {
-        // Pickerに何が渡されたかを記録するだけのスタブ
+        /// <summary>
+        /// Pickerに何が渡されたかを記録するだけのスタブ
+        /// </summary>
         private sealed class SpyPicker : IEnemyCardPicker
         {
             public IReadOnlyList<CardData> ReceivedCards;
@@ -19,7 +25,11 @@ namespace Live2DCardRogue.Tests.EditMode
             public EnemyPickContext ReceivedContext;
             public IReadOnlyList<CardData> Result = new CardData[0];
 
-            public IReadOnlyList<CardData> Pick(IReadOnlyList<CardData> cards, int minActionCount, int maxActionCount, EnemyPickContext context)
+            public IReadOnlyList<CardData> Pick(
+                IReadOnlyList<CardData> cards,
+                int minActionCount,
+                int maxActionCount,
+                EnemyPickContext context)
             {
                 ReceivedContext = context;
                 ReceivedCards = cards;
@@ -27,44 +37,6 @@ namespace Live2DCardRogue.Tests.EditMode
                 ReceivedMax = maxActionCount;
                 return Result;
             }
-        }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static PoisonResistanceDefinition NewPoisonResistanceDefinition(int value)
-        {
-            var definition = new PoisonResistanceDefinition();
-            SetPrivateField(definition, "_resistanceValue", value);
-            return definition;
-        }
-
-        private static CardData NewCard(string id)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            SetPrivateField(card, "_id", id);
-            return card;
-        }
-
-        private static EnemyData NewEnemy(
-            CardData[] cards,
-            IEnemyCardPicker picker,
-            int min = 1,
-            int max = 2,
-            StatusEffectDefinitionBase[] initialStatusEffectDefinitions = null)
-        {
-            var enemy = ScriptableObject.CreateInstance<EnemyData>();
-            SetPrivateField(enemy, "_id", "Slime");
-            SetPrivateField(enemy, "_maxHp", 30);
-            SetPrivateField(enemy, "_minActionCount", min);
-            SetPrivateField(enemy, "_maxActionCount", max);
-            SetPrivateField(enemy, "_cards", cards);
-            SetPrivateField(enemy, "_cardPicker", picker);
-            SetPrivateField(enemy, "_initialStatusEffectDefinitions", initialStatusEffectDefinitions);
-            return enemy;
         }
 
         [Test]
@@ -88,7 +60,12 @@ namespace Live2DCardRogue.Tests.EditMode
             var picker = new SpyPicker();
             var enemy = NewEnemy(new[] { NewCard("Attack") }, picker);
 
-            enemy.PickCards(new EnemyPickContext(currentHp: 10, maxHp: 40, livingAllyCount: 1, turnNumber: 3, turnsAlone: 2));
+            enemy.PickCards(new EnemyPickContext(
+                currentHp: 10,
+                maxHp: 40,
+                livingAllyCount: 1,
+                turnNumber: 3,
+                turnsAlone: 2));
 
             Assert.AreEqual(25, picker.ReceivedContext.HpPercent);
             Assert.AreEqual(1, picker.ReceivedContext.LivingAllyCount);
@@ -132,7 +109,7 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreSame(expected, enemy.PickCards());
         }
 
-        // Directorがそのままforeachできるよう、これらのケースでもnullを返さない
+        // BattleFlowがそのままforeachできるよう、これらのケースでもnullを返さない
         [Test]
         public void PickCards_WithoutPicker_ReturnsEmptyNotNull()
         {
@@ -156,8 +133,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void CreateInitialStatusEffects_CreatesAFreshInstanceEachCall()
         {
-            var definition = NewPoisonResistanceDefinition(2);
-            var enemy = NewEnemy(new CardData[0], null, initialStatusEffectDefinitions: new[] { definition });
+            var enemy = NewEnemy(new CardData[0], null, initialStatusEffects: new[] { NewPoisonResistanceSpec(2) });
 
             var first = enemy.CreateInitialStatusEffects();
             Assert.AreEqual(1, first.Count);
@@ -169,14 +145,14 @@ namespace Live2DCardRogue.Tests.EditMode
 
             var second = enemy.CreateInitialStatusEffects();
             Assert.AreNotSame(first[0], second[0]);
-            Assert.AreEqual(2, second[0].Value); // 定義側は汚れていない
+            Assert.AreEqual(2, second[0].Value); // アセット側は汚れていない
         }
 
         [Test]
-        public void CreateInitialStatusEffects_DropsNullEntries()
+        public void CreateInitialStatusEffects_DropsEmptyEntries()
         {
             var enemy = NewEnemy(new CardData[0], null,
-                initialStatusEffectDefinitions: new StatusEffectDefinitionBase[] { NewPoisonResistanceDefinition(1), null });
+                initialStatusEffects: new[] { NewPoisonResistanceSpec(1), null, new Spec(string.Empty) });
 
             Assert.AreEqual(1, enemy.CreateInitialStatusEffects().Count);
         }
@@ -200,6 +176,42 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(1, enemy.MinActionCount);
             Assert.AreEqual(2, enemy.MaxActionCount);
             Assert.AreEqual(1, enemy.Cards.Count);
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private Spec NewPoisonResistanceSpec(int value)
+        {
+            return new Spec("PoisonResistance", new[] { value });
+        }
+
+        private CardData NewCard(string id)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            SetPrivateField(card, "_id", id);
+            return card;
+        }
+
+        private EnemyData NewEnemy(
+            CardData[] cards,
+            IEnemyCardPicker picker,
+            int min = 1,
+            int max = 2,
+            Spec[] initialStatusEffects = null)
+        {
+            var enemy = ScriptableObject.CreateInstance<EnemyData>();
+            SetPrivateField(enemy, "_id", "Slime");
+            SetPrivateField(enemy, "_maxHp", 30);
+            SetPrivateField(enemy, "_minActionCount", min);
+            SetPrivateField(enemy, "_maxActionCount", max);
+            SetPrivateField(enemy, "_cards", cards);
+            SetPrivateField(enemy, "_cardPicker", picker);
+            SetPrivateField(enemy, "_initialStatusEffects", initialStatusEffects);
+            return enemy;
         }
     }
 }

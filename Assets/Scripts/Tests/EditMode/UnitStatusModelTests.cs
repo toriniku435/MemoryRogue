@@ -1,18 +1,22 @@
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using R3;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// UnitStatusModel のテスト。
+    /// </summary>
     public sealed class UnitStatusModelTests
     {
         [Test]
-        public void TakeDamage_ReducesCurrentHp_AndRaisesOnHpChanged()
+        public void TakeDamage_ReducesCurrentHp_AndRaisesHpChanged()
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             int? raisedCurrent = null;
             int? raisedMax = null;
-            model.OnHpChanged += (current, max) => { raisedCurrent = current; raisedMax = max; };
+            model.HpChanged.Subscribe(hp => { raisedCurrent = hp.Current; raisedMax = hp.Max; });
 
             model.ChangeHp(HpChangeType.TakeAttackDamage, -10);
 
@@ -49,7 +53,7 @@ namespace Live2DCardRogue.Tests.EditMode
 
             model.ChangeStamina(StaminaChangeType.Consume, -999);
 
-            Assert.AreEqual(0, model.Stamina);
+            Assert.AreEqual(0, model.Stamina.CurrentValue);
         }
 
         [Test]
@@ -59,20 +63,20 @@ namespace Live2DCardRogue.Tests.EditMode
 
             model.ChangeStamina(StaminaChangeType.Gain, 999);
 
-            Assert.AreEqual(3, model.Stamina);
+            Assert.AreEqual(3, model.Stamina.CurrentValue);
         }
 
         [Test]
-        public void RestoreStamina_SetsStaminaToMax_AndRaisesOnStaminaChanged()
+        public void RestoreStamina_SetsStaminaToMax_AndNotifiesStamina()
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             model.ChangeStamina(StaminaChangeType.Consume, -2);
             int? raised = null;
-            model.OnStaminaChanged += s => raised = s;
+            model.Stamina.Skip(1).Subscribe(s => raised = s);
 
             model.RestoreStamina();
 
-            Assert.AreEqual(3, model.Stamina);
+            Assert.AreEqual(3, model.Stamina.CurrentValue);
             Assert.AreEqual(3, raised);
         }
 
@@ -81,8 +85,8 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 3);
 
-            model.AddStatusEffect(new BlockStatusEffect(5));
-            model.AddStatusEffect(new BlockStatusEffect(3));
+            model.StatusEffects.Add(new BlockStatusEffect(5));
+            model.StatusEffects.Add(new BlockStatusEffect(3));
 
             Assert.AreEqual(1, model.StatusEffects.Count);
             Assert.AreEqual(8, model.StatusEffects[0].Value);
@@ -92,7 +96,7 @@ namespace Live2DCardRogue.Tests.EditMode
         public void TakeDamage_IsReducedByBlockStatusEffect()
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            model.AddStatusEffect(new BlockStatusEffect(5));
+            model.StatusEffects.Add(new BlockStatusEffect(5));
 
             model.ChangeHp(HpChangeType.TakeAttackDamage, -8);
 
@@ -103,26 +107,26 @@ namespace Live2DCardRogue.Tests.EditMode
         public void StartTurn_PurgesExpiredStatusEffects()
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            model.AddStatusEffect(new BlockStatusEffect(5));
+            model.StatusEffects.Add(new BlockStatusEffect(5));
             model.ChangeHp(HpChangeType.TakeAttackDamage, -5); // fully consumes the block, marking it expired
 
-            model.StartTurn();
+            model.ResolveTurnStartEffects();
 
             Assert.AreEqual(0, model.StatusEffects.Count);
         }
 
-        // 重ねがけは数が変わらないので OnStatusEffectsChanged は来ない。値が変わったことは別の通知で分かる
+        // 重ねがけは数が変わらないので StatusEffectsChanged は来ない。値が変わったことは別の通知で分かる
         [Test]
         public void AddStatusEffect_Duplicate_RaisesValueChangedOnly()
         {
             var unit = new UnitStatusModel(maxHp: 30, maxStamina: 3);
-            unit.AddStatusEffect(new BlockStatusEffect(5));
+            unit.StatusEffects.Add(new BlockStatusEffect(5));
             int listChanged = 0;
             int valuesChanged = 0;
-            unit.OnStatusEffectsChanged += () => listChanged++;
-            unit.OnStatusEffectValuesChanged += () => valuesChanged++;
+            unit.StatusEffects.Changed.Subscribe(_ => listChanged++);
+            unit.StatusEffects.ValuesChanged.Subscribe(_ => valuesChanged++);
 
-            unit.AddStatusEffect(new BlockStatusEffect(3));
+            unit.StatusEffects.Add(new BlockStatusEffect(3));
 
             Assert.AreEqual(0, listChanged);
             Assert.AreEqual(1, valuesChanged);
@@ -135,10 +139,10 @@ namespace Live2DCardRogue.Tests.EditMode
             var unit = new UnitStatusModel(maxHp: 30, maxStamina: 3);
             int listChanged = 0;
             int valuesChanged = 0;
-            unit.OnStatusEffectsChanged += () => listChanged++;
-            unit.OnStatusEffectValuesChanged += () => valuesChanged++;
+            unit.StatusEffects.Changed.Subscribe(_ => listChanged++);
+            unit.StatusEffects.ValuesChanged.Subscribe(_ => valuesChanged++);
 
-            unit.AddStatusEffect(new BlockStatusEffect(5));
+            unit.StatusEffects.Add(new BlockStatusEffect(5));
 
             Assert.AreEqual(1, listChanged);
             Assert.AreEqual(0, valuesChanged);
@@ -150,9 +154,9 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var model = new UnitStatusModel(maxHp: 30, maxStamina: 0);
             var poison = new PoisonStatusEffect(3);
-            model.AddStatusEffect(poison);
+            model.StatusEffects.Add(poison);
 
-            model.EndTurn();
+            model.ResolveTurnEndEffects();
             Assert.AreEqual(HpChangeType.TakePoisonDamage, model.LastHpChangeType);
             Assert.AreSame(poison, model.LastHpChangeSource);
 

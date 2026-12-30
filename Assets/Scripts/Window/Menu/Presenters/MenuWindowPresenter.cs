@@ -1,21 +1,23 @@
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.Views;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.Menu.Views;
+using R3;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.Menu.Views;
 
-namespace Live2DCardRogue.Window.Menu.Presenters
+namespace ToriStudio.MemoryRogue.Window.Menu.Presenters
 {
-    // ボタンを縦に並べるウインドウ（MenuWindowView）を、渡された MenuWindowInitData のとおりに動かす。
-    //   開く   : 呼ぶ側が Handler の Show で（シーンの開くボタンは WindowOpenButtonPresenter）
-    //   項目   : 押せなければ何もしない。確認があれば共用の確認ウインドウで尋ね、OK ならメニューを閉じてから実行。
-    //            確認が無ければ、メニューを開いたまま実行する（上にウインドウを重ねるもの向け）
-    //   閉じる : 閉じるボタンか背面のクリック
-    public sealed class MenuWindowPresenter : PresenterBase, IWindowPresenter
+    /// <summary>
+    /// ボタンを縦に並べるウインドウを、渡された MenuWindowInitData のとおりに動かす。確認のある項目は共用の確認ウインドウで
+    /// 尋ね、OK ならメニューを閉じてから実行する。確認の無い項目は、上にウインドウを重ねられるよう開いたまま実行する。
+    /// </summary>
+    public sealed class MenuWindowPresenter : PresenterBase, IWindowPresenter<EmptyShowData>
     {
         private readonly MenuWindowView _window;
         private readonly MenuWindowInitData _data;
         private readonly WindowHandler<ConfirmShowData> _confirm;
+
+        public bool IsOpen => _window.IsOpen;
 
         public MenuWindowPresenter(MenuWindowView window, MenuWindowInitData data)
         {
@@ -31,15 +33,9 @@ namespace Live2DCardRogue.Window.Menu.Presenters
             {
                 _window.GetItem(i).SetDanger(_data.Items[i].Style == MenuItemStyle.Danger);
             }
-            _window.OnItemClicked += HandleItemClicked;
-            _window.OnCloseRequested += Close;
+            _window.ItemClicked.Subscribe(HandleItemClicked).AddTo(Disposables);
+            _window.CloseRequested.Subscribe(_ => Close()).AddTo(Disposables);
             ApplyTexts();
-        }
-
-        protected override void OnDispose()
-        {
-            _window.OnItemClicked -= HandleItemClicked;
-            _window.OnCloseRequested -= Close;
         }
 
         protected override void OnLocaleChanged()
@@ -47,14 +43,12 @@ namespace Live2DCardRogue.Window.Menu.Presenters
             ApplyTexts();
         }
 
-        public bool IsOpen => _window.IsOpen;
-
         public void HideImmediate()
         {
             _window.HideImmediate();
         }
 
-        public void Open()
+        public void Open(EmptyShowData _)
         {
             if (_window.IsOpen) return;
             RefreshInteractable();
@@ -110,7 +104,10 @@ namespace Live2DCardRogue.Window.Menu.Presenters
                 {
                     Close();
                     // 確かめている間に押せなくなっていたら、何もしない（勝っていたのに負けにはしない）
-                    if (item.CanPress()) item.OnClicked.Invoke();
+                    if (item.CanPress())
+                    {
+                        item.OnClicked.Invoke();
+                    }
                 }));
         }
     }

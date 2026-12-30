@@ -1,26 +1,16 @@
 using System.Reflection;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Run;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// StageReward のテスト。
+    /// </summary>
     public sealed class StageRewardTests
     {
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
-        }
-
-        private static StageData NewStage(int victoryTokens, CardData victoryCard, int defeatTokens)
-        {
-            var stage = ScriptableObject.CreateInstance<StageData>();
-            SetPrivateField(stage, "_victoryTokens", victoryTokens);
-            SetPrivateField(stage, "_victoryCard", victoryCard);
-            SetPrivateField(stage, "_defeatTokens", defeatTokens);
-            return stage;
-        }
-
         [Test]
         public void CreateReward_Victory_GivesTokensAndTheCard()
         {
@@ -59,6 +49,22 @@ namespace Live2DCardRogue.Tests.EditMode
         public void StageReward_NegativeTokensBecomeZero()
         {
             Assert.AreEqual(0, new StageReward(true, -5, null).Tokens);
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
+        }
+
+        private StageData NewStage(int victoryTokens, CardData victoryCard, int defeatTokens)
+        {
+            var stage = ScriptableObject.CreateInstance<StageData>();
+            SetPrivateField(stage, "_victoryTokens", victoryTokens);
+            SetPrivateField(stage, "_victoryCard", victoryCard);
+            SetPrivateField(stage, "_defeatTokens", defeatTokens);
+            return stage;
         }
     }
 }

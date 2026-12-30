@@ -1,11 +1,14 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.Reward.Presenters;
-using Live2DCardRogue.Window.Reward.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.Reward.Presenters;
+using ToriStudio.MemoryRogue.Window.Reward.Views;
 
-namespace Live2DCardRogue.Window.Reward.Initializer
+namespace ToriStudio.MemoryRogue.Window.Reward.Initializer
 {
-    // ステージの報酬（StageRewardWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// ステージの報酬（StageRewardWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class StageRewardWindowInitializer : WindowInitializerBase<StageRewardInitData, StageRewardPresenter>
     {
         [SerializeField] private StageRewardView _view;

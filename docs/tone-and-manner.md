@@ -7,7 +7,7 @@ The look, feel and wording of the game, imported from the root `CLAUDE.md`. **Ev
 - Add or adjust the rule.
 - If the feedback overturns an earlier choice, move the old choice to "Tried and dropped" with the reason and the date.
 
-Date format: `YYYY-MM-DD`. Last updated 2026-11-07.
+Date format: `YYYY-MM-DD`. Last updated 2026-12-06.
 
 ## Concept
 
@@ -26,7 +26,7 @@ Date format: `YYYY-MM-DD`. Last updated 2026-11-07.
 
 ## Colour
 
-Dark base, flat neon accents. All values live in `ArtSource/palette.py`.
+Dark base, flat neon accents. All values live in `ArtSource/palette.py` (not in git, see @docs/art.md). The colours that mean the same on every screen in the game (one per rarity and per result rank, the magenta of an unmet condition such as a price that cannot be paid, the yellow and grey of tabs) are one asset, `Assets/ScriptableObjects/Visuals/GamePalette.asset` (edited in the Game Data window).
 
 | Token | Use |
 | --- | --- |
@@ -88,10 +88,10 @@ Motion is **digital and snappy**, and never gets in the way of play.
 - **Long reveals can always be skipped** with a click anywhere.
 - **A verdict is decoded, not dropped.** The result rank appears the digital way: it opens from a line, scrambles and locks left to right, with cyan/magenta ghosts and a scan bar. No screen shake, only a subtle flash. The better the rank, the longer the pause and decode and the more on lock-in (rings, rotating rays, rainbow for SS+); the worst ranks just settle quietly. The score counts up first, and skipping never skips the reveal itself.
 - **Rewards feel like rewards; a loss feels like help.** The reward window opens the card from a line with a white flash, its rarity glow and slowly rotating rays behind it, then counts the tokens up with ticks and a pulse of the token icon, over a short fanfare. A loss never scolds: cyan title, green rays, a rising "power back on" sound, and wording that points to the shop and a retry. The button (Claim / Reboot) appears only once the count-up is done; the count continues on the map's token display after closing.
-- **Every window opens and closes the same way** — use `Common/Views/UI/WindowTransition`, never a window-specific animation:
-  - **open:** the frame opens from a horizontal line with a little flicker, while the blur and dim behind it fade in;
-  - **close:** immediately, with no lead-in — the frame collapses into a glowing cyan line, the line bursts into electrons and shrinks away, while the blur and dim fade out (about a quarter of a second). Nothing just blinks off.
-  - **Only the front window is sharp.** A window opened over another sends the one behind under the blur with the screen; the one behind blurs in over the open motion, and blurs back out over the close motion, so nothing jumps. The blur on the screen itself does not change when windows stack.
+- **Every window opens and closes the same way** — use `Common/Foundation/Mvp/Views/UI/WindowTransition`, never a window-specific animation:
+  - **open:** the frame opens from a horizontal line with a little flicker; the screen behind blurs at once and its dim fades in;
+  - **close:** immediately, with no lead-in — the frame collapses into a glowing cyan line, the line bursts into electrons and shrinks away, while the dim fades out (about a quarter of a second); the blur goes when the window is gone. Nothing just blinks off.
+  - **Only the front window is sharp.** A window opened over another sends the one behind under the blur with the screen at once, as it starts to open; closing it brings the one behind back sharp at once. The blur on the screen itself does not change when windows stack.
   - What is *inside* a window may add its own motion on top (the result cards arrive one by one and collapse in reverse), but the frame, blur and timing are always the shared ones.
 - **Scene changes never show a freeze.** Glitch slices cover the screen, the next scene loads and initialises underneath, then the slices glitch away. If the wait gets long, show `// LOADING` with progress rather than a frozen frame. Input is blocked during the switch. Anything that animates in on a new screen starts only after the cover has lifted.
 - **The route turns the page.** On the map, ten rooms are one page. Crossing into the next ten (in a challenge), the whole route slides one page to the left, grid-stepped, while the player flies as a packet, so the current page is always centred and the next page peeks in at the edge.
@@ -182,7 +182,7 @@ Names follow the computer metaphor. UI labels go through the localization tables
 | battle log | ログ / Log; `// EXECUTION LOG` (live), `// BATTLE LOG` (window); あなた / You; an enemy on screen twice gets A / B |
 | archive / purge list | `// ARCHIVE` アーカイブ / `// PURGED` パージ; コマンド, 「5個」 |
 | campaign start | **ファーストビルド / First Build** (`ファーストビルド  チップ10個`); button デッキにセット / Set to Deck |
-| battle menu | メニュー / Menu (`// MENU`); あきらめる / Give Up; defeat toast 敗北... 接続を切断した |
+| battle menu | メニュー / Menu (`// MENU`); あきらめる / Give Up; defeat toast 敗北... 接続を切断した / Defeat... Connection cut |
 | map menu | メニュー / Menu (`// MENU`, top-right); 中断 / Suspend, オプション / Options; confirm 中断してタイトルに戻りますか？ (中断する / 戻る) |
 | collection | コレクション / Collection (`// DATABASE`); コマンド / Commands, エネミー / Enemies; コマンドコレクション / Command Collection (`// COMMAND DATABASE`, `// COMMAND INDEX`), tabs すべて / All and each chip, 獲得 26 / 32 / Found 26 / 32, an unowned command is a face-down ? card; エネミーコレクション / Enemy Collection (`// ENEMY DATABASE`), an enemy never fought is a black silhouette with ? and the name ？？？ |
 | options (title and battle) | オプション / Options; `// SYSTEM CONFIG`; BGM, 効果音 / Sound Effects, 戦闘スピード, 言語 / Language (each language by its own name: 日本語, English), 画面モード / Display: フルスクリーン / ウインドウ; ユーザーデータ / User Data: 削除する / Delete, confirm ユーザーデータを削除しますか？ (title only); buttons デフォルトに戻す / Reset to Default, キャンセル, 反映 / Apply |
@@ -220,7 +220,7 @@ Two different things are both called "memory": the stamina gauge and the instruc
 | 2026-09-26 | Silently ignoring unplayable cards on hover | Grey them out instead, so the reason is visible |
 | 2026-09-26 | Reopening the details panel on every switch | Looked jittery; the frame now stays put |
 | 2026-09-26 | "Screen refresh" scan-line wipe when the details switch (also tried on same-card switches) | Not wanted; content swaps instantly |
-| 2026-09-26 | A glitch (jitter, noise bars) before a window collapses | Made closing feel slow; the window now collapses at once. `WindowTransition._glitchDuration` can bring it back |
+| 2026-09-26 | A glitch (jitter, noise bars) before a window collapses | Made closing feel slow; the window now collapses at once. `WindowFrameMotion._glitchDuration` can bring it back |
 | 2026-09-26 | Closing a window instantly, with the blur switching off at once | Looked like a glitch in the bad sense; windows now glitch out into electrons and the blur fades |
 | 2026-09-26 | Purchase result as a toast ("n枚手に入れました") | The player wants to see which cards came out; a result window with the cards replaced it |
 | 2026-09-26 | Describing the command card's text at 0.6× | Unreadable at that size in any font; hidden |
@@ -246,3 +246,5 @@ Two different things are both called "memory": the stamina gauge and the instruc
 | 2026-10-04 | A clicked command always aiming at the front-most enemy | The player picks a priority target by clicking an enemy; it is marked above its head |
 | 2026-10-06 | The battle's Menu as a small panel opening above its button, without blur | Every column-of-buttons window (the map's and the battle's Menu, the title's Collection) is now the same menu window; the battle keeps running behind it |
 | 2026-09-27 | Calling them cards, card packs, a card shop and the PROGRAM DECK | Now commands, chips, the chip shop and the COMMAND DECK (the `// INSTRUCTION ...` headers became `// COMMAND ...`); pack art redrawn as chips |
+| 2026-11-28 | The window behind blurring in / out with the open / close motion over it (a blur strength for its rectangle only) | It is blurred at once when a window opens over it, sharp at once when that window closes; the fade was dropped at the user's request when the draw order was rebuilt (`docs/screen-sheet.md`) |
+| 2026-12-06 | The blur fading in with the first window to open and out with the last to close | Not needed for now; the blur is on while a window is open, and only the dim fades (`docs/screen-sheet.md`) |

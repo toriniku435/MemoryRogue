@@ -1,0 +1,226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17f3563142dfba54fab830343a470326, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Audio.SoundLibrary
+  _seVolume: 1
+  _bgmVolume: 0.32
+  _se:
+  - Id: Hover
+    Clip: {fileID: 8300000, guid: 2b6970975331d3d40b46162abb12755b, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Click
+    Clip: {fileID: 8300000, guid: 34e5ad900301bdc41a15161aa6c7d1fb, type: 3}
+    Volume: 0.5
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Confirm
+    Clip: {fileID: 8300000, guid: 053adaa6bf0e58144828065fe156012b, type: 3}
+    Volume: 0.9
+    PitchJitter: 0
+    Clip2: {fileID: 8300000, guid: d5af4369438184c43ab580fd3bc0cde0, type: 3}
+    Volume2: 1
+    Delay2: 0
+  - Id: Cancel
+    Clip: {fileID: 8300000, guid: 97f6e7ede6fd70544bd575fcf03c63bc, type: 3}
+    Volume: 0.37
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Error
+    Clip: {fileID: 8300000, guid: f2b061383b48e324a98e5af17ad4e2f4, type: 3}
+    Volume: 0.68
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: CardSelect
+    Clip: {fileID: 8300000, guid: a5783bb260a22f046b4360a7a0bc8ae0, type: 3}
+    Volume: 0.7
+    PitchJitter: 0.05
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: MemoryWrite
+    Clip: {fileID: 8300000, guid: acf4ab2877a73e54ca61853b93ee82d3, type: 3}
+    Volume: 0.619
+    PitchJitter: 0.03
+    Clip2: {fileID: 8300000, guid: 4bc42fad2c85698418a69190980acd58, type: 3}
+    Volume2: 0.536
+    Delay2: 0
+  - Id: CardReturn
+    Clip: {fileID: 8300000, guid: 2d80d12ba4e2beb45a4a9e1a0348ae29, type: 3}
+    Volume: 0.66
+    PitchJitter: 0.03
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: CardExecute
+    Clip: {fileID: 8300000, guid: b5601f962b3dc2444b7aba3f91d259c4, type: 3}
+    Volume: 0.589
+    PitchJitter: 0.04
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: WindowOpen
+    Clip: {fileID: 8300000, guid: d3a7c73ac1e80ea43be4d084962ad1f8, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: WindowClose
+    Clip: {fileID: 8300000, guid: f2b7317be9fa39a4f8679f689dd32c6c, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Transition
+    Clip: {fileID: 8300000, guid: fd1780442d8ccda4eac196f73e026950, type: 3}
+    Volume: 0.45
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Reward
+    Clip: {fileID: 8300000, guid: e92975bb7849ec749bfa5eac6d8caef5, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: BackupBoost
+    Clip: {fileID: 8300000, guid: ce5251a512ba9e8459d7f0732dfe6931, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: TokenTick
+    Clip: {fileID: 8300000, guid: fb5e9163084278b4499c937567b114d6, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: RankReveal
+    Clip: {fileID: 8300000, guid: 6d16b7a5a19d28147a32950cc077d84f, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: PackOpenCharge
+    Clip: {fileID: 8300000, guid: 8ab77e809b8dfc745ab8f9d4238bb3ff, type: 3}
+    Volume: 0.97
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: PackOpenPromote
+    Clip: {fileID: 8300000, guid: 695339a85215e6c4e86438912deb2fad, type: 3}
+    Volume: 0.52
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: PackOpenPromoteEpic
+    Clip: {fileID: 8300000, guid: 97cb7458d934a7540bdec52b5a0d6046, type: 3}
+    Volume: 0.63
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: CardFlip
+    Clip: {fileID: 8300000, guid: 5339c2df093fdb64b97e617409cf1c9d, type: 3}
+    Volume: 0.51
+    PitchJitter: 0.06
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: EnemyAction
+    Clip: {fileID: 8300000, guid: b566308adc8ff3849bab360eb54bc2b6, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.04
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Hit
+    Clip: {fileID: 8300000, guid: b566308adc8ff3849bab360eb54bc2b6, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.08
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: Heal
+    Clip: {fileID: 8300000, guid: 43b02e0854f3ccc4fb4f0ed3343b62a1, type: 3}
+    Volume: 0.63
+    PitchJitter: 0.03
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: VirusTick
+    Clip: {fileID: 8300000, guid: d060d253d0e4e0b40817f48cf4e573a7, type: 3}
+    Volume: 0.64
+    PitchJitter: 0.06
+    Clip2: {fileID: 8300000, guid: a0f2a1e95e256404ebfc1645256f59d4, type: 3}
+    Volume2: 0.45
+    Delay2: 0
+  - Id: StatusApply
+    Clip: {fileID: 8300000, guid: 8a61f7286f4411b49afdfb21729b5a3c, type: 3}
+    Volume: 0.43
+    PitchJitter: 0.03
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: BlockGain
+    Clip: {fileID: 8300000, guid: 51c5c48940f2c91478e6052c5a595761, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  - Id: BlockAbsorb
+    Clip: {fileID: 8300000, guid: 3b09c37b8fa946949bbf1cd8dfa3b904, type: 3}
+    Volume: 0.464
+    PitchJitter: 0.021
+    Clip2: {fileID: 8300000, guid: 58da46adab0c1d94e9350adf5cbb739c, type: 3}
+    Volume2: 1
+    Delay2: 0
+  - Id: BlockBreak
+    Clip: {fileID: 8300000, guid: 4577c6a1f2bca9c489d361a0073fb260, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 8300000, guid: 4f7683e68ec25164abd4a21118a805ab, type: 3}
+    Volume2: 1
+    Delay2: 0
+  _bgm:
+  - Id: Title
+    Clip: {fileID: 8300000, guid: e52d413399fb749ca8ce9b213790aef7, type: 3}
+    Volume: 1
+  - Id: Map
+    Clip: {fileID: 8300000, guid: 3641012b0abb54e318dbbdf019f8c6fe, type: 3}
+    Volume: 1
+  - Id: Battle
+    Clip: {fileID: 8300000, guid: d1c64e2d2b8e74c2e9f6e5d68640f2a0, type: 3}
+    Volume: 1
+  - Id: BossBattle
+    Clip: {fileID: 8300000, guid: d1c64e2d2b8e74c2e9f6e5d68640f2a0, type: 3}
+    Volume: 1

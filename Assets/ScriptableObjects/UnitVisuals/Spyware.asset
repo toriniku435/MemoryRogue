@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fa4c210a4f65224586f6592e540510f, type: 3}
   m_Name: Spyware
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.SpriteSheetUnitVisualDefinition
-  _icon: {fileID: 21300000, guid: 63ab360df7e58804fa545c8ab717ecda, type: 3}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Units.SpriteSheetUnitVisualDefinition
+  _icon: {fileID: 0}
   _idleFrames:
   - {fileID: 21300000, guid: ae57687178268064ba3755e276d41e4a, type: 3}
   - {fileID: 21300000, guid: e4985a9e30cb26249b26a047ff47815f, type: 3}

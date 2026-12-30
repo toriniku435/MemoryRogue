@@ -1,26 +1,34 @@
 using System;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.Save;
-using Live2DCardRogue.Common.Views;
-using Live2DCardRogue.Window.CampaignResume.Views;
-using Live2DCardRogue.Common.WindowSystem;
+using R3;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Window.CampaignResume.Views;
 
-namespace Live2DCardRogue.Window.CampaignResume.Presenters
+namespace ToriStudio.MemoryRogue.Window.CampaignResume.Presenters
 {
-    // 中断したキャンペーン（ストーリー・チャレンジ）の「再開 / 破棄 / キャンセル」ウインドウを受け持つPresenter。
-    // 中断したところを見せ、選ばれたものを報告する。キャンセルなら閉じるだけ。
-    // 破棄は取り消せないので、共通の確認ウインドウで「本当に破棄しますか？」と一度確かめる。
-    // そこでキャンセルしたら、3択のウインドウに戻る
+    /// <summary>
+    /// 中断したラン（ストーリー・チャレンジ）の「再開 / 破棄 / キャンセル」を受け持つ Presenter。中断したところを見せ、選ばれたものを報告する。
+    /// 破棄は取り消せないので、共通の確認ウインドウで一度確かめ、そこでやめたら3択に戻る。
+    /// </summary>
     public sealed class CampaignResumePresenter : PresenterBase, IWindowPresenter<CampaignResumeShowData>
     {
         private readonly CampaignResumeDialogView _view;
         private readonly WindowHandler<ConfirmShowData> _confirm;
-        private readonly Action<CampaignSaveData> _onResume;
-        private readonly Action<CampaignSaveData> _onDiscard;
-        private CampaignSaveData _data;
+        private readonly Action<RunState> _onResume;
+        private readonly Action<RunState> _onDiscard;
+        private RunState _data;
 
-        public CampaignResumePresenter(CampaignResumeDialogView view, WindowHandler<ConfirmShowData> confirm, Action<CampaignSaveData> onResume, Action<CampaignSaveData> onDiscard)
+        public bool IsOpen => _view.IsOpen;
+
+        public CampaignResumePresenter(
+            CampaignResumeDialogView view,
+            WindowHandler<ConfirmShowData> confirm,
+            Action<RunState> onResume,
+            Action<RunState> onDiscard)
         {
             _view = view;
             _confirm = confirm;
@@ -30,25 +38,16 @@ namespace Live2DCardRogue.Window.CampaignResume.Presenters
 
         protected override void OnInitialize()
         {
-            _view.OnResumeClicked += HandleResume;
-            _view.OnDiscardClicked += HandleDiscard;
-            _view.OnCancelRequested += Close;
+            _view.ResumeClicked.Subscribe(_ => HandleResume()).AddTo(Disposables);
+            _view.DiscardClicked.Subscribe(_ => HandleDiscard()).AddTo(Disposables);
+            _view.CancelRequested.Subscribe(_ => Close()).AddTo(Disposables);
             ApplyLabels();
-        }
-
-        protected override void OnDispose()
-        {
-            _view.OnResumeClicked -= HandleResume;
-            _view.OnDiscardClicked -= HandleDiscard;
-            _view.OnCancelRequested -= Close;
         }
 
         protected override void OnLocaleChanged()
         {
             ApplyLabels();
         }
-
-        public bool IsOpen => _view.IsOpen;
 
         public void HideImmediate()
         {
@@ -63,21 +62,26 @@ namespace Live2DCardRogue.Window.CampaignResume.Presenters
             _view.Open(Summary(data));
         }
 
-        // 中断したところを1行で見せる。チャレンジは名前を添え、終わりの無いもの（エンドレス）は今の階層だけ
-        private static string Summary(CampaignSaveData data)
+        public void Close()
         {
-            // 1始まりにする +1 は long で（セーブの値が int の上限でもあふれないように）
-            long next = (long)data.stageIndex + 1;
-            string layer = !data.isEndless || data.stageCount > 0
-                ? $"LAYER {next:00} / {data.stageCount:00}"
+            _view.Close();
+        }
+
+        private string Summary(RunState data)
+        {
+            // セーブの値が int の上限でもあふれないよう、+1 は long で
+            long next = (long)data.Progress.CurrentStageIndex + 1;
+            bool isChallenge = data.RunMode.IsChallenge;
+            string layer = !isChallenge || data.StageCount > 0
+                ? $"LAYER {next:00} / {data.StageCount:00}"
                 : $"LAYER {next:00}";
-            string challenge = data.isEndless ? LocalizationHelper.GetChallengeName(CampaignSaveSnapshot.ChallengeTypeOf(data)) + "   " : "";
-            return $"{challenge}{layer}   TKN {data.tokens}   HP {data.maxHp}   MEM {data.maxMemory}";
+            string challenge = isChallenge ? ChallengeTextHelper.GetName(data.RunMode.Challenge) + "   " : "";
+            return $"{challenge}{layer}   TKN {data.Token.Tokens}   HP {data.Unit.MaxHp}   MEM {data.Unit.MaxMemory}";
         }
 
         private void ApplyLabels()
         {
-            bool endless = _data != null && _data.isEndless;
+            bool endless = _data != null && _data.RunMode.IsChallenge;
             _view.SetTexts(
                 LocalizationHelper.GetUiText(endless ? UiTextKey.ChallengeResumeMessage : UiTextKey.CampaignResumeMessage),
                 LocalizationHelper.GetUiText(UiTextKey.Resume),
@@ -91,23 +95,16 @@ namespace Live2DCardRogue.Window.CampaignResume.Presenters
             _onResume.Invoke(_data);
         }
 
-        // すぐには破棄せず、確かめる
         private void HandleDiscard()
         {
             _view.Close();
-            // 破棄をやめたら、3択に戻る
             _confirm.Show(new ConfirmShowData(
-                LocalizationHelper.GetUiText(_data.isEndless ? UiTextKey.ChallengeDiscardConfirmMessage : UiTextKey.DiscardConfirmMessage),
-                LocalizationHelper.GetUiText(_data.isEndless ? UiTextKey.ChallengeDiscardConfirmDetail : UiTextKey.DiscardConfirmDetail),
+                LocalizationHelper.GetUiText(_data.RunMode.IsChallenge ? UiTextKey.ChallengeDiscardConfirmMessage : UiTextKey.DiscardConfirmMessage),
+                LocalizationHelper.GetUiText(_data.RunMode.IsChallenge ? UiTextKey.ChallengeDiscardConfirmDetail : UiTextKey.DiscardConfirmDetail),
                 LocalizationHelper.GetUiText(UiTextKey.DiscardConfirmOk),
                 LocalizationHelper.GetUiText(UiTextKey.Cancel),
                 () => _onDiscard.Invoke(_data),
                 () => _view.Open(Summary(_data))));
-        }
-
-        public void Close()
-        {
-            _view.Close();
         }
     }
 }

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Packages/com.toristudio.framework2d.vcontainer/Runtime/Assets/Scenes/BootScene.unity
+    guid: 35869ba56f82cd34fb35b9d90d98b374
+  - enabled: 1
     path: Assets/Scenes/TitleScene.unity
     guid: e6b1db5f0fb23ef4296f6f5709f9f769
   - enabled: 1
@@ -15,16 +18,14 @@ EditorBuildSettings:
     path: Assets/Scenes/BattleScene.unity
     guid: 346cd02ff7672844c81b079dd438b5bf
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
     path: Assets/Scenes/EndingScene.unity
     guid: 4b2827dc8f9b5384cb8030393ebb77e7
   - enabled: 1
     path: Assets/Scenes/ResultScene.unity
     guid: 1ca655510f46753469624659bc75b560
   m_configObjects:
+    ToriStudio.Framework2D.VContainer.BootSettings: {fileID: 11400000, guid: 51b87dfc1ead0e14989dd8104a56f1fd, type: 2}
+    ToriStudio.ScreenSheets.Settings: {fileID: 11400000, guid: e463d967004a3fe46bde9b21e0c04ba1, type: 2}
     com.unity.addressableassets: {fileID: 11400000, guid: 6e7ae38390519084cb291cf6c043df8e, type: 2}
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     com.unity.localization.settings: {fileID: 11400000, guid: c33f54423e9413c4eb1b66446fc75df4, type: 2}
   m_UseUCBPForAssetBundles: 0

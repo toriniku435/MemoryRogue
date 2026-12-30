@@ -1,13 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEditor;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.TitleScene.ScriptableObjects;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // コレクション（エネミー）に並べる敵: 遊ぶ中で出会う敵（ストーリーのステージ・エンドレスの候補）がすべて並ぶ
+    /// <summary>
+    /// コレクション（エネミー）に並べる敵: 遊ぶ中で出会う敵（ストーリーのステージ・エンドレスの候補）がすべて並ぶ
+    /// </summary>
     public sealed class EnemyCollectionTests
     {
         private const string DataPath = "Assets/ScriptableObjects/EnemyCollection.asset";
@@ -22,14 +26,20 @@ namespace Live2DCardRogue.Tests.EditMode
             var met = new HashSet<EnemyData>();
             foreach (var guid in AssetDatabase.FindAssets("t:StageData"))
             {
-                foreach (var enemy in AssetDatabase.LoadAssetAtPath<StageData>(AssetDatabase.GUIDToAssetPath(guid)).CreateEnemyLineup()) met.Add(enemy);
+                foreach (var enemy in AssetDatabase.LoadAssetAtPath<StageData>(AssetDatabase.GUIDToAssetPath(guid)).CreateEnemyLineup())
+                {
+                    met.Add(enemy);
+                }
             }
             foreach (var guid in AssetDatabase.FindAssets("t:EndlessBalance"))
             {
                 var balance = AssetDatabase.LoadAssetAtPath<EndlessBalance>(AssetDatabase.GUIDToAssetPath(guid));
                 for (int index = 0; index < 60; index++)
                 {
-                    foreach (var enemy in balance.CreateStage(index * 7919, index).Enemies) met.Add(enemy);
+                    foreach (var enemy in balance.CreateStage(index * 7919, index).Enemies)
+                    {
+                        met.Add(enemy);
+                    }
                 }
             }
 

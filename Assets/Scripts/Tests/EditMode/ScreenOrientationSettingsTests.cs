@@ -1,10 +1,12 @@
 using NUnit.Framework;
 using UnityEditor;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 画面は横持ちだけ。左右どちらに倒しても回る（SafeAreaFitter が Update でノッチの左右の入れ替わりを追うのはこのため）。
-    // 縦持ちを許すと、1920x1080 を基準に組んだ画面がすべて崩れる
+    /// <summary>
+    /// 画面は横持ちだけ。左右どちらに倒しても回る（SafeAreaFitter が Update でノッチの左右の入れ替わりを追うのはこのため）。
+    /// 縦持ちを許すと、1920x1080 を基準に組んだ画面がすべて崩れる
+    /// </summary>
     public sealed class ScreenOrientationSettingsTests
     {
         [Test]

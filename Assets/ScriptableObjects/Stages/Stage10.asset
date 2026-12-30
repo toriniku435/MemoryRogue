@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a44639eb7172c043a44b7133a2bace2, type: 3}
   m_Name: Stage10
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.StageData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Run.StageData
   _id: Stage10
   _enemies:
   - {fileID: 11400000, guid: 80fac840886bfb645b8d4e8f6737abcf, type: 2}

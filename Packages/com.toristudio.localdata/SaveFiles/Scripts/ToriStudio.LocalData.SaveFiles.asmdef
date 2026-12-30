@@ -1,0 +1,17 @@
+{
+    "name": "ToriStudio.LocalData.SaveFiles",
+    "rootNamespace": "ToriStudio.LocalData.SaveFiles",
+    "references": [
+        "ToriStudio.LocalData.Runtime",
+        "ToriStudio.SaveFiles.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

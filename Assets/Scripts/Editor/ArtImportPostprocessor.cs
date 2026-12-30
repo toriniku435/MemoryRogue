@@ -2,18 +2,22 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Live2DCardRogue.Editor
+namespace ToriStudio.MemoryRogue.Editor
 {
-    // Assets/Art/ に置いた画像を UI 用スプライトとして取り込む。
-    // 初回インポート時（.meta が無いとき）だけ設定するので、Inspector で手直しした設定や、
-    // 同じ名前で画像を上書きしたときの設定はそのまま残る。
-    // 画像は表示サイズの2倍で描いてある（Image.pixelsPerUnitMultiplier = 2 で使う）
+    /// <summary>
+    /// Assets/Art/ に置いた画像を UI 用スプライトとして取り込む。
+    /// 初回インポート時（.meta が無いとき）だけ設定するので、Inspector で手直しした設定や、
+    /// 同じ名前で画像を上書きしたときの設定はそのまま残る。
+    /// 画像は表示サイズの2倍で描いてある（Image.pixelsPerUnitMultiplier = 2 で使う）
+    /// </summary>
     public sealed class ArtImportPostprocessor : AssetPostprocessor
     {
         public const string ArtRoot = "Assets/Art/";
+        private const string CharacterRoot = ArtRoot + "Characters/";
+        private const int CharacterMaxTextureSize = 256;
 
         // 9-slice の枠（元画像のピクセル単位。左, 下, 右, 上）。
-        // ArtSource/assets/ui.py で角の大きさを変えたら、ここも合わせる
+        // 画像を作り直して角の大きさが変わったら、ここも合わせる
         private static readonly Dictionary<string, Vector4> SpriteBorders = new Dictionary<string, Vector4>
         {
             { "ui_panel", new Vector4(36, 36, 36, 36) },
@@ -47,19 +51,20 @@ namespace Live2DCardRogue.Editor
             "ui_mem_pins",
         };
 
-        private void OnPreprocessTexture()
-        {
-            if (!assetPath.StartsWith(ArtRoot) || !assetImporter.importSettingsMissing) return;
-            Apply((TextureImporter)assetImporter);
-        }
-
-        public static void Apply(TextureImporter importer)
+        public void Apply(TextureImporter importer)
         {
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
+
+            // キャラクターは 512 で描き出すが、画面では最大 260 px（バトルの Portrait）なので 256 で持つ。
+            // 全フレームが常駐するので、512 のままだと約 4 倍のメモリを使う
+            if (importer.assetPath.StartsWith(CharacterRoot))
+            {
+                importer.maxTextureSize = CharacterMaxTextureSize;
+            }
 
             string name = System.IO.Path.GetFileNameWithoutExtension(importer.assetPath);
             importer.wrapMode = TiledSprites.Contains(name) ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
@@ -68,6 +73,12 @@ namespace Live2DCardRogue.Editor
             {
                 importer.spriteBorder = border;
             }
+        }
+
+        private void OnPreprocessTexture()
+        {
+            if (!assetPath.StartsWith(ArtRoot) || !assetImporter.importSettingsMissing) return;
+            Apply((TextureImporter)assetImporter);
         }
     }
 }

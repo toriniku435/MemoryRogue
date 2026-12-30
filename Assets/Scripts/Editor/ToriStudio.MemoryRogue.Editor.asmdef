@@ -1,0 +1,27 @@
+{
+    "name": "ToriStudio.MemoryRogue.Editor",
+    "rootNamespace": "",
+    "references": [
+        "ToriStudio.MemoryRogue.Runtime",
+        "ToriStudio.Framework2D.VContainer.Editor",
+        "ToriStudio.SoundPlayback.UnityAudio",
+        "UnityEditor.UI",
+        "UnityEngine.UI",
+        "Unity.Localization",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.Localization.Editor",
+        "VContainer"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

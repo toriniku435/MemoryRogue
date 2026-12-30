@@ -1,18 +1,21 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.UnitUpgrade.Presenters;
-using Live2DCardRogue.Window.UnitUpgrade.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.UnitUpgrade.Presenters;
+using ToriStudio.MemoryRogue.Window.UnitUpgrade.Views;
 
-namespace Live2DCardRogue.Window.UnitUpgrade.Initializer
+namespace ToriStudio.MemoryRogue.Window.UnitUpgrade.Initializer
 {
-    // ユニット強化（UnitUpgradeWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// ユニット強化（UnitUpgradeWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class UnitUpgradeWindowInitializer : WindowInitializerBase<UnitUpgradeInitData, UnitUpgradePresenter>
     {
         [SerializeField] private UnitUpgradeWindowView _view;
 
         protected override UnitUpgradePresenter Initialize(UnitUpgradeInitData data)
         {
-            return new UnitUpgradePresenter(data.Model, _view, data.MapTokenCounter, data.Confirm, data.OnUpgraded);
+            return new UnitUpgradePresenter(_view, data);
         }
     }
 }

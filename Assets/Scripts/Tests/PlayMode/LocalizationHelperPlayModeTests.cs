@@ -1,18 +1,21 @@
 using System.Collections;
 using System.Reflection;
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.TestTools;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Features.Cards;
 
-namespace Live2DCardRogue.Tests.PlayMode
+namespace ToriStudio.MemoryRogue.Tests.PlayMode
 {
-    // LocalizationHelperの取得はLocalizationSettingsの初期化(Addressables経由)を必要とし、
-    // Edit Modeでは解決できないためここに置いている(EditMode/PlayModeの使い分けはCLAUDE.mdを参照)。
-    // テーブルのキーがCardData.Idそのものであることも、このテストが実質的な検証になっている。
+    /// <summary>
+    /// LocalizationHelperの取得はLocalizationSettingsの初期化(Addressables経由)を必要とし、
+    /// Edit Modeでは解決できないためここに置いている(EditMode/PlayModeの使い分けはCLAUDE.mdを参照)。
+    /// テーブルのキーがCardData.Idそのものであることも、このテストが実質的な検証になっている。
+    /// </summary>
     public sealed class LocalizationHelperPlayModeTests
     {
         private Locale _originalLocale;
@@ -32,14 +35,6 @@ namespace Live2DCardRogue.Tests.PlayMode
             yield return null;
         }
 
-        private static CardData NewCard(string id)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            var field = typeof(CardData).GetField("_id", BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(card, id);
-            return card;
-        }
-
         [UnityTest]
         public IEnumerator GetCardName_ReturnsEntryOfSelectedLocale()
         {
@@ -47,26 +42,27 @@ namespace Live2DCardRogue.Tests.PlayMode
 
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("ja");
             yield return null;
-            Assert.AreEqual("アタック", LocalizationHelper.GetCardName(card));
+            Assert.AreEqual("アタック", CardTextHelper.GetName(card));
 
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
             yield return null;
-            Assert.AreEqual("Attack", LocalizationHelper.GetCardName(card));
+            Assert.AreEqual("Attack", CardTextHelper.GetName(card));
         }
 
-        // 説明文もカード名と同じくCardData.Idがキー(テーブルだけが違う)
+        // 説明文もカード名と同じくCardData.Idがキー(テーブルだけが違う)。数値は文章に書かれておらず、カードの効果から入る
         [UnityTest]
         public IEnumerator GetCardDescription_ReturnsEntryOfSelectedLocale()
         {
             var card = NewCard("Attack");
+            SetField(card, "_effectSpecs", new[] { new Spec("BasicAttack", new[] { 6 }) });
 
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("ja");
             yield return null;
-            Assert.AreEqual("6ダメージを与える", LocalizationHelper.GetCardDescription(card));
+            Assert.AreEqual("6ダメージを与える", CardTextHelper.GetDescription(card));
 
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
             yield return null;
-            Assert.AreEqual("Deal 6 damage", LocalizationHelper.GetCardDescription(card));
+            Assert.AreEqual("Deal 6 damage", CardTextHelper.GetDescription(card));
         }
 
         // UITextテーブルはキーがUiTextKeyのenum名。enumとテーブルの対応そのものはUiTextKeyTests(EditMode)で見ている
@@ -75,13 +71,25 @@ namespace Live2DCardRogue.Tests.PlayMode
         {
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("ja");
             yield return null;
-            Assert.AreEqual("山札", LocalizationHelper.GetUiText(UiTextKey.DeckPile));
-            Assert.AreEqual("捨て札", LocalizationHelper.GetUiText(UiTextKey.DiscardPile));
+            Assert.AreEqual("コマンドデッキ", LocalizationHelper.GetUiText(UiTextKey.DeckPile));
+            Assert.AreEqual("アーカイブ", LocalizationHelper.GetUiText(UiTextKey.DiscardPile));
 
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
             yield return null;
-            Assert.AreEqual("Deck", LocalizationHelper.GetUiText(UiTextKey.DeckPile));
-            Assert.AreEqual("Discard", LocalizationHelper.GetUiText(UiTextKey.DiscardPile));
+            Assert.AreEqual("COMMAND DECK", LocalizationHelper.GetUiText(UiTextKey.DeckPile));
+            Assert.AreEqual("ARCHIVE", LocalizationHelper.GetUiText(UiTextKey.DiscardPile));
+        }
+
+        private CardData NewCard(string id)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            SetField(card, "_id", id);
+            return card;
+        }
+
+        private void SetField(CardData card, string name, object value)
+        {
+            typeof(CardData).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(card, value);
         }
     }
 }

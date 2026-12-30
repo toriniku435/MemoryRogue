@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 126260367}
   - component: {fileID: 126260366}
   - component: {fileID: 126260365}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: TapArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,7 +149,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 082255579b6938747982fe3abb4404b9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.ClickArea
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.ClickArea
 --- !u!114 &126260366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 129787491}
   - component: {fileID: 129787493}
   - component: {fileID: 129787492}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: EndingText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -356,7 +356,7 @@ GameObject:
   - component: {fileID: 252477495}
   - component: {fileID: 252477494}
   - component: {fileID: 252477493}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: BackCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -413,7 +413,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 519918841}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -443,7 +443,7 @@ RectTransform:
   - {fileID: 1463285960}
   - {fileID: 1332371420}
   - {fileID: 1372031270}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1476516805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -461,7 +461,7 @@ GameObject:
   - component: {fileID: 438396331}
   - component: {fileID: 438396330}
   m_Layer: 0
-  m_Name: EndingSceneInitializer
+  m_Name: EndingSceneLifetimeScope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -478,11 +478,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d32419298c02a4f40aa9f1c10ff5fbf9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.EndingScene.Initializer.EndingSceneInitializer
-  _viewContainer: {fileID: 1159347750}
-  _remainingTokensMock: 1500
-  _backupBoostCountMock: 0
-  _balance: {fileID: 11400000, guid: 8b18c396c56c791489549a0aba9a5580, type: 2}
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.EndingScene.Initializer.EndingSceneInitializer
+  parentReference:
+    TypeName: 
+  autoRun: 1
+  autoInjectGameObjects: []
+  _screenSheet: {fileID: 1476516804}
+  _bgm: 1
+  _viewHolder:
+    _tapArea: {fileID: 126260365}
 --- !u!4 &438396331
 Transform:
   m_ObjectHideFlags: 0
@@ -498,73 +502,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &519918840
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7805681345872393876, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8286030333603964357, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-      propertyPath: m_Name
-      value: UICameraRig
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
---- !u!20 &519918841 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 4991354581652349389, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-  m_PrefabInstance: {fileID: 519918840}
-  m_PrefabAsset: {fileID: 0}
---- !u!20 &519918842 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 8016789172650579934, guid: 118fe98979d43aa4db12a6d1c586a617, type: 3}
-  m_PrefabInstance: {fileID: 519918840}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1091367723
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,7 +513,7 @@ GameObject:
   - component: {fileID: 1091367724}
   - component: {fileID: 1091367726}
   - component: {fileID: 1091367725}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -652,8 +589,7 @@ GameObject:
   - component: {fileID: 1159347749}
   - component: {fileID: 1159347748}
   - component: {fileID: 1159347747}
-  - component: {fileID: 1159347750}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -675,7 +611,7 @@ RectTransform:
   - {fileID: 126260368}
   - {fileID: 129787491}
   - {fileID: 1987122582}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1476516805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -732,7 +668,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 519918842}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -745,19 +681,6 @@ Canvas:
   m_SortingLayerID: 2019209170
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &1159347750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1159347744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93602c9f17fe35d43a68bb37b982596c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.EndingScene.Views.EndingSceneViewContainer
-  _tapArea: {fileID: 126260365}
 --- !u!1 &1332371419
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,7 +692,7 @@ GameObject:
   - component: {fileID: 1332371420}
   - component: {fileID: 1332371422}
   - component: {fileID: 1332371421}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: AmbientSparkles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5605,7 +5528,7 @@ GameObject:
   - component: {fileID: 1372031270}
   - component: {fileID: 1372031272}
   - component: {fileID: 1372031271}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: AmbientShards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10441,7 +10364,7 @@ GameObject:
   - component: {fileID: 1463285960}
   - component: {fileID: 1463285962}
   - component: {fileID: 1463285961}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: TopBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10505,7 +10428,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1463285959}
   m_CullTransparentMesh: 1
---- !u!1 &1539580225
+--- !u!1 &1476516803
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10513,41 +10436,51 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1539580227}
-  - component: {fileID: 1539580226}
+  - component: {fileID: 1476516805}
+  - component: {fileID: 1476516804}
   m_Layer: 0
-  m_Name: SceneBgm
+  m_Name: ScreenSheet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1539580226
+--- !u!114 &1476516804
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539580225}
+  m_GameObject: {fileID: 1476516803}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09ccd21e2d085064bb7e16f20b1a83a2, type: 3}
+  m_Script: {fileID: 11500000, guid: 869b5926516005648ad64004507755c2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Audio.SceneBgm
-  _bgm: 1
---- !u!4 &1539580227
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.ScreenSheets.ScreenSheet
+  _options:
+    _skipBehind: 0
+    _blurBehind: 0
+    _blockBehindInput: 1
+    _postProcess: 1
+    _overridePostProcessUntil: 0
+    _postProcessUntilLayer: 0
+    _overrideVolumeProfile: 0
+    _volumeProfile: {fileID: 0}
+--- !u!4 &1476516805
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1539580225}
+  m_GameObject: {fileID: 1476516803}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1159347746}
+  - {fileID: 252477496}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1728129565
@@ -10640,7 +10573,7 @@ GameObject:
   - component: {fileID: 1984572596}
   - component: {fileID: 1984572598}
   - component: {fileID: 1984572597}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: BottomBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10715,7 +10648,7 @@ GameObject:
   - component: {fileID: 1987122582}
   - component: {fileID: 1987122584}
   - component: {fileID: 1987122583}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Hint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10752,7 +10685,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -10841,63 +10774,10 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987122581}
   m_CullTransparentMesh: 1
---- !u!1 &2136233899
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2136233901}
-  - component: {fileID: 2136233900}
-  m_Layer: 0
-  m_Name: PostProcessVolume
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2136233900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136233899}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 0
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: 1fcb25cb7713d2d4f9a999dc3da74fbd, type: 2}
---- !u!4 &2136233901
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136233899}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 519918840}
-  - {fileID: 1159347746}
   - {fileID: 1728129568}
-  - {fileID: 252477496}
-  - {fileID: 2136233901}
-  - {fileID: 1539580227}
   - {fileID: 438396331}
+  - {fileID: 1476516805}

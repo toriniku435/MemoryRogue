@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2fa2e5a182b9744fbd3bcfec1cf52e9, type: 3}
+  m_Name: ScreenSheetSettings
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.ScreenSheets.ScreenSheetSettings
+  _sheetLayers: 66262a75fecf2f01d2af5a785ae7ab43
+  _sheetLayerNames:
+  - Back
+  - BackEffect
+  - Front
+  - FrontEffect
+  _maxSheetCount: 15
+  _defaultVolumeProfile: {fileID: 11400000, guid: 1fcb25cb7713d2d4f9a999dc3da74fbd, type: 2}
+  _defaultPostProcessUntilLayer: 19910654
+  _warmupProfile: {fileID: 11400000, guid: 1fcb25cb7713d2d4f9a999dc3da74fbd, type: 2}

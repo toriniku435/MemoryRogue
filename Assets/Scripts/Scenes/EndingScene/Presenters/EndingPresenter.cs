@@ -1,30 +1,33 @@
-using System;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.EndingScene.Views;
+using R3;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.EndingScene.Views;
 
-namespace Live2DCardRogue.EndingScene.Presenters
+namespace ToriStudio.MemoryRogue.EndingScene.Presenters
 {
-    // 仮のエンディング。画面のどこかが押されたら、次へ進むことを報告するだけ。
-    // ルートごとの中身ができたら、ここ（か、ルート別の View）で Route を見て出し分ける
+    /// <summary>
+    /// 仮のエンディング。画面のどこかが押されたら、受け取った成績を持ってリザルトへ進むだけ。
+    /// ルートごとの中身ができたら、ここ（か、ルート別の View）で Route を見て出し分ける。
+    /// </summary>
     public sealed class EndingPresenter : PresenterBase
     {
-        private readonly EndingSceneViewContainer _viewContainer;
-        private readonly Action _onContinue;
+        private readonly EndingSceneViewHolder _viewHolder;
+        private readonly EndingSceneTransitionData _data;
+        private readonly ISceneNavigator _sceneNavigator;
 
-        public EndingPresenter(EndingSceneViewContainer viewContainer, Action onContinue)
+        public EndingPresenter(
+            EndingSceneViewHolder viewHolder,
+            EndingSceneTransitionData data,
+            ISceneNavigator sceneNavigator)
         {
-            _viewContainer = viewContainer;
-            _onContinue = onContinue;
+            _viewHolder = viewHolder;
+            _data = data;
+            _sceneNavigator = sceneNavigator;
         }
 
         protected override void OnInitialize()
         {
-            _viewContainer.TapArea.OnClicked += HandleTapped;
-        }
-
-        protected override void OnDispose()
-        {
-            _viewContainer.TapArea.OnClicked -= HandleTapped;
+            _viewHolder.TapArea.Clicked.Subscribe(_ => HandleTapped()).AddTo(Disposables);
         }
 
         // 仮の画面の文字（"Ending"）は飾りの英語で、ローカライズしていない
@@ -34,7 +37,7 @@ namespace Live2DCardRogue.EndingScene.Presenters
 
         private void HandleTapped()
         {
-            _onContinue.Invoke();
+            _sceneNavigator.LoadScene(new ResultSceneTransitionData(_data.Result));
         }
     }
 }

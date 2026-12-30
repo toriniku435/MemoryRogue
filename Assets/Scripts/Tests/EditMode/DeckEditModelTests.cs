@@ -1,31 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Window.DeckEdit.Models;
+using ToriStudio.MemoryRogue.Features.Cards;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// DeckEditModel のテスト。
+    /// </summary>
     public sealed class DeckEditModelTests
     {
-        private static CardData NewCard(string id)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            card.name = id;
-            return card;
-        }
-
-        private static CardData[] Repeat(CardData card, int count)
-        {
-            return Enumerable.Repeat(card, count).ToArray();
-        }
-
-        private static DeckEditModel NewModel(IReadOnlyList<CardData> owned, IReadOnlyList<CardData> deck, int maxDeckSize = 20)
-        {
-            return new DeckEditModel(owned, deck, maxDeckSize);
-        }
-
         [Test]
         public void AvailableCount_IsOwnedMinusWhatIsInTheDeck()
         {
@@ -151,12 +137,12 @@ namespace Live2DCardRogue.Tests.EditMode
         }
 
         [Test]
-        public void OnChanged_FiresOnlyWhenSomethingActuallyChanged()
+        public void Changed_FiresOnlyWhenSomethingActuallyChanged()
         {
             var card = NewCard("Attack");
             var model = NewModel(Repeat(card, 1), new CardData[0]);
             int changes = 0;
-            model.OnChanged += () => changes++;
+            model.Changed.Subscribe(_ => changes++);
 
             model.TryAddToDeck(card);
             Assert.AreEqual(1, changes);
@@ -173,7 +159,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var block = NewCard("Block");
             var model = NewModel(Repeat(attack, 5).Concat(Repeat(block, 5)).ToArray(), Repeat(attack, 3));
             int changes = 0;
-            model.OnChanged += () => changes++;
+            model.Changed.Subscribe(_ => changes++);
 
             model.ReplaceDeck(Repeat(block, 4));
 
@@ -200,6 +186,26 @@ namespace Live2DCardRogue.Tests.EditMode
             var model = NewModel(Repeat(attack, 4), Repeat(attack, 3));
 
             Assert.AreEqual(4, model.CreateOwnedCards().Count(c => c == attack));
+        }
+
+        private CardData NewCard(string id)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            card.name = id;
+            return card;
+        }
+
+        private CardData[] Repeat(CardData card, int count)
+        {
+            return Enumerable.Repeat(card, count).ToArray();
+        }
+
+        private DeckEditModel NewModel(
+            IReadOnlyList<CardData> owned,
+            IReadOnlyList<CardData> deck,
+            int maxDeckSize = 20)
+        {
+            return new DeckEditModel(owned, deck, maxDeckSize);
         }
     }
 }

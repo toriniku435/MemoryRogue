@@ -1,26 +1,33 @@
 using System.Collections;
 using System.Linq;
-using Live2DCardRogue.Common.Views;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using ToriStudio.MemoryRogue.Common.Views;
 
-namespace Live2DCardRogue.Tests.PlayMode
+namespace ToriStudio.MemoryRogue.Tests.PlayMode
 {
-    // CommonScrollList の肝は「件数が増えてもGameObjectは見えている分しか作らない」こと。
-    // RectTransform のレイアウトが要るので PlayMode 側に置いている
-    // (Edit Mode では rect.height が 0 のままで、表示範囲の計算が成立しない)。
+    /// <summary>
+    /// CommonScrollList の肝は「件数が増えてもGameObjectは見えている分しか作らない」こと。
+    /// RectTransform のレイアウトが要るので PlayMode 側に置いている
+    /// (Edit Mode では rect.height が 0 のままで、表示範囲の計算が成立しない)。
+    /// </summary>
     public sealed class CommonScrollListPlayModeTests
     {
         private const int Columns = 3;
+
+        private const float ViewportHeight = 330f; // 3行分ぶん
+
         private static readonly Vector2 CellSize = new Vector2(100f, 100f);
         private static readonly Vector2 Spacing = new Vector2(10f, 10f);
-        private const float ViewportHeight = 330f; // 3行分ぶん
 
         private GameObject _canvasGo;
         private CommonScrollList _list;
         private RectTransform _content;
+
+        private int CreatedItemCount => _content.childCount;
+        private int ActiveItemCount => _content.Cast<Transform>().Count(t => t.gameObject.activeSelf);
 
         [SetUp]
         public void CreateList()
@@ -61,16 +68,6 @@ namespace Live2DCardRogue.Tests.PlayMode
         {
             Object.DestroyImmediate(_canvasGo);
         }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            target.GetType()
-                .GetField(fieldName, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                .SetValue(target, value);
-        }
-
-        private int CreatedItemCount => _content.childCount;
-        private int ActiveItemCount => _content.Cast<Transform>().Count(t => t.gameObject.activeSelf);
 
         [UnityTest]
         public IEnumerator SetItemCount_CreatesOnlyTheItemsThatFitOnScreen()
@@ -139,7 +136,13 @@ namespace Live2DCardRogue.Tests.PlayMode
         public IEnumerator FitColumnsToWidth_UsesEveryColumnThatFits()
         {
             RectTransform secondRowFirst = null;
-            _list.Initialize((index, item) => { if (index == Columns) secondRowFirst = item; });
+            _list.Initialize((index, item) =>
+            {
+                if (index == Columns)
+                {
+                    secondRowFirst = item;
+                }
+            });
             yield return null;
             _list.SetItemCount(12);
             Assert.IsNotNull(secondRowFirst);
@@ -150,9 +153,18 @@ namespace Live2DCardRogue.Tests.PlayMode
             yield return null;
             _list.FitColumnsToWidth();
 
-            int columns = (int)typeof(CommonScrollList).GetField("_columns", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(_list);
+            int columns = (int)typeof(CommonScrollList).GetField(
+                "_columns",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(_list);
             Assert.AreEqual(6, columns);
             Assert.AreEqual(-CellSize.y / 2f, secondRowFirst.anchoredPosition.y, 0.01f, "6列のときは4つ目も1行目");
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            target.GetType()
+                .GetField(fieldName, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(target, value);
         }
     }
 }

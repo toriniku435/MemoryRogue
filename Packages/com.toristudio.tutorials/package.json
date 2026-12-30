@@ -1,0 +1,8 @@
+{
+  "name": "com.toristudio.tutorials",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Tutorials",
+  "description": "Step-by-step tutorials that point at UI anchors and advance on clicks or named events. The look and the text come from the game, through ITutorialView and ITutorialTextSource.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" }
+}

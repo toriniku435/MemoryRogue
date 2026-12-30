@@ -1,0 +1,12 @@
+{
+  "name": "com.toristudio.screensheets",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Screen Sheets",
+  "description": "One camera, sorting-layer screen sheets (scenes and windows) with draw order, blur behind, per-sheet post-processing and input blocking for URP.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.ugui": "2.0.0"
+  }
+}

@@ -1,33 +1,31 @@
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.Reward.Views;
+using R3;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.Reward.Views;
 
-namespace Live2DCardRogue.Window.Reward.Presenters
+namespace ToriStudio.MemoryRogue.Window.Reward.Presenters
 {
-    // ステージの勝敗の後に出す報酬ウインドウ（勝てばクリア報酬、負ければバックアップブースト）。
-    // 受け取ったら閉じて OnClaimed を呼ぶ。その後の数え上げや移動はマップ（呼ぶ側）が行う
+    /// <summary>
+    /// ステージの勝敗の後に出す報酬ウインドウ（勝てばクリア報酬、負ければバックアップブースト）を受け持つ。
+    /// 受け取ったら閉じて OnClaimed を呼ぶだけで、その後の数え上げや移動はマップの仕事。
+    /// </summary>
     public sealed class StageRewardPresenter : PresenterBase, IWindowPresenter<StageRewardShowData>
     {
         private readonly StageRewardView _view;
-        // 見せている報酬（まだ開いていなければ null）
         private StageRewardShowData _request;
+
+        public bool IsOpen => _view.IsOpen;
 
         public StageRewardPresenter(StageRewardView view)
         {
             _view = view;
         }
 
-        public bool IsOpen => _view.IsOpen;
-
         protected override void OnInitialize()
         {
-            _view.OnClaimClicked += HandleClaimed;
-        }
-
-        protected override void OnDispose()
-        {
-            _view.OnClaimClicked -= HandleClaimed;
+            _view.ClaimClicked.Subscribe(_ => HandleClaimed()).AddTo(Disposables);
         }
 
         protected override void OnLocaleChanged()

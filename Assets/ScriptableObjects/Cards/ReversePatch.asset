@@ -11,19 +11,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca5f699be1726f34db8f7ae849f6afd2, type: 3}
   m_Name: ReversePatch
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.CardData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Cards.CardData
   _id: ReversePatch
   _cost: 2
   _rarity: 0
-  _effects:
-  - rid: 2090394317060833364
+  _effectSpecs:
+  - _id: HealReversal
+    _values: 02000000
+    _assets: []
   _illustration: {fileID: 21300000, guid: 9d12a1697e88af14a8ee6c6848da41c4, type: 3}
   _purgeOnUse: 0
   _maxCopiesInDeck: 0
-  references:
-    version: 2
-    RefIds:
-    - rid: 2090394317060833364
-      type: {class: HealReversalCardEffect, ns: Live2DCardRogue.Common.Models.Cards, asm: Live2DCardRogue.Runtime}
-      data:
-        _turns: 2

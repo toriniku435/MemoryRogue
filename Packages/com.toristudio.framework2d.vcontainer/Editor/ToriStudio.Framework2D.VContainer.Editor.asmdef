@@ -1,0 +1,19 @@
+{
+    "name": "ToriStudio.Framework2D.VContainer.Editor",
+    "rootNamespace": "ToriStudio.Framework2D.VContainer.Editor",
+    "references": [
+        "ToriStudio.Framework2D.VContainer.Runtime",
+        "VContainer"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

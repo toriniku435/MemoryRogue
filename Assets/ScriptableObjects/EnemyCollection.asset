@@ -11,9 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac8c4a2e4ac222641aaa0819032f0741, type: 3}
   m_Name: EnemyCollection
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.EnemyCollectionData
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Collection.EnemyCollectionData
   _enemies:
   - {fileID: 11400000, guid: 7803bac84b381c04488f8b58434fd9b4, type: 2}
   - {fileID: 11400000, guid: 07ace4a04f7d5da4fbd783d3197d3b53, type: 2}
   - {fileID: 11400000, guid: 69475adef9597d74ba3de3fd269d7db1, type: 2}
   - {fileID: 11400000, guid: 73710c40abb3b0a4fb0436fbc5d9a962, type: 2}
+  - {fileID: 11400000, guid: 80fac840886bfb645b8d4e8f6737abcf, type: 2}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8459132736161271784}
   - component: {fileID: 2583190268103593780}
   - component: {fileID: 2286185089989381930}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Illustration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 7381115882093483429}
   - component: {fileID: 8198318537694726062}
   - component: {fileID: 1394552979390254456}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: BackFace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 9216094382337600574}
   - component: {fileID: 2081064818439644620}
   - component: {fileID: 7469382466006615632}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: DeckLimitBadge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +237,7 @@ GameObject:
   - component: {fileID: 5854268561445375617}
   - component: {fileID: 5169387931209125095}
   - component: {fileID: 8404644367405270998}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 7008941586217970464}
   - component: {fileID: 8122074247309343872}
   - component: {fileID: 658329669535220855}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: DescriptionText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -449,7 +449,7 @@ GameObject:
   - component: {fileID: 5557026098972009879}
   - component: {fileID: 2369414695201293773}
   - component: {fileID: 2925575012326687712}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -531,7 +531,7 @@ GameObject:
   - component: {fileID: 2251679945548885706}
   - component: {fileID: 7233688755929204495}
   - component: {fileID: 7723150689499524787}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -576,7 +576,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -668,7 +668,7 @@ GameObject:
   - component: {fileID: 3313494124394411778}
   - component: {fileID: 7252475077496024891}
   - component: {fileID: 1343725666452950382}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: CostText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -805,7 +805,7 @@ GameObject:
   - component: {fileID: 1583165631312343178}
   - component: {fileID: 750139782923867871}
   - component: {fileID: 3206544472957936848}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: NameText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -942,7 +942,7 @@ GameObject:
   - component: {fileID: 7669053000281150868}
   - component: {fileID: 3285230563604447898}
   - component: {fileID: 2996795320419974052}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: ShopResultCardView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -993,7 +993,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3056150a5a82fb548baf09b3df677d64, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.CardShopScene.Views.CardShopResultCardView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.CardShopScene.Views.CardShopResultCardView
   _nameText: {fileID: 3206544472957936848}
   _costText: {fileID: 1343725666452950382}
   _descriptionText: {fileID: 658329669535220855}
@@ -1002,13 +1002,17 @@ MonoBehaviour:
   _illustrationImage: {fileID: 2286185089989381930}
   _deckLimitBadge: {fileID: 2348622455511590730}
   _deckLimitText: {fileID: 7723150689499524787}
-  _body: {fileID: 5557026098972009879}
-  _canvasGroup: {fileID: 3285230563604447898}
-  _backFace: {fileID: 1399098644933599280}
-  _rarityGlow: {fileID: 8404644367405270998}
-  _appearDuration: 0.18
-  _disappearDuration: 0.12
-  _flipDuration: 0.22
+  _deckLimitLabel: {fileID: 0}
+  _deckLimitLabelText: {fileID: 0}
+  _motion:
+    _body: {fileID: 5557026098972009879}
+    _canvasGroup: {fileID: 3285230563604447898}
+    _rarityGlow: {fileID: 8404644367405270998}
+    _backFace: {fileID: 1399098644933599280}
+    _appearDuration: 0.18
+    _disappearDuration: 0.12
+    _flipDuration: 0.22
+    _keptGlowAlpha: 0.5
   _descriptionObject: {fileID: 5281620464116007948}
 --- !u!1 &8860913258948667082
 GameObject:
@@ -1021,7 +1025,7 @@ GameObject:
   - component: {fileID: 7946825484868761326}
   - component: {fileID: 2130790815583402747}
   - component: {fileID: 4413182718436589507}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: CostGem
   m_TagString: Untagged
   m_Icon: {fileID: 0}

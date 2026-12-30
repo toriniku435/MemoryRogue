@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using System.Reflection;
-using Live2DCardRogue.Common.Models.EnemyCardPickers;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Common.Specs;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // ボスの行動の選び方: HPのしきい値で重みが切り替わること、生成は味方がいないときだけ決まったターンに先頭で使うこと
+    /// <summary>
+    /// ボスの行動の選び方: HPのしきい値で重みが切り替わること、生成は味方がいないときだけ決まったターンに先頭で使うこと
+    /// </summary>
     public sealed class HpPhaseEnemyCardPickerTests
     {
         private CardData _attack;
@@ -22,43 +25,6 @@ namespace Live2DCardRogue.Tests.EditMode
             _heal = NewCard("Heal");
             _summon = NewCard("Summon");
             _cards = new[] { _attack, _heal, _summon };
-        }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
-        }
-
-        private static CardData NewCard(string id)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            SetPrivateField(card, "_id", id);
-            return card;
-        }
-
-        private static HpPhaseEnemyCardPicker.Entry NewEntry(CardData card, int high, int low)
-        {
-            var entry = new HpPhaseEnemyCardPicker.Entry();
-            SetPrivateField(entry, "_card", card);
-            SetPrivateField(entry, "_weightHigh", high);
-            SetPrivateField(entry, "_weightLow", low);
-            return entry;
-        }
-
-        // しきい値以上では攻撃だけ、未満では回復だけが出る重みにしておく
-        private HpPhaseEnemyCardPicker NewPicker()
-        {
-            var picker = new HpPhaseEnemyCardPicker();
-            SetPrivateField(picker, "_thresholdPercent", 50);
-            SetPrivateField(picker, "_entries", new[] { NewEntry(_attack, 1, 0), NewEntry(_heal, 0, 1) });
-            SetPrivateField(picker, "_summonCard", _summon);
-            SetPrivateField(picker, "_summonAfterAloneTurns", 3);
-            return picker;
-        }
-
-        private static EnemyPickContext Context(int hp, int allies = 1, int turn = 2, int turnsAlone = 0)
-        {
-            return new EnemyPickContext(hp, 100, allies, turn, turnsAlone);
         }
 
         [Test]
@@ -87,7 +53,9 @@ namespace Live2DCardRogue.Tests.EditMode
         public void AloneForTheGivenTurns_SummonsAgain()
         {
             var picker = NewPicker();
-            CollectionAssert.DoesNotContain(picker.Pick(_cards, 2, 2, Context(hp: 100, allies: 0, turn: 5, turnsAlone: 2)), _summon);
+            CollectionAssert.DoesNotContain(
+                picker.Pick(_cards, 2, 2, Context(hp: 100, allies: 0, turn: 5, turnsAlone: 2)),
+                _summon);
             Assert.AreEqual(_summon, picker.Pick(_cards, 2, 2, Context(hp: 100, allies: 0, turn: 6, turnsAlone: 3))[0]);
         }
 
@@ -102,8 +70,7 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void WithoutWeights_FallsBackToTheOtherCards()
         {
-            var picker = NewPicker();
-            SetPrivateField(picker, "_entries", new HpPhaseEnemyCardPicker.Entry[0]);
+            var picker = NewPicker(new SpecRow[0]);
 
             var picked = picker.Pick(_cards, 2, 2, Context(hp: 100));
 
@@ -116,6 +83,40 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             Assert.IsNotNull(NewPicker().Pick(null, 2, 2, default));
             Assert.IsEmpty(NewPicker().Pick(new List<CardData>(), 2, 2, default));
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
+        }
+
+        private CardData NewCard(string id)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            SetPrivateField(card, "_id", id);
+            return card;
+        }
+
+        // しきい値以上では攻撃だけ、未満では回復だけが出る重みにしておく
+        private HpPhaseEnemyCardPicker NewPicker()
+        {
+            return NewPicker(new[] { new SpecRow(_attack, new[] { 1, 0 }), new SpecRow(_heal, new[] { 0, 1 }) });
+        }
+
+        private HpPhaseEnemyCardPicker NewPicker(SpecRow[] weights)
+        {
+            return new HpPhaseEnemyCardPicker(
+                thresholdPercent: 50,
+                summonAfterAloneTurns: 3,
+                summonCard: _summon,
+                weights: weights);
+        }
+
+        private EnemyPickContext Context(int hp, int allies = 1, int turn = 2, int turnsAlone = 0)
+        {
+            return new EnemyPickContext(hp, 100, allies, turn, turnsAlone);
         }
     }
 }

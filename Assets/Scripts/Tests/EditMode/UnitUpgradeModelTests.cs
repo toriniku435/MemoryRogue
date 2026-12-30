@@ -1,19 +1,19 @@
-using Live2DCardRogue.Common.Models;
 using NUnit.Framework;
+using R3;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Window.UnitUpgrade.Models;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// UnitUpgradeModel のテスト。
+    /// </summary>
     public sealed class UnitUpgradeModelTests
     {
         // 計算そのものを確かめるための決まり（アセットの調整に左右されないよう、ここで作る）
         private static readonly UnitUpgradeRule Rule = new UnitUpgradeRule(
-            hpStep: 20, hpLimit: 300, hpBaseCost: 40, hpCostPerLevel: 10,
-            memoryStep: 1, memoryLimit: 15, memoryBaseCost: 60, memoryCostPerLevel: 40);
-
-        private static UnitUpgradeModel NewModel(int tokens, int hp = 100, int memory = 10)
-        {
-            return new UnitUpgradeModel(tokens, hp, memory, baseHp: 100, baseMemory: 10, Rule);
-        }
+            hp: new UpgradeStatRule(baseValue: 100, step: 20, limit: 300, baseCost: 40, costPerLevel: 10),
+            memory: new UpgradeStatRule(baseValue: 10, step: 1, limit: 15, baseCost: 60, costPerLevel: 40));
 
         [Test]
         public void UpgradeHp_PaysTheCostAndRaisesByOneStep()
@@ -24,7 +24,7 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.IsTrue(model.TryUpgradeHp());
 
             Assert.AreEqual(1000 - cost, model.Tokens);
-            Assert.AreEqual(100 + Rule.HpStep, model.Hp);
+            Assert.AreEqual(100 + Rule.Hp.Step, model.Hp);
             Assert.AreEqual(1, model.HpLevel);
         }
 
@@ -37,18 +37,18 @@ namespace Live2DCardRogue.Tests.EditMode
             model.TryUpgradeHp();
 
             Assert.Greater(model.HpCost, first);
-            Assert.AreEqual(Rule.HpBaseCost + Rule.HpCostPerLevel, model.HpCost);
+            Assert.AreEqual(Rule.Hp.BaseCost + Rule.Hp.CostPerLevel, model.HpCost);
         }
 
         [Test]
         public void CannotUpgrade_WithoutEnoughTokens()
         {
-            var model = NewModel(Rule.HpBaseCost - 1);
+            var model = NewModel(Rule.Hp.BaseCost - 1);
 
             Assert.IsFalse(model.CanUpgradeHp);
             Assert.IsFalse(model.TryUpgradeHp());
             Assert.AreEqual(100, model.Hp);
-            Assert.AreEqual(Rule.HpBaseCost - 1, model.Tokens);
+            Assert.AreEqual(Rule.Hp.BaseCost - 1, model.Tokens);
         }
 
         // 上限（HP300・メモリー15）で止まる
@@ -56,11 +56,15 @@ namespace Live2DCardRogue.Tests.EditMode
         public void StopsAtTheLimits()
         {
             var model = NewModel(100000);
-            while (model.TryUpgradeHp()) { }
-            while (model.TryUpgradeMemory()) { }
+            while (model.TryUpgradeHp())
+            {
+            }
+            while (model.TryUpgradeMemory())
+            {
+            }
 
-            Assert.AreEqual(Rule.HpLimit, model.Hp);
-            Assert.AreEqual(Rule.MemoryLimit, model.Memory);
+            Assert.AreEqual(Rule.Hp.Limit, model.Hp);
+            Assert.AreEqual(Rule.Memory.Limit, model.Memory);
             Assert.IsTrue(model.IsHpMaxed);
             Assert.IsTrue(model.IsMemoryMaxed);
             Assert.AreEqual(model.HpMaxLevel, model.HpLevel);
@@ -72,8 +76,12 @@ namespace Live2DCardRogue.Tests.EditMode
         public void TotalCostToMaxBoth_Is1550()
         {
             var model = NewModel(100000);
-            while (model.TryUpgradeHp()) { }
-            while (model.TryUpgradeMemory()) { }
+            while (model.TryUpgradeHp())
+            {
+            }
+            while (model.TryUpgradeMemory())
+            {
+            }
 
             Assert.AreEqual(100000 - 850 - 700, model.Tokens);
         }
@@ -86,15 +94,15 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Assert.AreEqual(3, model.HpLevel);
             Assert.AreEqual(2, model.MemoryLevel);
-            Assert.AreEqual(Rule.HpBaseCost + Rule.HpCostPerLevel * 3, model.HpCost);
+            Assert.AreEqual(Rule.Hp.BaseCost + Rule.Hp.CostPerLevel * 3, model.HpCost);
         }
 
         [Test]
-        public void OnChanged_FiresOnlyWhenUpgraded()
+        public void Changed_FiresOnlyWhenUpgraded()
         {
-            var model = NewModel(Rule.HpBaseCost);
+            var model = NewModel(Rule.Hp.BaseCost);
             int changed = 0;
-            model.OnChanged += () => changed++;
+            model.Changed.Subscribe(_ => changed++);
 
             model.TryUpgradeMemory(); // 払えない
             model.TryUpgradeHp();
@@ -114,7 +122,7 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.IsTrue(model.IsDirty);
             Assert.AreEqual(1000, model.AppliedTokens);
             Assert.AreEqual(100, model.AppliedHp);
-            Assert.AreEqual(1000 - Rule.HpBaseCost, model.Tokens);
+            Assert.AreEqual(1000 - Rule.Hp.BaseCost, model.Tokens);
         }
 
         [Test]
@@ -128,8 +136,8 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Assert.IsFalse(model.IsDirty);
             Assert.AreEqual(model.Tokens, model.AppliedTokens);
-            Assert.AreEqual(100 + Rule.HpStep, model.AppliedHp);
-            Assert.AreEqual(10 + Rule.MemoryStep, model.AppliedMemory);
+            Assert.AreEqual(100 + Rule.Hp.Step, model.AppliedHp);
+            Assert.AreEqual(10 + Rule.Memory.Step, model.AppliedMemory);
         }
 
         [Test]
@@ -151,20 +159,12 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.IsFalse(model.IsDirty);
             Assert.AreEqual(1000, model.Tokens);
             Assert.AreEqual(100, model.Hp);
-            Assert.AreEqual(Rule.HpBaseCost, model.HpCost);
+            Assert.AreEqual(Rule.Hp.BaseCost, model.HpCost);
         }
 
-        // 外でトークンが変わっても、仮に払っている分は差し引いたまま
-        [Test]
-        public void SetTokens_KeepsThePendingCost()
+        private UnitUpgradeModel NewModel(int tokens, int hp = 100, int memory = 10)
         {
-            var model = NewModel(1000);
-            model.TryUpgradeHp();
-
-            model.SetTokens(500);
-
-            Assert.AreEqual(500, model.AppliedTokens);
-            Assert.AreEqual(500 - Rule.HpBaseCost, model.Tokens);
+            return new UnitUpgradeModel(tokens, hp, memory, Rule);
         }
     }
 }

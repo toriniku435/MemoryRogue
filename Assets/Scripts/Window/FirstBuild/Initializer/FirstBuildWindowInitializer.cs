@@ -1,14 +1,17 @@
 using UnityEngine;
-using Live2DCardRogue.Common.Views;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.FirstBuild.Presenters;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Features.CardPacks;
+using ToriStudio.MemoryRogue.Window.FirstBuild.Presenters;
 
-namespace Live2DCardRogue.Window.FirstBuild.Initializer
+namespace ToriStudio.MemoryRogue.Window.FirstBuild.Initializer
 {
-    // ファーストビルドの開封（ChipInstallWindow.prefab。マーケットの中にも同じプレハブがあるが、そちらからは外してある）のコンポジションルート
+    /// <summary>
+    /// ファーストビルドの開封（PackOpeningWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class FirstBuildWindowInitializer : WindowInitializerBase<FirstBuildInitData, FirstBuildPresenter>
     {
-        [SerializeField] private ChipInstallWindowView _view;
+        [SerializeField] private PackOpeningWindowView _view;
 
         protected override FirstBuildPresenter Initialize(FirstBuildInitData data)
         {

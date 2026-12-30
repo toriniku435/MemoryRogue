@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d84ecd04dfb4a4790f64f44c800410, type: 3}
+  m_Name: Style01_Balanced
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Cards.AutoDeckStyleData
+  _label: "\u30D0\u30E9\u30F3\u30B9"
+  _note: "\u672C\u7DE8\u3068\u540C\u3058\u67A0\u3068\u9806\u3067\u3001\u540C\u3058\u30B3\u30DE\u30F3\u30C9\u306F2\u679A\u307E\u3067\u3002\u3044\u308D\u3044\u308D\u306A\u30B3\u30DE\u30F3\u30C9\u304C\u6DF7\u3056\u308B"
+  _attackCount: 10
+  _defenseCount: 6
+  _supportCount: 4
+  _coreCards: []
+  _maxCopiesPerCard: 2
+  _order: 0

@@ -1,0 +1,9 @@
+{
+  "name": "com.toristudio.localdata",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Local Data",
+  "description": "Data kept on the device as repositories (one value, or one value per key) loaded together at start-up and looked up by type, over a swappable save store. The SaveFiles assembly stores them through com.toristudio.savefiles (encrypted or plain files).",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {}
+}

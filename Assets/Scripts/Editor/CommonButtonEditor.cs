@@ -1,10 +1,12 @@
 using UnityEditor;
 using UnityEditor.UI;
-using Live2DCardRogue.Common.Views;
+using ToriStudio.MemoryRogue.Common.Views;
 
-namespace Live2DCardRogue.Editor
+namespace ToriStudio.MemoryRogue.Editor
 {
-    // CommonButton は uGUI の Button の Inspector をそのまま使い、その下に操作音の欄だけを足す
+    /// <summary>
+    /// CommonButton は uGUI の Button の Inspector をそのまま使い、その下に操作音の欄だけを足す
+    /// </summary>
     [CustomEditor(typeof(CommonButton), true)]
     [CanEditMultipleObjects]
     public sealed class CommonButtonEditor : ButtonEditor

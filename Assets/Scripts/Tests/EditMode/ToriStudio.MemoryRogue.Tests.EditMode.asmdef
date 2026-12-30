@@ -1,0 +1,45 @@
+{
+    "name": "ToriStudio.MemoryRogue.Tests.EditMode",
+    "rootNamespace": "",
+    "references": [
+        "ToriStudio.MemoryRogue.Runtime",
+        "ToriStudio.MemoryRogue.Editor",
+        "ToriStudio.MemoryRogue.VisualMotion",
+        "ToriStudio.ScreenSheets.Runtime",
+        "ToriStudio.SceneTransitions.Runtime",
+        "ToriStudio.WindowHosting.Runtime",
+        "ToriStudio.Framework2D.VContainer.Runtime",
+        "ToriStudio.SoundPlayback.Runtime",
+        "ToriStudio.SoundPlayback.UnityAudio",
+        "ToriStudio.LocalData.Runtime",
+        "ToriStudio.LocalData.SaveFiles",
+        "ToriStudio.SaveFiles.Runtime",
+        "ToriStudio.Tutorials.Runtime",
+        "UniTask",
+        "VContainer",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.Localization",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.Localization.Editor",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "R3.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d84ecd04dfb4a4790f64f44c800410, type: 3}
+  m_Name: Style03_BigHit
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Cards.AutoDeckStyleData
+  _label: "\u5927\u6280"
+  _note: "\u91CD\u3044\u4E00\u6483\u3092\u3001\u30DE\u30EB\u30C1\u30B9\u30EC\u30C3\u30C9\u3068\u30EA\u30C9\u30A5\u3067\u7E70\u308A\u8FD4\u3059"
+  _attackCount: 9
+  _defenseCount: 3
+  _supportCount: 8
+  _coreCards:
+  - _card: {fileID: 11400000, guid: 86fd01eed0f0a9a4a9a35c665c4e7e3d, type: 2}
+    _count: 4
+  - _card: {fileID: 11400000, guid: ca168b6aef0d621448f4b87d2fe3dbcf, type: 2}
+    _count: 3
+  - _card: {fileID: 11400000, guid: 599ec0d50766fb94faaa02d1a0a3def0, type: 2}
+    _count: 4
+  - _card: {fileID: 11400000, guid: 303a504dccd637c44be53eec870d5a6d, type: 2}
+    _count: 1
+  - _card: {fileID: 11400000, guid: 48934e32d30de5840b10d20aabfaef95, type: 2}
+    _count: 2
+  - _card: {fileID: 11400000, guid: 1177637397447294cb5b357249549ed6, type: 2}
+    _count: 2
+  - _card: {fileID: 11400000, guid: e47b8f573aaf49248a9bf547fb13c648, type: 2}
+    _count: 3
+  - _card: {fileID: 11400000, guid: f45387d537d476a459c2c26a4a600187, type: 2}
+    _count: 1
+  _maxCopiesPerCard: 3
+  _order: 0

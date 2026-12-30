@@ -300,8 +300,8 @@ MonoBehaviour:
       m_Items:
       - rid: 2090394317060833358
   - m_Id: 4808893315645445
-    m_Localized: Deal {damagePerBuffer} damage for each command in your buffer when
-      it runs
+    m_Localized: Deal {damagePerHandCard} damage for each command in your buffer
+      when it runs
     m_Metadata:
       m_Items:
       - rid: 2090394317060833358
@@ -359,6 +359,12 @@ MonoBehaviour:
       - rid: 2090394317060833358
   - m_Id: 17153132674383872
     m_Localized: Deal {damage} damage that ignores Block
+    m_Metadata:
+      m_Items:
+      - rid: 2090394317060833358
+  - m_Id: 35939595725537280
+    m_Localized: Deal {finishDamage} damage. If the target is at half HP or below,
+      deal {finishBonus} more
     m_Metadata:
       m_Items:
       - rid: 2090394317060833358
@@ -433,3 +439,4 @@ MonoBehaviour:
         - id: 6279467904761858
         - id: 6281377642676224
         - id: 17153132674383872
+        - id: 35939595725537280

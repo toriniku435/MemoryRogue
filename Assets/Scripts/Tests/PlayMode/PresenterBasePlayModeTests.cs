@@ -1,15 +1,20 @@
 using System.Collections;
-using Live2DCardRogue.Common.Presenters;
 using NUnit.Framework;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.TestTools;
+using ToriStudio.Framework2D.VContainer;
 
-namespace Live2DCardRogue.Tests.PlayMode
+namespace ToriStudio.MemoryRogue.Tests.PlayMode
 {
-    // PresenterBaseのロケール購読/解除を検証する。LocalizationSettingsの初期化(Addressables経由)が要るためPlayMode。
+    /// <summary>
+    /// PresenterBaseのロケール購読/解除を検証する。LocalizationSettingsの初期化(Addressables経由)が要るためPlayMode。
+    /// </summary>
     public sealed class PresenterBasePlayModeTests
     {
+        /// <summary>
+        /// 言語の変更と後片付けの呼ばれ方を記録する Presenter（テスト用）。
+        /// </summary>
         private sealed class SpyPresenter : PresenterBase
         {
             public int InitializeCount;
@@ -41,8 +46,7 @@ namespace Live2DCardRogue.Tests.PlayMode
             _originalLocale = LocalizationSettings.SelectedLocale;
 
             // 切り替え前の言語を固定しておく(同じロケールを代入しても変更イベントは飛ばないため)
-            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("ja");
-            yield return null;
+            yield return ChangeLocale("ja");
         }
 
         [UnityTearDown]
@@ -60,16 +64,14 @@ namespace Live2DCardRogue.Tests.PlayMode
             Assert.AreEqual(1, presenter.InitializeCount);
             Assert.AreEqual(0, presenter.LocaleChangedCount);
 
-            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
-            yield return null;
+            yield return ChangeLocale("en");
             Assert.AreEqual(1, presenter.LocaleChangedCount);
 
             presenter.Dispose();
             Assert.AreEqual(1, presenter.DisposeCount);
 
             // Disposeで購読解除できていないと、ここでカウントが増えてしまう
-            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("ja");
-            yield return null;
+            yield return ChangeLocale("ja");
             Assert.AreEqual(1, presenter.LocaleChangedCount);
         }
 
@@ -85,9 +87,16 @@ namespace Live2DCardRogue.Tests.PlayMode
             presenter.Dispose();
             Assert.AreEqual(1, presenter.DisposeCount);
 
-            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
-            yield return null;
+            yield return ChangeLocale("en");
             Assert.AreEqual(0, presenter.LocaleChangedCount);
+        }
+
+        // 変更イベントは新しい言語のテーブルを読み終えてから、コルーチンで飛ぶ。読み込みを待ち、さらに1フレーム待つ
+        private IEnumerator ChangeLocale(string code)
+        {
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(code);
+            yield return LocalizationSettings.InitializationOperation;
+            yield return null;
         }
     }
 }

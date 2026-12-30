@@ -1,18 +1,21 @@
 using UnityEngine;
-using Live2DCardRogue.Common.Views;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.EnemyCollection.Presenters;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.Window.EnemyCollection.Presenters;
 
-namespace Live2DCardRogue.Window.EnemyCollection.Initializer
+namespace ToriStudio.MemoryRogue.Window.EnemyCollection.Initializer
 {
-    // エネミーのコレクション（EnemyCollectionWindow.prefab。View は敵詳細と同じ）のコンポジションルート
+    /// <summary>
+    /// エネミーコレクション（EnemyCollectionWindow.prefab、View は敵詳細と同じ）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class EnemyCollectionWindowInitializer : WindowInitializerBase<EnemyCollectionInitData, EnemyCollectionPresenter>
     {
         [SerializeField] private EnemyDetailWindowView _view;
 
         protected override EnemyCollectionPresenter Initialize(EnemyCollectionInitData data)
         {
-            return new EnemyCollectionPresenter(_view, data.Data, data.GetDiscoveredIds);
+            return new EnemyCollectionPresenter(_view, data.Enemies, data.GetDiscoveredIds, data.AssetLoader);
         }
     }
 }

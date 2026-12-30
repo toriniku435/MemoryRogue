@@ -1,27 +1,52 @@
-using Live2DCardRogue.Common.Localization;
-using Live2DCardRogue.Common.Presenters;
-using Live2DCardRogue.Common.Views;
+using System;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Window.BattleLog.Views;
-using Live2DCardRogue.Common.WindowSystem;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.Localization;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.BattleLog.Views;
 
-namespace Live2DCardRogue.Window.BattleLog.Presenters
+namespace ToriStudio.MemoryRogue.Window.BattleLog.Presenters
 {
-    // ログボタンと、それで開く全ログのウインドウを受け持つPresenter。
-    // 開いたら一番下（最新）まで送る。開いている間に増えたログは、一番下を見ていたときだけ追いかける
-    // （上へ戻って読んでいる途中に、勝手に下へ飛ばないように）
-    public sealed class BattleLogWindowPresenter : PresenterBase, IWindowPresenter
+    /// <summary>
+    /// 全ログのウインドウを受け持つ Presenter。開いたら一番下（最新）まで送り、増えたログは一番下を見ていたときだけ追いかける
+    /// （上へ戻って読んでいる途中に、勝手に下へ飛ばないように）。ログそのものは開くときに渡される読み口で読むだけ。
+    /// </summary>
+    public sealed class BattleLogWindowPresenter : PresenterBase, IWindowPresenter<BattleLogShowData>
     {
-        private readonly BattleLogModel _log;
         private readonly BattleLogWindowView _view;
-        private readonly BattleLogFormatter _formatter;
 
-        public BattleLogWindowPresenter(BattleLogModel log, BattleLogWindowView view, BattleLogFormatter formatter)
+        private BattleLogShowData _log;
+        private IDisposable _addedSubscription;
+
+        public bool IsOpen => _view.IsOpen;
+
+        public BattleLogWindowPresenter(BattleLogWindowView view)
         {
-            _log = log;
             _view = view;
-            _formatter = formatter;
+        }
+
+        protected override void OnInitialize()
+        {
+            _view.List.Initialize(BindRow);
+            _view.CloseRequested.Subscribe(_ => Close()).AddTo(Disposables);
+            ApplyLabels();
+        }
+
+        protected override void OnDispose()
+        {
+            _view.List.Dispose();
+            _addedSubscription?.Dispose();
+        }
+
+        protected override void OnLocaleChanged()
+        {
+            ApplyLabels();
+            if (_view.IsOpen)
+            {
+                _view.List.Refresh();
+            }
         }
 
         public void HideImmediate()
@@ -29,40 +54,15 @@ namespace Live2DCardRogue.Window.BattleLog.Presenters
             _view.HideImmediate();
         }
 
-        protected override void OnInitialize()
-        {
-            _view.List.Initialize(BindRow);
-            _view.OnCloseRequested += Close;
-            _log.OnAdded += HandleAdded;
-            ApplyLabels();
-        }
-
-        protected override void OnDispose()
-        {
-            _view.List.Dispose();
-            _view.OnCloseRequested -= Close;
-            _log.OnAdded -= HandleAdded;
-        }
-
-        protected override void OnLocaleChanged()
-        {
-            ApplyLabels();
-            if (_view.IsOpen) _view.List.Refresh();
-        }
-
-        private void ApplyLabels()
-        {
-            string title = LocalizationHelper.GetUiText(UiTextKey.BattleLog);
-            _view.SetTexts(title, LocalizationHelper.GetUiText(UiTextKey.Close));
-        }
-
-        public bool IsOpen => _view.IsOpen;
-
-        public void Open()
+        public void Open(BattleLogShowData data)
         {
             if (_view.IsOpen) return;
+
+            _log = data;
+            _addedSubscription?.Dispose();
+            _addedSubscription = data.Added.Subscribe(_ => HandleAdded());
             _view.Open();
-            _view.List.SetItemCount(_log.Entries.Count);
+            _view.List.SetItemCount(_log.GetCount.Invoke());
             _view.List.ScrollToEnd();
         }
 
@@ -71,18 +71,27 @@ namespace Live2DCardRogue.Window.BattleLog.Presenters
             _view.Close();
         }
 
-        private void HandleAdded(BattleLogEntry entry)
+        private void ApplyLabels()
+        {
+            string title = LocalizationHelper.GetUiText(UiTextKey.BattleLog);
+            _view.SetTexts(title, LocalizationHelper.GetUiText(UiTextKey.Close));
+        }
+
+        private void HandleAdded()
         {
             if (!_view.IsOpen) return;
 
             bool followEnd = _view.List.IsAtEnd;
-            _view.List.SetItemCount(_log.Entries.Count);
-            if (followEnd) _view.List.ScrollToEnd();
+            _view.List.SetItemCount(_log.GetCount.Invoke());
+            if (followEnd)
+            {
+                _view.List.ScrollToEnd();
+            }
         }
 
         private void BindRow(int index, RectTransform item)
         {
-            item.GetComponent<BattleLogRowView>().Bind(_formatter.Format(_log.Entries[index]));
+            item.GetComponent<BattleLogRowView>().Bind(_log.GetLine.Invoke(index));
         }
     }
 }

@@ -1,11 +1,17 @@
-using Live2DCardRogue.Common.Audio;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.SceneTransition;
 using NUnit.Framework;
+using UnityEngine;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SceneTransition;
+using ToriStudio.MemoryRogue.Common.PackageImpl.SoundPlayback;
+using ToriStudio.MemoryRogue.Common.PackageImpl.Tutorials;
+using ToriStudio.MemoryRogue.Features.Battle;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 遷移のデータは行き先を自分で持つ: どの型も決まった1つのシーンへ行く（行き先が複数あるなら型を分ける）
+    /// <summary>
+    /// 遷移のデータは行き先を自分で持つ: どの型も決まった1つのシーンへ行く（行き先が複数あるなら型を分ける）
+    /// </summary>
     public sealed class SceneTransitionDataTests
     {
         [Test]
@@ -18,7 +24,9 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(SceneName.Battle, new BattleSceneTransitionData(null, null, null).Destination);
             Assert.AreEqual(SceneName.Ending, new EndingSceneTransitionData(result).Destination);
             Assert.AreEqual(SceneName.Result, new ResultSceneTransitionData(result).Destination);
-            Assert.AreEqual(SceneName.Result, new ChallengeResultTransitionData(ChallengeType.Normal, 30, true, 0).Destination);
+            Assert.AreEqual(
+                SceneName.Result,
+                new ChallengeResultTransitionData(ChallengeType.Normal, 30, true, 0).Destination);
         }
 
         [Test]
@@ -40,7 +48,42 @@ namespace Live2DCardRogue.Tests.EditMode
         public void BattleSceneTransitionData_PlaysTheBattleThemeUnlessToldOtherwise()
         {
             Assert.AreEqual(BgmId.Battle, new BattleSceneTransitionData(null, null, null).Bgm);
-            Assert.AreEqual(BgmId.BossBattle, new BattleSceneTransitionData(null, null, null, bgm: BgmId.BossBattle).Bgm);
+            Assert.AreEqual(
+                BgmId.BossBattle,
+                new BattleSceneTransitionData(null, null, null, bgm: BgmId.BossBattle).Bgm);
+        }
+
+        // 曲はデータの型が決める（行き先と同じ）。戦闘だけは呼ぶ側が渡す
+        [Test]
+        public void SceneTransitionData_PlaysItsScenesTrack()
+        {
+            var result = new CampaignResult(0, 0, 0, 0, 0, CampaignRank.E, EndingRoute.Normal);
+
+            Assert.AreEqual(BgmId.Title, new TitleSceneTransitionData().Bgm);
+            Assert.AreEqual(BgmId.Map, new MapSceneTransitionData().Bgm);
+            Assert.AreEqual(BgmId.Title, new EndingSceneTransitionData(result).Bgm);
+            Assert.AreEqual(BgmId.Title, new ResultSceneTransitionData(result).Bgm);
+            Assert.AreEqual(BgmId.Title, new ChallengeResultTransitionData(ChallengeType.Normal, 30, true, 0).Bgm);
+        }
+
+        // 手順そのものは運ばない（前のシーンと一緒に解放されうる）。ID で運び、戦闘が TutorialCatalog から引き直す
+        [Test]
+        public void BattleSceneTransitionData_CarriesTheTutorialById()
+        {
+            Assert.IsNull(new BattleSceneTransitionData(null, null, null).TutorialId);
+
+            var sequence = ScriptableObject.CreateInstance<TutorialSequence>();
+            sequence.name = "BattleTutorial";
+            try
+            {
+                Assert.AreEqual(
+                    "BattleTutorial",
+                    new BattleSceneTransitionData(null, null, null, tutorial: sequence).TutorialId);
+            }
+            finally
+            {
+                Object.DestroyImmediate(sequence);
+            }
         }
     }
 }

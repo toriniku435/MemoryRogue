@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17f3563142dfba54fab830343a470326, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: ToriStudio.SoundPlayback.UnityAudio::ToriStudio.SoundPlayback.UnityAudio.SoundLibrary
+  _seVolume: 0.8
+  _bgmVolume: 0.45
+  _se:
+  - Id: Click
+    Clip: {fileID: 8300000, guid: 0bb709f15cceb5c45a80e79c612fd315, type: 3}
+    Volume: 1
+    PitchJitter: 0
+    Clip2: {fileID: 0}
+    Volume2: 1
+    Delay2: 0
+  _bgm: []

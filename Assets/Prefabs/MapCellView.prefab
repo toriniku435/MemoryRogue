@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8046544417905065132}
   - component: {fileID: 6473033647422249335}
   - component: {fileID: 3625713784410407616}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: NumberText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 1634931352276434966}
   - component: {fileID: 7328692796588087860}
   - component: {fileID: 7869678651531631625}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: MapCellView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -227,14 +227,20 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57c2f74afdc57224c88a35dee8316526, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.MapScene.Views.MapCellView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.MapScene.Views.MapCellView
   _numberText: {fileID: 3625713784410407616}
   _addressText: {fileID: 6311696471896063173}
-  _background: {fileID: 4032606561260631206}
-  _defaultColor: {r: 0, g: 0.94, b: 1, a: 0.3}
-  _currentColor: {r: 1, g: 0.9, b: 0, a: 1}
-  _clearedColor: {r: 0.49, g: 1, b: 0.31, a: 1}
-  _pulseSpeed: 5
+  _state:
+    _frame: {fileID: 4032606561260631206}
+    _defaultColor: {r: 0, g: 0.94, b: 1, a: 0.3}
+    _currentColor: {r: 1, g: 0.9, b: 0, a: 1}
+    _clearedColor: {r: 0.49, g: 1, b: 0.31, a: 1}
+    _reachedNumberColor: {r: 1, g: 1, b: 1, a: 1}
+    _unreachedNumberColor: {r: 1, g: 1, b: 1, a: 0.45}
+    _pulse:
+      _shape: 0
+      _speed: 5
+      _min: 0.55
 --- !u!1 &6005452014722192500
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,7 +252,7 @@ GameObject:
   - component: {fileID: 562152008865808989}
   - component: {fileID: 6933173593017033952}
   - component: {fileID: 6311696471896063173}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: AddressText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +297,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -383,7 +389,7 @@ GameObject:
   - component: {fileID: 8613957340557664911}
   - component: {fileID: 1418728380881711702}
   - component: {fileID: 4032606561260631206}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}

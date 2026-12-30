@@ -1,0 +1,17 @@
+{
+    "name": "ToriStudio.SoundPlayback.UnityAudio",
+    "rootNamespace": "ToriStudio.SoundPlayback.UnityAudio",
+    "references": [
+        "ToriStudio.SoundPlayback.Runtime",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

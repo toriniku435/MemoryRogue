@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Window.DeckEdit.Models;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Window.DeckEdit.Models;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// DeckSetEditModel のテスト。
+    /// </summary>
     public sealed class DeckSetEditModelTests
     {
         private const int SlotCount = 10;
@@ -17,20 +21,11 @@ namespace Live2DCardRogue.Tests.EditMode
         [TearDown]
         public void TearDown()
         {
-            foreach (var card in _created) Object.DestroyImmediate(card);
+            foreach (var card in _created)
+            {
+                Object.DestroyImmediate(card);
+            }
             _created.Clear();
-        }
-
-        private CardData NewCard()
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            _created.Add(card);
-            return card;
-        }
-
-        private DeckSetEditModel NewModel(CardData[] owned, CardData[][] decks, int activeIndex = 0)
-        {
-            return new DeckSetEditModel(owned, decks, activeIndex, SlotCount, MaxDeckSize);
         }
 
         [Test]
@@ -40,7 +35,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var model = NewModel(new[] { a, a, a }, new[] { new CardData[0], new[] { a, a, a } }, activeIndex: 1);
 
             Assert.AreEqual(SlotCount, model.SlotCount);
-            Assert.AreEqual(1, model.SelectedIndex);
+            Assert.AreEqual(1, model.SelectedIndex.CurrentValue);
             Assert.AreEqual(3, model.Selected.DeckCount);
             Assert.AreEqual(0, model.GetDeck(9).DeckCount);
         }
@@ -64,14 +59,14 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var model = NewModel(new CardData[0], new CardData[0][]);
             int changed = 0;
-            model.OnSelectionChanged += () => changed++;
+            model.SelectedIndex.Skip(1).Subscribe(_ => changed++);
 
             model.Select(0);
             model.Select(4);
             model.Select(SlotCount);
 
             Assert.AreEqual(1, changed);
-            Assert.AreEqual(4, model.SelectedIndex);
+            Assert.AreEqual(4, model.SelectedIndex.CurrentValue);
         }
 
         // アクティブにするのは個数を問わない。ただし規定の個数でないアクティブなデッキは保存できない
@@ -84,7 +79,7 @@ namespace Live2DCardRogue.Tests.EditMode
             model.Selected.TryAddToDeck(a);
 
             Assert.IsTrue(model.TryActivateSelected());
-            Assert.AreEqual(1, model.ActiveIndex);
+            Assert.AreEqual(1, model.ActiveIndex.CurrentValue);
             Assert.IsTrue(model.IsSelectedActive);
             Assert.IsFalse(model.IsSaveValid);
 
@@ -155,6 +150,18 @@ namespace Live2DCardRogue.Tests.EditMode
             Assert.AreEqual(3, decks[0].Length);
             Assert.AreEqual(1, decks[3].Length);
             Assert.IsTrue(decks.Where((d, i) => i != 0 && i != 3).All(d => d.Length == 0));
+        }
+
+        private CardData NewCard()
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            _created.Add(card);
+            return card;
+        }
+
+        private DeckSetEditModel NewModel(CardData[] owned, CardData[][] decks, int activeIndex = 0)
+        {
+            return new DeckSetEditModel(owned, decks, activeIndex, SlotCount, MaxDeckSize);
         }
     }
 }

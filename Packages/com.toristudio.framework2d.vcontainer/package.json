@@ -1,0 +1,16 @@
+{
+  "name": "com.toristudio.framework2d.vcontainer",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Framework2D (VContainer)",
+  "description": "The base a 2D game is built on with VContainer: the root scope and boot order, scene scopes and entries, component and presenter bases, windows, and the boot scene every Play and build starts from, over the ScreenSheets, SceneTransitions, WindowHosting and SoundPlayback packages. Requires VContainer (jp.hadashikick.vcontainer) and UniTask (com.cysharp.unitask) in the project manifest.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {
+    "com.toristudio.scenetransitions": "0.1.0",
+    "com.toristudio.screensheets": "0.1.0",
+    "com.toristudio.soundplayback": "0.1.0",
+    "com.toristudio.windowhosting": "0.1.0",
+    "com.unity.addressables": "2.9.1",
+    "com.unity.localization": "1.5.13"
+  }
+}

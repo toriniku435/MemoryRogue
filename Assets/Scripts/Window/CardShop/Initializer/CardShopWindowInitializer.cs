@@ -1,18 +1,21 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.CardShop.Presenters;
-using Live2DCardRogue.Window.CardShop.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.CardShop.Presenters;
+using ToriStudio.MemoryRogue.Window.CardShop.Views;
 
-namespace Live2DCardRogue.Window.CardShop.Initializer
+namespace ToriStudio.MemoryRogue.Window.CardShop.Initializer
 {
-    // マーケット（CardShopWindow.prefab）のコンポジションルート
+    /// <summary>
+    /// ショップ（CardShopWindow.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class CardShopWindowInitializer : WindowInitializerBase<CardShopInitData, CardShopPresenter>
     {
         [SerializeField] private CardShopWindowView _view;
 
         protected override CardShopPresenter Initialize(CardShopInitData data)
         {
-            return new CardShopPresenter(_view, data.MapTokenCounter, data.CreateModel, data.OnPurchased);
+            return new CardShopPresenter(_view, data);
         }
     }
 }

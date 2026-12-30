@@ -1,9 +1,11 @@
-using Live2DCardRogue.MapScene.Presenters;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.MapScene.Route;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // マップの経路の座標: ページ、原点からの差で置くこと、プレイヤーが立つ部屋
+    /// <summary>
+    /// マップの経路の座標: ページ、原点からの差で置くこと、プレイヤーが立つ部屋
+    /// </summary>
     public sealed class MapRouteLayoutTests
     {
         private const float CellWidth = 100f;

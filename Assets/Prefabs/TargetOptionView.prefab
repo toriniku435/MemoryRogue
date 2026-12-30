@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7343350121087870786}
   - component: {fileID: 9142322723998399432}
   - component: {fileID: 8231563180830897067}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: TargetOptionView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,13 +90,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 65342bfc2400364478162261d07bf0c1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.BattleScene.Views.BattleTargetOptionView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.BattleScene.Views.BattleTargetOptionView
   _portrait: {fileID: 4166143211701904625}
   _hpText: {fileID: 3956888676607656372}
-  _frame: {fileID: 1792726780243497802}
-  _normalColor: {r: 0, g: 0.94, b: 1, a: 1}
-  _hoverColor: {r: 1, g: 0.9, b: 0, a: 1}
-  _hoverScale: 1.1
+  _motion:
+    _frame: {fileID: 1792726780243497802}
+    _normalColor: {r: 0, g: 0.94, b: 1, a: 1}
+    _hoverColor: {r: 1, g: 0.9, b: 0, a: 1}
+    _hoverScale: 1.1
 --- !u!1 &1286300490031967226
 GameObject:
   m_ObjectHideFlags: 0
@@ -108,7 +109,7 @@ GameObject:
   - component: {fileID: 4020982718944415326}
   - component: {fileID: 5618132181345625292}
   - component: {fileID: 3956888676607656372}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: HpText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,7 +154,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -245,7 +246,7 @@ GameObject:
   - component: {fileID: 3030949392235063275}
   - component: {fileID: 2715602999129444088}
   - component: {fileID: 1792726780243497802}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -320,7 +321,7 @@ GameObject:
   - component: {fileID: 2227847888357016397}
   - component: {fileID: 4916703591819704530}
   - component: {fileID: 4166143211701904625}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Portrait
   m_TagString: Untagged
   m_Icon: {fileID: 0}

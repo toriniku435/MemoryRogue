@@ -2,20 +2,25 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Live2DCardRogue.Common.ScriptableObjects;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Editor
+namespace ToriStudio.MemoryRogue.Editor
 {
-    // ArtSource/assets/characters.py が書き出したコマから、SpriteSheetUnitVisualDefinition を作り直す。
-    //   Assets/Art/Characters/<Name>/<Name>_<idle|action|hit>_<n>.png → Assets/ScriptableObjects/UnitVisuals/<Name>.asset
-    // コマ数を変えて画像を書き出し直したら、これを実行すればアセットの並びが追いつく。
-    // Id が <Name> の EnemyData で見た目が未設定のものには、ついでに割り当てる（設定済みのものは触らない）
+    /// <summary>
+    /// キャラクターのコマ画像から、SpriteSheetUnitVisualDefinition を作り直す。
+    ///   Assets/Art/Characters/<Name>/<Name>_<idle|action|hit>_<n>.png → Assets/ScriptableObjects/UnitVisuals/<Name>.asset
+    /// コマ数を変えて画像を書き出し直したら、これを実行すればアセットの並びが追いつく。
+    /// Id が <Name> の EnemyData で見た目が未設定のものには、ついでに割り当てる（設定済みのものは触らない）。
+    /// 作ったアセットは Addressables の UnitVisuals グループに入れる（EnemyData は AssetReference で持つ）
+    /// </summary>
     public static class UnitVisualDefinitionBuilder
     {
         private const string CharactersFolder = "Assets/Art/Characters";
         private const string OutputFolder = "Assets/ScriptableObjects/UnitVisuals";
+        public const string GroupName = "UnitVisuals";
         private static readonly Regex FrameName = new Regex(@"^(?<name>.+)_(?<clip>idle|action|hit)_(?<index>\d+)$");
 
         [MenuItem("Tools/Art/Rebuild Unit Visuals")]
@@ -23,7 +28,9 @@ namespace Live2DCardRogue.Editor
         {
             if (!AssetDatabase.IsValidFolder(OutputFolder))
             {
-                AssetDatabase.CreateFolder(Path.GetDirectoryName(OutputFolder).Replace('\\', '/'), Path.GetFileName(OutputFolder));
+                AssetDatabase.CreateFolder(
+                    Path.GetDirectoryName(OutputFolder).Replace('\\', '/'),
+                    Path.GetFileName(OutputFolder));
             }
 
             foreach (var folder in AssetDatabase.GetSubFolders(CharactersFolder))
@@ -58,16 +65,29 @@ namespace Live2DCardRogue.Editor
             }
 
             var so = new SerializedObject(definition);
-            so.FindProperty("_icon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"{CharactersFolder}/{name}.png");
+            // アイコンはアイドルの1コマ目に任せる。Characters/<Name>.png は EnemyData._portrait がビルトインで持つので、ここで参照すると両方に入る
+            so.FindProperty("_icon").objectReferenceValue = null;
             SetFrames(so.FindProperty("_idleFrames"), clips["idle"].Values);
             SetFrames(so.FindProperty("_actionFrames"), clips["action"].Values);
             SetFrames(so.FindProperty("_hitFrames"), clips["hit"].Values);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(definition);
 
-            AssignToEnemies(name, definition);
+            string definitionGuid = AddToGroup(assetPath);
+            AssignToEnemies(name, definitionGuid);
             Debug.Log($"UnitVisual {name}: idle {clips["idle"].Count}, action {clips["action"].Count}, hit {clips["hit"].Count}");
             return definition;
+        }
+
+        public static string AddToGroup(string assetPath)
+        {
+            var settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+            var group = settings.FindGroup(GroupName)
+                ?? settings.CreateGroup(GroupName, false, false, true, settings.DefaultGroup.Schemas);
+            string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            var entry = settings.CreateOrMoveEntry(guid, group);
+            entry.address = Path.GetFileNameWithoutExtension(assetPath);
+            return guid;
         }
 
         private static void SetFrames(SerializedProperty array, IEnumerable<Sprite> sprites)
@@ -80,15 +100,15 @@ namespace Live2DCardRogue.Editor
             }
         }
 
-        private static void AssignToEnemies(string name, UnitVisualDefinition definition)
+        private static void AssignToEnemies(string name, string definitionGuid)
         {
             foreach (var guid in AssetDatabase.FindAssets("t:EnemyData"))
             {
                 var enemy = AssetDatabase.LoadAssetAtPath<EnemyData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (enemy == null || enemy.Id != name || enemy.Visual != null) continue;
+                if (enemy == null || enemy.Id != name || (enemy.Visual != null && enemy.Visual.RuntimeKeyIsValid())) continue;
 
                 var so = new SerializedObject(enemy);
-                so.FindProperty("_visual").objectReferenceValue = definition;
+                so.FindProperty("_visual.m_AssetGUID").stringValue = definitionGuid;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(enemy);
             }

@@ -93,6 +93,10 @@ InitTestScene*.unity*
 # files in platform-specific subfolders, for example:
 # /Assets/AddressableAssetsData/OSX/addressables_content_state.bin
 /[Aa]ssets/AddressableAssetsData/*/*.bin*
+# 中身（上の .bin）を入れないので、ビルド先ごとのフォルダの .meta も入れない
+/[Aa]ssets/AddressableAssetsData/Android.meta
+/[Aa]ssets/AddressableAssetsData/WebGL.meta
+/[Aa]ssets/AddressableAssetsData/Windows.meta
 
 # Visual Scripting auto-generated files
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
@@ -106,8 +110,17 @@ InitTestScene*.unity*
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
-# ArtSource の Python キャッシュ
+# ゲームに含まれない手元だけの道具（画像と音を作るスクリプト、クラス図のページを作るスクリプト）
+/ArtSource/
+/SoundSource/
+/Tools/ClassDiagram/
 __pycache__/
+
+# エディタや AI ツールの各自の設定
+.vscode/
+.vsconfig
+.claude/
+CLAUDE.local.md
 
 # 秘密情報（トークン・キー・証明書）は管理しない
 .env
@@ -122,8 +135,10 @@ __pycache__/
 secrets/
 credentials*.json
 service-account*.json
-.claude/settings.local.json
 
 # Local scratch folder in Assets (not shared)
 /[Aa]ssets/@Temp/
 /[Aa]ssets/@Temp.meta
+
+# run_script 用の使い捨てスクリプト（作業が済んだら消す）
+AgentScripts/

@@ -1,15 +1,20 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Live2DCardRogue.Common.Save;
-using Live2DCardRogue.Common.ScriptableObjects;
-using Live2DCardRogue.TitleScene.Models;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Common.PackageImpl.LocalData;
+using ToriStudio.MemoryRogue.Features.Run;
+using ToriStudio.MemoryRogue.Features.Run.Campaign;
+using ToriStudio.MemoryRogue.Features.Run.Challenge;
+using ToriStudio.MemoryRogue.Features.Units;
+using ToriStudio.MemoryRogue.TitleScene.Helpers;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // エネミーコレクションの「出会ったことがある敵」: 戦った敵の記録と、記録を始める前のデータからの割り出し
+    /// <summary>
+    /// エネミーコレクションの「出会ったことがある敵」: 戦った敵の記録と、記録を始める前のデータからの割り出し
+    /// </summary>
     public sealed class EnemyDiscoveryTests
     {
         private string _directory;
@@ -17,56 +22,33 @@ namespace Live2DCardRogue.Tests.EditMode
         [SetUp]
         public void SetUp()
         {
-            _directory = Path.Combine(Path.GetTempPath(), "Live2DCardRogueEnemyTests_" + System.Guid.NewGuid().ToString("N"));
+            _directory = Path.Combine(
+                Path.GetTempPath(),
+                "MemoryRogueEnemyTests_" + System.Guid.NewGuid().ToString("N"));
         }
 
         [TearDown]
         public void TearDown()
         {
-            if (Directory.Exists(_directory)) Directory.Delete(_directory, true);
-        }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-            field.SetValue(target, value);
-        }
-
-        private static EnemyData NewEnemy(string id)
-        {
-            var enemy = ScriptableObject.CreateInstance<EnemyData>();
-            SetPrivateField(enemy, "_id", id);
-            return enemy;
-        }
-
-        private static StageData NewStage(params EnemyData[] enemies)
-        {
-            var stage = ScriptableObject.CreateInstance<StageData>();
-            SetPrivateField(stage, "_enemies", enemies);
-            return stage;
-        }
-
-        // エピソード1: ステージ A, B, C（敵も A, B, C）
-        private static CampaignBalance NewBalance()
-        {
-            var episode = ScriptableObject.CreateInstance<CampaignData>();
-            SetPrivateField(episode, "_stages", new[] { NewStage(NewEnemy("A")), NewStage(NewEnemy("B")), NewStage(NewEnemy("C")) });
-            var balance = ScriptableObject.CreateInstance<CampaignBalance>();
-            SetPrivateField(balance, "_episodes", new[] { episode });
-            return balance;
+            if (Directory.Exists(_directory))
+            {
+                Directory.Delete(_directory, true);
+            }
         }
 
         // 戦った敵は記録に残り、同じ敵は一度だけ
         [Test]
         public void RecordDiscoveredEnemies_AddsEachEnemyOnce()
         {
-            var service = new CampaignSaveService(new SaveFileStorage(_directory));
+            var records = new ClearRecordRepository(TestSaveStores.Cipher(_directory));
             var trojan = NewEnemy("Trojan");
 
-            service.RecordDiscoveredEnemies(new[] { trojan, trojan });
-            service.RecordDiscoveredEnemies(new[] { NewEnemy("Botnet") });
+            records.RecordDiscoveredEnemies(new[] { trojan, trojan });
+            records.RecordDiscoveredEnemies(new[] { NewEnemy("Botnet") });
 
-            CollectionAssert.AreEqual(new[] { "Trojan", "Botnet" }, service.LoadClearData().discoveredEnemies);
+            var reloaded = new ClearRecordRepository(TestSaveStores.Cipher(_directory));
+            reloaded.Load();
+            CollectionAssert.AreEqual(new[] { "Trojan", "Botnet" }, reloaded.Data.discoveredEnemies);
         }
 
         // 記録だけ
@@ -75,7 +57,7 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var clear = new CampaignClearData { discoveredEnemies = new List<string> { "X" } };
 
-            var ids = EnemyDiscoveryResolver.Resolve(clear, null, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(clear, null, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "X" }, ids);
         }
@@ -87,7 +69,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var clear = new CampaignClearData();
             clear.clears.Add(new CampaignClearRecord { episodeIndex = 0 });
 
-            var ids = EnemyDiscoveryResolver.Resolve(clear, null, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(clear, null, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "A", "B", "C" }, ids);
         }
@@ -96,9 +78,10 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void Resolve_ASuspendedCampaignCountsClearedStagesOnly()
         {
-            var campaign = new CampaignSaveData { episodeIndex = 0, stageIndex = 2 };
+            var campaign = new RunState();
+            campaign.Progress.Restore(2, 0, 0);
 
-            var ids = EnemyDiscoveryResolver.Resolve(null, campaign, null, NewBalance(), null);
+            var ids = EnemyDiscoveryHelper.Resolve(null, campaign, null, NewBalance(), null);
 
             CollectionAssert.AreEquivalent(new[] { "A", "B" }, ids);
         }
@@ -115,9 +98,52 @@ namespace Live2DCardRogue.Tests.EditMode
             var endlessBalance = ScriptableObject.CreateInstance<EndlessBalance>();
             SetPrivateField(endlessBalance, "_enemies", new[] { entry });
 
-            Assert.IsEmpty(EnemyDiscoveryResolver.Resolve(null, null, new CampaignSaveData { isEndless = true, stageIndex = 0 }, NewBalance(), endlessBalance));
+            Assert.IsEmpty(EnemyDiscoveryHelper.Resolve(
+                null,
+                null,
+                NewChallengeRun(0, 0),
+                NewBalance(),
+                endlessBalance));
             CollectionAssert.AreEquivalent(new[] { "A" },
-                EnemyDiscoveryResolver.Resolve(null, null, new CampaignSaveData { isEndless = true, stageIndex = 3, endlessSeed = 5 }, NewBalance(), endlessBalance));
+                EnemyDiscoveryHelper.Resolve(null, null, NewChallengeRun(3, 5), NewBalance(), endlessBalance));
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            var field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            field.SetValue(target, value);
+        }
+
+        private EnemyData NewEnemy(string id)
+        {
+            var enemy = ScriptableObject.CreateInstance<EnemyData>();
+            SetPrivateField(enemy, "_id", id);
+            return enemy;
+        }
+
+        private StageData NewStage(params EnemyData[] enemies)
+        {
+            var stage = ScriptableObject.CreateInstance<StageData>();
+            SetPrivateField(stage, "_enemies", enemies);
+            return stage;
+        }
+
+        // エピソード1: ステージ A, B, C（敵も A, B, C）
+        private RunBalance NewBalance()
+        {
+            var episode = ScriptableObject.CreateInstance<CampaignData>();
+            SetPrivateField(episode, "_stages", new[] { NewStage(NewEnemy("A")), NewStage(NewEnemy("B")), NewStage(NewEnemy("C")) });
+            var balance = ScriptableObject.CreateInstance<RunBalance>();
+            SetPrivateField(balance, "_episodes", new[] { episode });
+            return balance;
+        }
+
+        private RunState NewChallengeRun(int stageIndex, int seed)
+        {
+            var run = new RunState();
+            run.RunMode.StartChallenge(ChallengeType.Endless, 0, seed);
+            run.Progress.Restore(stageIndex, 0);
+            return run;
         }
     }
 }

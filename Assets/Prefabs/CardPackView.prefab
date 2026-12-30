@@ -92,7 +92,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1976cbb0d10f187459e31d7058891629, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.CardShopScene.Views.CardPackView
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.CardShopScene.Views.CardPackView
   _nameText: {fileID: 3585772010919063618}
   _priceText: {fileID: 9164664031323738663}
   _background: {fileID: 8838634248647184634}
@@ -101,7 +101,7 @@ MonoBehaviour:
   _selectedMark: {fileID: 7644663411356010514}
   _illustrationImage: {fileID: 3253749132202882611}
   _priceColor: {r: 0.9098039, g: 0.9843137, b: 1, a: 1}
-  _unaffordablePriceColor: {r: 1, g: 0.18039216, b: 0.76862746, a: 1}
+  _palette: {fileID: 11400000, guid: 2f4ba0ccf1efd574b80b7e3aad1e26ab, type: 2}
 --- !u!1 &5338333159724284575
 GameObject:
   m_ObjectHideFlags: 0
@@ -233,7 +233,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -370,7 +370,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 725da37315920e0429551fc7edbb61d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.Views.CommonText
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.Views.CommonText
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0

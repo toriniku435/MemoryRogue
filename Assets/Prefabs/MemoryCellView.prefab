@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5754038602936361329}
   - component: {fileID: 6203123164080871684}
   - component: {fileID: 7625520721090186579}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: MemoryCellView
   m_TagString: Untagged
   m_Icon: {fileID: 0}

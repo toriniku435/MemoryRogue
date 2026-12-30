@@ -1,11 +1,13 @@
 using UnityEngine;
-using Live2DCardRogue.Common.Views;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.MemoryRogue.Common.Views;
 
-namespace Live2DCardRogue.TitleScene.Views
+namespace ToriStudio.MemoryRogue.TitleScene.Views
 {
-    // モード選択ボタン1つ分。自分がどのモードのボタンかだけを知っていて、
-    // 押されたときに何が起きるかは知らない（Presenterがボタンに紐付ける）
-    public sealed class TitleModeButtonView : MonoBehaviour
+    /// <summary>
+    /// モード選択ボタン1つ。自分のモードとボタンを持ち、ラベルを受け取るだけで、押されたら何をするかは知らない。
+    /// </summary>
+    public sealed class TitleModeButtonView : ManagedComponentBase
     {
         [SerializeField] private GameMode _mode;
         [SerializeField] private CommonButton _button;
@@ -14,9 +16,13 @@ namespace Live2DCardRogue.TitleScene.Views
         public GameMode Mode => _mode;
         public CommonButton Button => _button;
 
+        protected override void OnInitialize()
+        {
+        }
+
         public void SetLabel(string label)
         {
-            _label.text = label;
+            _label.SetText(label);
         }
     }
 }

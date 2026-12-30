@@ -1,0 +1,29 @@
+{
+    "name": "ToriStudio.Framework2D.VContainer.Tests.EditMode",
+    "rootNamespace": "",
+    "references": [
+        "ToriStudio.Framework2D.VContainer.Runtime",
+        "ToriStudio.Framework2D.VContainer.Editor",
+        "ToriStudio.SceneTransitions.Runtime",
+        "ToriStudio.ScreenSheets.Runtime",
+        "UniTask",
+        "VContainer",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

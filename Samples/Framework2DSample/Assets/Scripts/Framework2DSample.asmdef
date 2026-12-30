@@ -1,0 +1,19 @@
+{
+    "name": "Framework2DSample",
+    "rootNamespace": "Framework2DSample",
+    "references": [
+        "ToriStudio.Framework2D.VContainer.Runtime",
+        "ToriStudio.LocalData.Runtime",
+        "ToriStudio.LocalData.SaveFiles",
+        "ToriStudio.SaveFiles.Runtime",
+        "ToriStudio.SceneTransitions.Runtime",
+        "ToriStudio.ScreenSheets.Runtime",
+        "ToriStudio.SoundPlayback.Runtime",
+        "ToriStudio.SoundPlayback.UnityAudio",
+        "ToriStudio.WindowHosting.Runtime",
+        "UniTask",
+        "UnityEngine.UI",
+        "VContainer"
+    ],
+    "autoReferenced": true
+}

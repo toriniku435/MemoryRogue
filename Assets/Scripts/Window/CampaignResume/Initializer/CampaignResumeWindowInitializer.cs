@@ -1,11 +1,14 @@
 using UnityEngine;
-using Live2DCardRogue.Common.WindowSystem;
-using Live2DCardRogue.Window.CampaignResume.Presenters;
-using Live2DCardRogue.Window.CampaignResume.Views;
+using ToriStudio.WindowHosting;
+using ToriStudio.MemoryRogue.Common.PackageImpl.WindowHosting;
+using ToriStudio.MemoryRogue.Window.CampaignResume.Presenters;
+using ToriStudio.MemoryRogue.Window.CampaignResume.Views;
 
-namespace Live2DCardRogue.Window.CampaignResume.Initializer
+namespace ToriStudio.MemoryRogue.Window.CampaignResume.Initializer
 {
-    // 中断したデータの「再開 / 破棄 / キャンセル」（CampaignResumeDialog.prefab）のコンポジションルート
+    /// <summary>
+    /// 中断したデータの「再開 / 破棄 / キャンセル」（CampaignResumeDialog.prefab）のコンポジションルート。Presenter を作るだけ。
+    /// </summary>
     public sealed class CampaignResumeWindowInitializer : WindowInitializerBase<CampaignResumeInitData, CampaignResumePresenter>
     {
         [SerializeField] private CampaignResumeDialogView _view;

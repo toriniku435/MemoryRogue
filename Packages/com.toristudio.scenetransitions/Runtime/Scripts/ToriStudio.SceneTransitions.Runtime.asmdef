@@ -1,0 +1,16 @@
+{
+    "name": "ToriStudio.SceneTransitions.Runtime",
+    "rootNamespace": "ToriStudio.SceneTransitions",
+    "references": [
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

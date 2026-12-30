@@ -44,10 +44,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3303007795511296
-    m_Localized: A data-hostage boss. It cannot be killed outright, stacks Cipher
-      Shields, and leans on self-repair as it weakens. Left alone, it calls in Spyware
-      to steal your buffer and memory. Strip its shields with Bypass and outpace
-      its healing.
+    m_Localized: Stacks Cipher Shields, repairs itself when weakened, and calls in
+      Spyware. Strip its shields with Bypass.
     m_Metadata:
       m_Items: []
   references:

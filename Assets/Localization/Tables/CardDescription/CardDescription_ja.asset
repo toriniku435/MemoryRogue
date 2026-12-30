@@ -279,7 +279,7 @@ MonoBehaviour:
       m_Items:
       - rid: 2090394317060833359
   - m_Id: 4808893315645445
-    m_Localized: "\u5B9F\u884C\u6642\u306E\u30D0\u30C3\u30D5\u30A1\u306E\u30B3\u30DE\u30F3\u30C9\u6570\xD7{damagePerBuffer}\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B"
+    m_Localized: "\u5B9F\u884C\u6642\u306E\u30D0\u30C3\u30D5\u30A1\u306E\u30B3\u30DE\u30F3\u30C9\u6570\xD7{damagePerHandCard}\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B"
     m_Metadata:
       m_Items:
       - rid: 2090394317060833359
@@ -335,6 +335,11 @@ MonoBehaviour:
       - rid: 2090394317060833359
   - m_Id: 17153132674383872
     m_Localized: "\u30D6\u30ED\u30C3\u30AF\u3092\u8CAB\u901A\u3057\u3066{damage}\u30C0\u30E1\u30FC\u30B8"
+    m_Metadata:
+      m_Items:
+      - rid: 2090394317060833359
+  - m_Id: 35939595725537280
+    m_Localized: "{finishDamage}\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002\u76F8\u624B\u306EHP\u304C\u534A\u5206\u4EE5\u4E0B\u306A\u3089\u3001\u3055\u3089\u306B{finishBonus}\u30C0\u30E1\u30FC\u30B8"
     m_Metadata:
       m_Items:
       - rid: 2090394317060833359
@@ -409,3 +414,4 @@ MonoBehaviour:
         - id: 6279467904761858
         - id: 6281377642676224
         - id: 17153132674383872
+        - id: 35939595725537280

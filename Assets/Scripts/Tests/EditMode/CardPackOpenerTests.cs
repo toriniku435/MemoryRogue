@@ -1,38 +1,18 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Live2DCardRogue.Common.Models.Cards;
-using Live2DCardRogue.Common.ScriptableObjects;
 using NUnit.Framework;
 using UnityEngine;
+using ToriStudio.MemoryRogue.Features.CardPacks;
+using ToriStudio.MemoryRogue.Features.Cards;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// CardPackOpener のテスト。
+    /// </summary>
     public sealed class CardPackOpenerTests
     {
-        private static CardData NewCard(string id, CardRarity rarity)
-        {
-            var card = ScriptableObject.CreateInstance<CardData>();
-            SetPrivateField(card, "_id", id);
-            SetPrivateField(card, "_rarity", rarity);
-            card.name = id;
-            return card;
-        }
-
-        private static RarityWeight NewWeight(CardRarity rarity, int weight)
-        {
-            var value = new RarityWeight();
-            SetPrivateField(value, "_rarity", rarity);
-            SetPrivateField(value, "_weight", weight);
-            return value;
-        }
-
-        private static void SetPrivateField(object target, string fieldName, object value)
-        {
-            target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
-        }
-
         [Test]
         public void Open_DrawsTheRequestedNumberOfCards()
         {
@@ -89,7 +69,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void Open_RarityOddsDoNotDependOnHowManyCardsOfThatRarityAreIncluded()
         {
             var pool = new List<CardData> { NewCard("E", CardRarity.Epic) };
-            for (int i = 0; i < 20; i++) pool.Add(NewCard("N" + i, CardRarity.Normal));
+            for (int i = 0; i < 20; i++)
+            {
+                pool.Add(NewCard("N" + i, CardRarity.Normal));
+            }
             var weights = new[] { NewWeight(CardRarity.Normal, 1), NewWeight(CardRarity.Epic, 1) };
 
             var drawn = CardPackOpener.Open(pool, weights, 1000, new System.Random(5));
@@ -105,8 +88,12 @@ namespace Live2DCardRogue.Tests.EditMode
             var pool = new[] { NewCard("N", CardRarity.Normal) };
 
             Assert.IsEmpty(CardPackOpener.Open(pool, new RarityWeight[0], 3, new System.Random(6)));
-            Assert.IsEmpty(CardPackOpener.Open(new CardData[0], new[] { NewWeight(CardRarity.Normal, 1) }, 3, new System.Random(7)));
-            Assert.IsEmpty(CardPackOpener.Open(pool, new[] { NewWeight(CardRarity.Normal, 1) }, 0, new System.Random(8)));
+            Assert.IsEmpty(CardPackOpener.Open(new CardData[0], new[] { NewWeight(
+                CardRarity.Normal,
+                1) }, 3, new System.Random(7)));
+            Assert.IsEmpty(CardPackOpener.Open(pool, new[] { NewWeight(
+                CardRarity.Normal,
+                1) }, 0, new System.Random(8)));
         }
 
         // Inspectorで空欄のまま残された要素があっても落ちない
@@ -120,6 +107,30 @@ namespace Live2DCardRogue.Tests.EditMode
 
             Assert.AreEqual(4, drawn.Length);
             Assert.IsTrue(drawn.All(c => c != null));
+        }
+
+        private CardData NewCard(string id, CardRarity rarity)
+        {
+            var card = ScriptableObject.CreateInstance<CardData>();
+            SetPrivateField(card, "_id", id);
+            SetPrivateField(card, "_rarity", rarity);
+            card.name = id;
+            return card;
+        }
+
+        private RarityWeight NewWeight(CardRarity rarity, int weight)
+        {
+            var value = new RarityWeight();
+            SetPrivateField(value, "_rarity", rarity);
+            SetPrivateField(value, "_weight", weight);
+            return value;
+        }
+
+        private void SetPrivateField(object target, string fieldName, object value)
+        {
+            target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(target, value);
         }
     }
 }

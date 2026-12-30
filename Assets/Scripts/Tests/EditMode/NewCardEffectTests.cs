@@ -1,32 +1,24 @@
 using System.Reflection;
-using Live2DCardRogue.Common.Models;
-using Live2DCardRogue.Common.Models.Cards;
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Features.Cards;
+using ToriStudio.MemoryRogue.Features.Statuses;
+using ToriStudio.MemoryRogue.Features.Units;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
-    // 貫通・HP比例・HPの代償・全体攻撃・ターン数で切れる効果を付けるカード効果
+    /// <summary>
+    /// 貫通・HP比例・とどめの一撃・HPの代償・全体攻撃・ターン数で切れる効果を付けるカード効果
+    /// </summary>
     public sealed class NewCardEffectTests
     {
-        // 各効果の数値は private [SerializeField] のみ（Inspector 専用）なので、リフレクションで入れる
-        private static T NewEffect<T>(string field, int value) where T : new()
-        {
-            var effect = new T();
-            typeof(T).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, value);
-            return effect;
-        }
-
-        private static UnitStatusModel NewUnit(int maxHp = 40) => new UnitStatusModel(maxHp: maxHp, maxStamina: 10);
-
         [Test]
         public void PiercingAttack_IgnoresBlock()
         {
             var user = NewUnit();
             var target = NewUnit();
-            target.AddStatusEffect(new BlockStatusEffect(10));
+            target.StatusEffects.Add(new BlockStatusEffect(10));
 
-            NewEffect<PiercingAttackCardEffect>("_damage", 4).Execute(user, target);
+            new PiercingAttackCardEffect(damage: 4).Execute(user, target);
 
             Assert.AreEqual(36, target.CurrentHp);
             Assert.AreEqual(10, target.StatusEffects[0].Value); // ブロックは減らない
@@ -37,10 +29,10 @@ namespace Live2DCardRogue.Tests.EditMode
         public void PiercingAttack_StillGetsStrength()
         {
             var user = NewUnit();
-            user.AddStatusEffect(new StrengthStatusEffect(2));
+            user.StatusEffects.Add(new StrengthStatusEffect(2));
             var target = NewUnit();
 
-            NewEffect<PiercingAttackCardEffect>("_damage", 4).Execute(user, target);
+            new PiercingAttackCardEffect(damage: 4).Execute(user, target);
 
             Assert.AreEqual(34, target.CurrentHp);
         }
@@ -52,9 +44,38 @@ namespace Live2DCardRogue.Tests.EditMode
             user.ChangeHp(HpChangeType.TakeAttackDamage, -11); // 39
             var target = NewUnit();
 
-            NewEffect<HpRatioAttackCardEffect>("_percent", 25).Execute(user, target);
+            new HpRatioAttackCardEffect(percent: 25).Execute(user, target);
 
             Assert.AreEqual(31, target.CurrentHp); // 39 * 25% = 9.75 → 9
+        }
+
+        // 追加が乗るのは、今のHPが最大の半分ちょうどから下。最大HPが奇数なら、半分を超えない一番大きい値から
+        [TestCase(40, 21, 6)]
+        [TestCase(40, 20, 16)]
+        [TestCase(40, 40, 6)]
+        [TestCase(41, 21, 6)]
+        [TestCase(41, 20, 16)]
+        public void FinishingAttack_AddsBonusAtHalfHpOrBelow(int maxHp, int currentHp, int expectedDamage)
+        {
+            var target = NewUnit(maxHp);
+            target.ChangeHp(HpChangeType.TakeAttackDamage, currentHp - maxHp);
+
+            new FinishingAttackCardEffect(damage: 6, additionalDamage: 10).Execute(NewUnit(), target);
+
+            Assert.AreEqual(currentHp - expectedDamage, target.CurrentHp);
+        }
+
+        // 貫通ではないので、追加ダメージもブロックで減る
+        [Test]
+        public void FinishingAttack_BonusIsAbsorbedByBlock()
+        {
+            var target = NewUnit();
+            target.ChangeHp(HpChangeType.TakeAttackDamage, -20);
+            target.StatusEffects.Add(new BlockStatusEffect(10));
+
+            new FinishingAttackCardEffect(damage: 6, additionalDamage: 10).Execute(NewUnit(), target);
+
+            Assert.AreEqual(14, target.CurrentHp);
         }
 
         [Test]
@@ -62,7 +83,7 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var user = NewUnit(maxHp: 40);
 
-            NewEffect<HpRatioBlockCardEffect>("_percent", 25).Execute(user, NewUnit());
+            new HpRatioBlockCardEffect(percent: 25).Execute(user, NewUnit());
 
             Assert.AreEqual(10, user.StatusEffects[0].Value);
         }
@@ -72,9 +93,9 @@ namespace Live2DCardRogue.Tests.EditMode
         public void PayHp_IsNotAbsorbedByBlock()
         {
             var user = NewUnit();
-            user.AddStatusEffect(new BlockStatusEffect(10));
+            user.StatusEffects.Add(new BlockStatusEffect(10));
 
-            NewEffect<PayHpCardEffect>("_amount", 8).Execute(user, user);
+            new PayHpCardEffect(amount: 8).Execute(user, user);
 
             Assert.AreEqual(32, user.CurrentHp);
         }
@@ -86,7 +107,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var user = NewUnit();
             user.ChangeHp(HpChangeType.TakeAttackDamage, -35); // 5
 
-            NewEffect<PayHpCardEffect>("_amount", 8).Execute(user, user);
+            new PayHpCardEffect(amount: 8).Execute(user, user);
 
             Assert.AreEqual(1, user.CurrentHp);
         }
@@ -94,9 +115,9 @@ namespace Live2DCardRogue.Tests.EditMode
         [Test]
         public void AreaAttack_TargetsAllOpponents_OtherEffectsDoNot()
         {
-            Assert.IsTrue(new AreaAttackCardEffect().TargetsAllOpponents);
-            Assert.IsTrue(new AreaAttackCardEffect().TargetsOpponent);
-            Assert.IsFalse(new BasicAttackCardEffect().TargetsAllOpponents);
+            Assert.IsTrue(new AreaAttackCardEffect(damage: 0).TargetsAllOpponents);
+            Assert.IsTrue(new AreaAttackCardEffect(damage: 0).TargetsOpponent);
+            Assert.IsFalse(new BasicAttackCardEffect(damage: 0).TargetsAllOpponents);
         }
 
         [Test]
@@ -105,7 +126,7 @@ namespace Live2DCardRogue.Tests.EditMode
             var user = NewUnit();
             var target = NewUnit();
 
-            NewEffect<StunCardEffect>("_turns", 1).Execute(user, target);
+            new StunCardEffect(turns: 1).Execute(user, target);
 
             Assert.AreEqual(0, user.StatusEffects.Count);
             Assert.IsInstanceOf<StunStatusEffect>(target.StatusEffects[0]);
@@ -117,10 +138,10 @@ namespace Live2DCardRogue.Tests.EditMode
             var user = NewUnit();
             var target = NewUnit();
 
-            NewEffect<HealReversalCardEffect>("_turns", 1).Execute(user, target);
+            new HealReversalCardEffect(turns: 1).Execute(user, target);
 
             Assert.IsInstanceOf<HealReversalStatusEffect>(target.StatusEffects[0]);
-            Assert.IsFalse(new HealReversalCardEffect().TargetsAllOpponents);
+            Assert.IsFalse(new HealReversalCardEffect(turns: 1).TargetsAllOpponents);
         }
 
         // 手札を減らす効果は、大きな効果の代償として使用者自身に付く
@@ -129,14 +150,18 @@ namespace Live2DCardRogue.Tests.EditMode
         {
             var user = NewUnit();
             var target = NewUnit();
-            var effect = NewEffect<HandSizeDownCardEffect>("_turns", 2);
-            typeof(HandSizeDownCardEffect).GetField("_amount", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, 2);
+            var effect = new HandSizeDownCardEffect(turns: 2, amount: 0);
+            typeof(HandSizeDownCardEffect).GetField(
+                "_amount",
+                BindingFlags.Instance | BindingFlags.NonPublic).SetValue(effect, 2);
 
             effect.Execute(user, target);
 
-            Assert.AreEqual(3, user.CalculateLimit(StatLimitType.HandSize, 5));
+            Assert.AreEqual(3, user.StatusEffects.CalculateLimit(StatLimitType.HandSize, 5));
             Assert.AreEqual(0, target.StatusEffects.Count);
             Assert.IsFalse(effect.TargetsOpponent);
         }
+
+        private UnitStatusModel NewUnit(int maxHp = 40) => new UnitStatusModel(maxHp: maxHp, maxStamina: 10);
     }
 }

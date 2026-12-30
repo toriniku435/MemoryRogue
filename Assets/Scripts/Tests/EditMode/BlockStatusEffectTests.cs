@@ -1,8 +1,11 @@
-using Live2DCardRogue.Common.Statuses;
 using NUnit.Framework;
+using ToriStudio.MemoryRogue.Features.Statuses;
 
-namespace Live2DCardRogue.Tests.EditMode
+namespace ToriStudio.MemoryRogue.Tests.EditMode
 {
+    /// <summary>
+    /// BlockStatusEffect のテスト。
+    /// </summary>
     public sealed class BlockStatusEffectTests
     {
         // OnHpChangeが受け渡しするのはHPの変動量なので、ダメージはマイナスで表される

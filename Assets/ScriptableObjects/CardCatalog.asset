@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70be592390cdecf429a061ebeb92c175, type: 3}
   m_Name: CardCatalog
-  m_EditorClassIdentifier: Live2DCardRogue.Runtime::Live2DCardRogue.Common.ScriptableObjects.CardCatalog
-  _cards:
+  m_EditorClassIdentifier: ToriStudio.MemoryRogue.Runtime::ToriStudio.MemoryRogue.Common.ScriptableObjects.CardCatalog
+  _items:
   - {fileID: 11400000, guid: 1177637397447294cb5b357249549ed6, type: 2}
   - {fileID: 11400000, guid: 0d2a39b07f3ed1342b4529c0863b529b, type: 2}
   - {fileID: 11400000, guid: e47b8f573aaf49248a9bf547fb13c648, type: 2}
@@ -76,3 +76,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3b8fefdce53108947b28c63c680e24b8, type: 2}
   - {fileID: 11400000, guid: 25373b9067e2c3e44aca836ce8257db4, type: 2}
   - {fileID: 11400000, guid: ca168b6aef0d621448f4b87d2fe3dbcf, type: 2}
+  - {fileID: 11400000, guid: 856ecf4a5bd0cd54699ffb360922a77f, type: 2}

@@ -1,0 +1,11 @@
+{
+  "name": "com.toristudio.debugmenu",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Debug Menu",
+  "description": "An IMGUI debug panel opened by a key sequence or corner taps, compiled only in the Editor and Development Builds.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {
+    "com.unity.inputsystem": "1.20.0"
+  }
+}

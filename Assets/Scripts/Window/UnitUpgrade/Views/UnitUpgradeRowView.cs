@@ -1,13 +1,17 @@
-using System;
+using R3;
 using UnityEngine;
-using Live2DCardRogue.Common.Views;
+using ToriStudio.Framework2D.VContainer;
+using ToriStudio.MemoryRogue.Common.Views;
+using ToriStudio.MemoryRogue.Common.VisualMotion;
+using ToriStudio.MemoryRogue.Features.Palette;
 
-namespace Live2DCardRogue.Window.UnitUpgrade.Views
+namespace ToriStudio.MemoryRogue.Window.UnitUpgrade.Views
 {
-    // ユニット強化の1項目（HP / メモリー上限）。今の値 → 次の値、段のゲージ、値段、強化ボタン。
-    // 値段が払えないときは値段を警告色にする（トンマナ: 使えないものは押す前から見える）。
-    // 上限まで上げたら値段の代わりに MAX と出し、ボタンは押せない。押されたことを伝えるだけで、上げるのは Presenter
-    public sealed class UnitUpgradeRowView : MonoBehaviour
+    /// <summary>
+    /// ユニット強化の1項目（HP / メモリー上限）。今の値 → 次の値、段のゲージ、値段、強化ボタンを見せるだけ。
+    /// 使えないものは押す前から見えるよう、払えないときは値段を警告色に、上限では MAX と出してボタンを押せなくする。
+    /// </summary>
+    public sealed class UnitUpgradeRowView : ManagedComponentBase
     {
         [SerializeField] private CommonText _label;
         [SerializeField] private CommonText _valueText;
@@ -15,65 +19,49 @@ namespace Live2DCardRogue.Window.UnitUpgrade.Views
         [SerializeField] private CommonText _costText;
         [SerializeField] private CommonButton _button;
         [SerializeField] private CommonText _buttonLabel;
-        // 上げた瞬間に弾ませるもの（値の文字）
-        [SerializeField] private RectTransform _pulseTarget;
+        [SerializeField] private ScalePulseMotion _pulse = new ScalePulseMotion();
 
         [SerializeField] private Color _affordableColor = new Color(1f, 0.9f, 0f, 1f);
-        [SerializeField] private Color _unaffordableColor = new Color(1f, 0.18f, 0.77f, 1f);
         [SerializeField] private Color _maxedColor = new Color(0.49f, 1f, 0.31f, 1f);
-        [SerializeField][Min(0.01f)] private float _pulseDuration = 0.25f;
-        [SerializeField] private float _pulseScale = 1.3f;
+        [SerializeField] private GamePalette _palette;
 
-        private float _pulseTime = -1f;
+        private readonly Subject<Unit> _upgradeClicked = new Subject<Unit>();
+        public Observable<Unit> UpgradeClicked => _upgradeClicked;
 
-        /// <summary>強化ボタンが押された</summary>
-        public event Action OnUpgradeClicked;
-
-        private void Awake()
+        protected override void OnInitialize()
         {
-            _button.onClick.AddListener(HandleClicked);
+            _button.RegisterClick(HandleClicked);
         }
 
-        private void OnDestroy()
+        protected override void OnUpdate()
         {
-            _button.onClick.RemoveListener(HandleClicked);
+            _pulse.Tick(MotionTimeHelper.Cap(Time.unscaledDeltaTime));
         }
 
         public void SetTexts(string label, string buttonLabel)
         {
-            _label.text = label;
-            _buttonLabel.text = buttonLabel;
+            _label.SetText(label);
+            _buttonLabel.SetText(buttonLabel);
         }
 
         public void Show(int current, int next, bool isMaxed, int level, int maxLevel, int cost, bool canAfford)
         {
-            _valueText.text = isMaxed ? $"{current}" : $"{current} → {next}";
+            _valueText.SetText(isMaxed ? $"{current}" : $"{current} → {next}");
             _gauge.SetValue(level, maxLevel);
-            _costText.text = isMaxed ? "MAX" : $"{cost} TKN";
-            _costText.color = isMaxed ? _maxedColor : canAfford ? _affordableColor : _unaffordableColor;
-            // 上限まで上げたとき・払えないときは押せない（押せないボタンを押してもエラー音で応える。CommonButton）
+            _costText.SetText(isMaxed ? "MAX" : $"{cost} TKN");
+            _costText.color = isMaxed ? _maxedColor : canAfford ? _affordableColor : _palette.Unmet;
+            // 押せないボタンを押してもエラー音で応える（CommonButton）
             _button.interactable = !isMaxed && canAfford;
         }
 
-        /// <summary>上がった瞬間の手応え（値の文字が弾む）</summary>
         public void PlayUpgraded()
         {
-            _pulseTime = 0f;
-        }
-
-        private void Update()
-        {
-            if (_pulseTime < 0f || _pulseTarget == null) return;
-            _pulseTime += Mathf.Min(Time.unscaledDeltaTime, 1f / 15f);
-            float t = Mathf.Clamp01(_pulseTime / _pulseDuration);
-            float scale = Mathf.Lerp(_pulseScale, 1f, 1f - (1f - t) * (1f - t));
-            _pulseTarget.localScale = new Vector3(scale, scale, 1f);
-            if (t >= 1f) _pulseTime = -1f;
+            _pulse.Play();
         }
 
         private void HandleClicked()
         {
-            OnUpgradeClicked?.Invoke();
+            _upgradeClicked.OnNext(Unit.Default);
         }
     }
 }

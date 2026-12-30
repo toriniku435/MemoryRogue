@@ -1,0 +1,9 @@
+{
+  "name": "com.toristudio.scenetransitions",
+  "version": "0.1.0",
+  "displayName": "ToriStudio Scene Transitions",
+  "description": "Loads a scene under a transition cover and hands typed transition data to its entry point. Requires UniTask (com.cysharp.unitask) in the project manifest.",
+  "unity": "6000.3",
+  "author": { "name": "ToriStudio" },
+  "dependencies": {}
+}
