@@ -24,10 +24,10 @@
 
 | ページ | 概要 |
 | --- | --- |
-| 🏛️ [プロジェクト設計](docs/wiki/Project-Design.md) | ルールと画面を分け、分け方の約束をテストで見張る |
-| 🖼️ [ScreenSheet](docs/wiki/Screen-Sheet.md) | 拡張しやすい描画順の仕組み。カメラ 1 つで画面を重ね、その間にぼかしなどの処理を挟める |
-| 📦 [パッケージとフレームワーク](docs/wiki/Packages-and-Framework.md) | 次の 2D ゲームでも使える土台を、ゲームから切り離す |
-| 🗂️ [ゲームデータ編集ツール](docs/wiki/Game-Data-Tool.md) | 散らばったゲームデータを、1 つの画面で見渡して直せる |
+| 🏛️ [プロジェクト設計](https://github.com/toriniku435/MemoryRogue/wiki/Project-Design) | ルールと画面を分け、分け方の約束をテストで見張る |
+| 🖼️ [ScreenSheet](https://github.com/toriniku435/MemoryRogue/wiki/Screen-Sheet) | 拡張しやすい描画順の仕組み。カメラ 1 つで画面を重ね、その間にぼかしなどの処理を挟める |
+| 📦 [パッケージとフレームワーク](https://github.com/toriniku435/MemoryRogue/wiki/Packages-and-Framework) | 次の 2D ゲームでも使える土台を、ゲームから切り離す |
+| 🗂️ [ゲームデータ編集ツール](https://github.com/toriniku435/MemoryRogue/wiki/Game-Data-Tool) | 散らばったゲームデータを、1 つの画面で見渡して直せる |
 
 ## 🎮 どんなゲーム？
 
@@ -97,8 +97,8 @@
 ## 🛠️ 技術
 
 - **Unity 6**（6000.3）/ C# / uGUI
-- **URP** — Renderer Feature と Render Graph で、画面の重なり・ぼかし・ポストプロセスの範囲を制御（[ScreenSheet](docs/wiki/Screen-Sheet.md)）
-- **VContainer / R3 / UniTask** — 依存の受け渡し、変化の通知、非同期処理（[VContainer と R3 を選んだ理由](docs/wiki/Project-Design.md#libraries)）
+- **URP** — Renderer Feature と Render Graph で、画面の重なり・ぼかし・ポストプロセスの範囲を制御（[ScreenSheet](https://github.com/toriniku435/MemoryRogue/wiki/Screen-Sheet)）
+- **VContainer / R3 / UniTask** — 依存の受け渡し、変化の通知、非同期処理（[VContainer と R3 を選んだ理由](https://github.com/toriniku435/MemoryRogue/wiki/Project-Design)）
 - 対応：Windows・Android・WebGL
 - 日本語 / English 対応（Unity Localization）
 - キャラクター・コマンド・UI のピクセルアートは、AI が Python のコードで描いた仮のもの
