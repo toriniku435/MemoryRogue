@@ -14,7 +14,7 @@ using ToriStudio.DebugMenu;
 namespace ToriStudio.MemoryRogue.Common.Boot
 {
     /// <summary>
-    /// ゲーム全体の DI の根のスコープ（GameBoot.prefab の根）。ゲームの窓口（〜Manager）を作って RegisterInstance で登録する（static な入口は持たない）。
+    /// ゲーム全体の DI の根のスコープ（GameBoot.prefab の根）。ゲームの窓口（〜Facade）を作って RegisterInstance で登録する（static な入口は持たない）。
     /// リポジトリは登録しない: いつ作られるかは LocalDataFacade の中の話なので、使う側はそこから引く。
     /// </summary>
     [RequireComponent(typeof(GameBoot))]

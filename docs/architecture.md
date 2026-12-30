@@ -175,7 +175,7 @@ unity command test run --mode all --async-tests true --filter "ToriStudio" --fil
 
 ゲームの分だけなら `--filter "ToriStudio.MemoryRogue.Tests"` にする。
 
-ロジックのほかに、設計の約束もテストで見張る：依存の向き（`SceneDependencyTests`）、翻訳とフォントの抜け、カタログへの登録漏れ、Inspector の参照切れなど。
+ロジックのほかに、設計の約束もテストで見張る：依存の向き（`SceneDependencyTests`）、資料に書いた名前が実在すること（`DocReferenceTests`）、翻訳とフォントの抜け、カタログへの登録漏れ、Inspector の参照切れなど。
 
 ## 🎨 アセット
 

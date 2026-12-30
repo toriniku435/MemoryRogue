@@ -24,7 +24,7 @@ namespace ToriStudio.MemoryRogue.Common.Boot
 {
     /// <summary>
     /// ゲームの起動。順番は基底（AppBootEntryPointBase）が決め、ここはその間を埋める。マスターデータが先（中断したランはカードを ID で持つ）。
-    /// 窓口（〜Manager）はここで片付けない: 終わるときに壊れる順は決まっておらず、後に残ったシーンが使えなくなるため。
+    /// 窓口（〜Facade）はここで片付けない: 終わるときに壊れる順は決まっておらず、後に残ったシーンが使えなくなるため。
     /// </summary>
     public sealed class GameBootEntryPoint : AppBootEntryPointBase
     {

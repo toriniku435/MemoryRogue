@@ -8,7 +8,7 @@ namespace ToriStudio.Framework2D.VContainer
 {
     /// <summary>
     /// アプリ全体の DI のスコープ（根）の、起動の型を知らない部分。これを根に付けたプレハブを BootSettings に設定すると、起動のシーンで1つ出る。Awake で組み立てて DontDestroyOnLoad に残る。シーンのスコープ（SceneLifetimeScopeBase）はこれを親にする。
-    /// 窓口（〜Manager）はここで作って RegisterInstance する: VContainer は RegisterInstance したものを Dispose しないので、終わるときに窓口は片付かない（後に残ったシーンがまだ使うため）。
+    /// 窓口（〜Facade）はここで作って RegisterInstance する: VContainer は RegisterInstance したものを Dispose しないので、終わるときに窓口は片付かない（後に残ったシーンがまだ使うため）。
     /// シーンのコードには窓口ではなく ISceneNavigator / IWindowHost / ISePlayer を渡す
     /// </summary>
     public abstract class RootLifetimeScopeBase : LifetimeScope
